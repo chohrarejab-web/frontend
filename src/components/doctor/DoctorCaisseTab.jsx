@@ -949,7 +949,7 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
                 <span>{modalReceipt.partPatient} TND</span>
               </div>
               <div className="text-[10px] text-center text-slate-400 pt-1">
-                Mode : {modalReceipt.mode} · Sceau Maw2idi Numérique
+                Mode : {modalReceipt.mode} · Sceau Maw3idi Numérique
               </div>
             </div>
 

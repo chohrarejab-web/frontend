@@ -395,7 +395,7 @@ export default function LoginModal({
                         onClick={() => switchMode('signup')}
                         className="text-[#0086cd] dark:text-cyan-400 font-bold hover:underline cursor-pointer"
                       >
-                        {lang === 'ar' ? 'إنشاء حساب جديد' : 'Rejoindre Maw2idi'}
+                        {lang === 'ar' ? 'إنشاء حساب جديد' : 'Rejoindre Maw3idi'}
                       </button>
                     </p>
                   </div>
@@ -463,7 +463,7 @@ export default function LoginModal({
                   {lang === 'ar' ? 'إنشاء حساب مريض جديد' : 'Inscription Patient'}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium max-w-xs sm:max-w-sm mx-auto leading-relaxed">
-                  {lang === 'ar' ? 'أنشئ حسابك في ثوانٍ للاستفادة من كافة خدمات المنصة مجاناً' : 'Rejoignez Maw2idi en quelques secondes pour gérer vos soins'}
+                  {lang === 'ar' ? 'أنشئ حسابك في ثوانٍ للاستفادة من كافة خدمات المنصة مجاناً' : 'Rejoignez Maw3idi en quelques secondes pour gérer vos soins'}
                 </p>
               </div>
 
@@ -650,11 +650,11 @@ export default function LoginModal({
             <div className="flex items-center gap-2.5">
               <img
                 src="/images/logo.png"
-                alt={lang === 'ar' ? 'موعدي' : 'Maw2idi'}
+                alt={lang === 'ar' ? 'موعدي' : 'Maw3idi'}
                 className="w-10 h-10 rounded-2xl object-contain shadow-lg bg-white/95 p-0.5"
               />
               <span className="text-2xl font-black text-white tracking-tight">
-                {lang === 'ar' ? 'موعدي' : 'Maw2idi'}
+                {lang === 'ar' ? 'موعدي' : 'Maw3idi'}
               </span>
             </div>
           </div>
@@ -714,7 +714,7 @@ export default function LoginModal({
             <div className="my-5 relative z-10 space-y-5 animate-fadeIn">
               <div>
                 <h3 className="text-2xl sm:text-3xl font-black text-white leading-tight tracking-tight">
-                  {lang === 'ar' ? 'عضو في Maw2idi بالفعل ؟' : 'Déjà membre de Maw2idi ?'}
+                  {lang === 'ar' ? 'عضو في Maw3idi بالفعل ؟' : 'Déjà membre de Maw3idi ?'}
                 </h3>
                 <p className="text-xs text-teal-100/90 font-medium mt-1">
                   {lang === 'ar' ? 'سجّل دخولك الآن للوصول إلى مواعيدك وسجلك الطبي بكل سهولة وأمان.' : 'Connectez-vous pour retrouver vos rendez-vous et votre suivi médical.'}
@@ -763,7 +763,7 @@ export default function LoginModal({
           {/* Bottom Community Card */}
           <div className="relative z-10 pt-2">
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/20 shadow-xl flex items-center gap-3">
-              <img src="/images/medical-team.png" alt="Saha.tn Santé" className="w-12 h-12 object-contain shrink-0 drop-shadow-lg" />
+              <img src="/images/medical-team.png" alt="Maw3idi Santé" className="w-12 h-12 object-contain shrink-0 drop-shadow-lg" />
               <div className="space-y-0.5">
                 <div className="text-xs font-black text-white leading-tight">+1 400 Praticiens Agréés</div>
                 <div className="text-[10px] text-teal-200 font-medium leading-normal">

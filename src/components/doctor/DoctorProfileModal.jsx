@@ -573,7 +573,7 @@ export default function DoctorProfileModal({
       const q = encodeURIComponent(mapSearchText.trim() + ', Tunisie');
       const res = await fetch(
         `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${q}&countrycodes=tn&addressdetails=1&accept-language=${isAr ? 'ar,fr' : 'fr,en'}`,
-        { headers: { 'User-Agent': 'SahaTN-Tunisie-Healthcare' } }
+        { headers: { 'User-Agent': 'Maw3idi-Tunisie-Healthcare' } }
       );
       const results = await res.json();
       if (results && results.length > 0) {
@@ -1173,7 +1173,7 @@ export default function DoctorProfileModal({
                 <h2 className="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2">
                   <span>{isAr ? 'الملف الشخصي وبطاقة الطبيب' : 'Profil & Fiche du Médecin'}</span>
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                    {isAr ? 'موعدي PRO' : 'Maw2idi PRO'}
+                    {isAr ? 'موعدي PRO' : 'Maw3idi PRO'}
                   </span>
                 </h2>
                 <p className="text-xs text-teal-100/80">

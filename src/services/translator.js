@@ -1,5 +1,5 @@
 /**
- * SahaTN / Maw2idi — Real-Time Translation Engine (FR <-> AR)
+ * Maw3idi — Real-Time Translation Engine (FR <-> AR)
  * Translates dynamic content (e.g. Doctor Presentation, Bio, Titles, Reviews)
  * in real-time when the user switches languages, without relying only on static dictionaries.
  *

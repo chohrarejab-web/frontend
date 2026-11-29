@@ -236,7 +236,7 @@ export default function PrescriptionVerifyPage() {
                 <span className="text-[10px] bg-emerald-200/60 dark:bg-emerald-900/80 text-emerald-900 dark:text-emerald-100 px-2 py-0.5 rounded-full font-mono font-bold">AUTHENTIQUE</span>
               </h3>
               <p className="text-xs text-emerald-700 dark:text-emerald-300 mt-0.5">
-                {cert?.authority || "Conseil National de l'Ordre des Médecins de Tunisie (CNOMT)"} &bull; Système National SahaTN
+                {cert?.authority || "Conseil National de l'Ordre des Médecins de Tunisie (CNOMT)"} &bull; Système National Maw3idi
               </p>
             </div>
           </div>
@@ -347,7 +347,7 @@ export default function PrescriptionVerifyPage() {
 
         <div className="text-center pt-2 print:hidden no-print">
           <Link to="/" className="text-xs text-[#0086cd] hover:text-[#0070ab] font-bold hover:underline">
-            &larr; Retour à l'accueil SahaTN (موعدي)
+            &larr; Retour à l'accueil Maw3idi (موعدي)
           </Link>
         </div>
 

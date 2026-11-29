@@ -714,7 +714,7 @@ export default function AdminTablesTab({
               ) : isReviewsTable ? (
                 /* ════════ RENDER REVIEWS TABLE ════════ */
                 paginatedRows.map((row, idx) => {
-                  const patientName = row.patientName || row.patient || 'Patient Maw2idi';
+                  const patientName = row.patientName || row.patient || 'Patient Maw3idi';
                   const resolvedDocId = row.doctorId || 'doc-1';
                   const doctorName = row.doctor || DOCTOR_NAMES_MAP[resolvedDocId] || (row.reply && row.reply.doctorName) || 'Dr. Selim Ben Ali';
                   const ratingNum = Number(row.rating || 5);
@@ -867,7 +867,7 @@ export default function AdminTablesTab({
                           </div>
                           <div>
                             <span className="font-black text-slate-900 dark:text-white block">
-                              {row.name || 'Utilisateur Maw2idi'}
+                              {row.name || 'Utilisateur Maw3idi'}
                             </span>
                             <span className="text-[10px] text-slate-400 font-mono">
                               ID: {row.uuid || row.id || `usr-${idx}`}
@@ -1759,7 +1759,7 @@ export default function AdminTablesTab({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
                     <div>
                       <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                        Formule d'Abonnement Maw2idi
+                        Formule d'Abonnement Maw3idi
                       </label>
                       <select
                         value={editRow.offer || editRow.subscriptionPlan || 'pro'}
@@ -1933,7 +1933,7 @@ export default function AdminTablesTab({
                   </span>
                   <div className="flex items-center gap-2">
                     <span className="font-extrabold text-slate-900 dark:text-white text-sm">
-                      {viewReviewDetails.patientName || viewReviewDetails.patient || 'Patient Maw2idi'}
+                      {viewReviewDetails.patientName || viewReviewDetails.patient || 'Patient Maw3idi'}
                     </span>
                     {viewReviewDetails.verified !== false && (
                       <span className="bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[9px] font-black px-1.5 py-0.5 rounded-full">

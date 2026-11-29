@@ -154,7 +154,7 @@ export default function DoctorEhrTab({ doctorId = 'doc-1', doctorName = 'Dr. Sel
           cnamNumber: apt.cnamCarnet || apt.cnamNumber || 'Non renseigné',
           summary: `${apt.type || 'Consultation'} · ${apt.date || 'Récemment'}`,
           allergies: apt.allergies || (isAr ? 'لا توجد حساسية معروفة مسجلة' : 'Aucune allergie connue signalée'),
-          history: apt.history || (isAr ? 'استشارة بعيادة SahaTN' : 'Consultation cabinet SahaTN'),
+          history: apt.history || (isAr ? 'استشارة بعيادة Maw3idi' : 'Consultation cabinet Maw3idi'),
           records: [
             {
               id: `rec-apt-${idx}`,

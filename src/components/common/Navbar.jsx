@@ -101,11 +101,11 @@ export default function Navbar({ onOpenLogin, onOpenSignup }) {
         <Link to="/" className="flex items-center gap-2 group shrink-0">
           <img
             src="/images/logo.png"
-            alt={lang === 'ar' ? 'موعدي' : 'Maw2idi'}
+            alt={lang === 'ar' ? 'موعدي' : 'Maw3idi'}
             className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-xl object-contain shadow-xs transition-transform group-hover:scale-105 duration-300 bg-white/95 p-0.5"
           />
           <span className="text-xl sm:text-2xl md:text-3xl font-black text-white tracking-tight">
-            {lang === 'ar' ? 'موعدي' : 'Maw2idi'}
+            {lang === 'ar' ? 'موعدي' : 'Maw3idi'}
           </span>
         </Link>
 
@@ -157,7 +157,7 @@ export default function Navbar({ onOpenLogin, onOpenSignup }) {
                 type="button"
                 onClick={() => setShowNotifs(!showNotifs)}
                 className="p-1.5 sm:p-2 rounded-full text-white/90 hover:text-white hover:bg-white/15 transition-all relative cursor-pointer"
-                title="Notifications Maw2idi"
+                title="Notifications Maw3idi"
               >
                 <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
                 {unreadCount > 0 && (
@@ -364,7 +364,7 @@ export default function Navbar({ onOpenLogin, onOpenSignup }) {
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="text-xs sm:text-sm font-black text-slate-900 dark:text-white truncate">
-                          {user?.name || 'Utilisateur Maw2idi'}
+                          {user?.name || 'Utilisateur Maw3idi'}
                         </div>
                         <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                           {user?.email || ''}
@@ -484,9 +484,9 @@ export default function Navbar({ onOpenLogin, onOpenSignup }) {
               className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-teal-500/10 dark:bg-slate-800/50"
             >
               <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2">
-                <img src="/images/logo.png" alt={lang === 'ar' ? 'موعدي' : 'Maw2idi'} className="w-8 h-8 rounded-xl object-contain bg-white p-0.5 shadow-xs" />
+                <img src="/images/logo.png" alt={lang === 'ar' ? 'موعدي' : 'Maw3idi'} className="w-8 h-8 rounded-xl object-contain bg-white p-0.5 shadow-xs" />
                 <span className="text-xl font-black text-teal-600 dark:text-teal-400">
-                  {lang === 'ar' ? 'موعدي' : 'Maw2idi'}
+                  {lang === 'ar' ? 'موعدي' : 'Maw3idi'}
                 </span>
               </Link>
               <button
@@ -514,7 +514,7 @@ export default function Navbar({ onOpenLogin, onOpenSignup }) {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-black text-slate-900 dark:text-white truncate">
-                        {user?.name || 'Utilisateur Maw2idi'}
+                        {user?.name || 'Utilisateur Maw3idi'}
                       </div>
                       <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
                         {user?.email || ''}
@@ -531,7 +531,7 @@ export default function Navbar({ onOpenLogin, onOpenSignup }) {
               ) : (
                 <div className="p-4 bg-teal-50 dark:bg-teal-950/40 rounded-2xl border border-teal-200/60 dark:border-teal-800/40 text-center space-y-2.5">
                   <p className="text-xs font-bold text-slate-600 dark:text-slate-300">
-                    {isRtl ? 'مرحباً بك في منصة موعدي الطبية' : 'Bienvenue sur la plateforme Maw2idi'}
+                    {isRtl ? 'مرحباً بك في منصة موعدي الطبية' : 'Bienvenue sur la plateforme Maw3idi'}
                   </p>
                   <div className="grid grid-cols-2 gap-2">
                     <button

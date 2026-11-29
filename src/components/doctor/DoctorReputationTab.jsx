@@ -451,11 +451,11 @@ export default function DoctorReputationTab({ doctorId = 'doc-1', doctorName = '
 
           </div>
 
-          {/* Charte Éthique Saha.tn */}
+          {/* Charte Éthique Maw3idi */}
           <div className="bg-[#F0FDF4] dark:bg-emerald-950/30 border border-[#BBF7D0] dark:border-emerald-800 rounded-2xl p-4 space-y-1.5 shadow-2xs">
             <div className="flex items-center gap-2 text-xs font-bold text-[#065F46] dark:text-emerald-300">
               <span className="w-2 h-2 rounded-full bg-[#0284C7]"></span>
-              <span>Charte Éthique Maw2idi</span>
+              <span>Charte Éthique Maw3idi</span>
             </div>
             <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
               Conformément aux directives de l'Ordre National des Médecins, seuls les patients ayant honoré un rendez-vous vérifié peuvent déposer un avis certifié.

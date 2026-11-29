@@ -431,8 +431,8 @@ export function resolveBadge(badgeText, targetLang = 'fr') {
   const badgePairs = [
     { fr: 'Conventionné CNAM', ar: 'متعاقد مع الكنام' },
     { fr: 'Téléconsultation vidéo disponible', ar: 'استشارة طبية عن بعد متاحة' },
-    { fr: 'Praticien Vérifié SahaTN', ar: 'طبيب معتمد وموثق SahaTN' },
-    { fr: 'Praticien Vérifié Maw2idi', ar: 'طبيب معتمد وموثق Maw2idi' },
+    { fr: 'Praticien Vérifié Maw3idi', ar: 'طبيب معتمد وموثق Maw3idi' },
+    { fr: 'Praticien Vérifié Maw3idi', ar: 'طبيب معتمد وموثق Maw3idi' },
     { fr: 'Secteur Libre', ar: 'قطاع حر' },
     { fr: 'Disponible Aujourd\'hui', ar: 'متاح اليوم' },
     { fr: 'Recommandé', ar: 'موصى به' }

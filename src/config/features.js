@@ -1,5 +1,5 @@
 /**
- * Configuration des fonctionnalités SahaTN (Feature Flags)
+ * Configuration des fonctionnalités Maw3idi (Feature Flags)
  * 
  * Pour réactiver la notation et les avis patients sur l'ensemble de la plateforme
  * (fiche praticien, recherche soignants, tableau de bord médecin),

@@ -139,13 +139,13 @@ CREATE TABLE IF NOT EXISTS users (
           >
             <img
               src="/images/logo.png"
-              alt={lang === 'ar' ? 'موعدي' : 'Maw2idi'}
+              alt={lang === 'ar' ? 'موعدي' : 'Maw3idi'}
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl object-contain shadow-xs p-0.5 shrink-0 group-hover:scale-105 transition-transform bg-white/95"
             />
 
             <div className="leading-tight">
               <div className="flex items-center gap-1.5 font-black text-white text-base tracking-tight group-hover:text-teal-100 transition-colors">
-                <span>{lang === 'ar' ? 'موعدي' : 'Maw2idi'}</span>
+                <span>{lang === 'ar' ? 'موعدي' : 'Maw3idi'}</span>
                 {lang !== 'ar' && <span className="font-normal font-sans text-sm">موعدي</span>}
               </div>
               <div className="text-[10px] font-bold text-teal-100 tracking-wider uppercase opacity-95">
@@ -164,10 +164,10 @@ CREATE TABLE IF NOT EXISTS users (
             to="/"
             id="admin-header-home-btn"
             className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold transition-all cursor-pointer active:scale-95 shadow-xs shrink-0"
-            title={lang === 'ar' ? "العودة إلى الموقع العام Maw2idi" : "Retourner au site public Maw2idi"}
+            title={lang === 'ar' ? "العودة إلى الموقع العام Maw3idi" : "Retourner au site public Maw3idi"}
           >
             <Home className="w-3.5 h-3.5 text-white" />
-            <span className="hidden sm:inline">{lang === 'ar' ? 'الرئيسية العامة' : 'Accueil Maw2idi'}</span>
+            <span className="hidden sm:inline">{lang === 'ar' ? 'الرئيسية العامة' : 'Accueil Maw3idi'}</span>
           </Link>
 
           {/* Button: Refresh Data / Actualiser */}

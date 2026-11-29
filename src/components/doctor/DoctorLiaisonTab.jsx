@@ -185,7 +185,7 @@ export default function DoctorLiaisonTab({
       setFormError(
         isAr
           ? 'تنبيه: يجب اختيار طبيب زميل مسجل ومعتمد على المنصة من قائمة الاقتراحات.'
-          : 'Le médecin destinataire doit obligatoirement être inscrit et sélectionné sur la plateforme Maw2idi.'
+          : 'Le médecin destinataire doit obligatoirement être inscrit et sélectionné sur la plateforme Maw3idi.'
       );
       return;
     }
@@ -485,7 +485,7 @@ export default function DoctorLiaisonTab({
                     <span className="text-rose-500 mx-1">*</span>
                   </div>
                   <span className="text-[11px] text-[#00A896] font-bold">
-                    ✓ {isAr ? 'يجب أن يكون مسجلاً على منصة موعدي' : 'Doit être inscrit sur Maw2idi'}
+                    ✓ {isAr ? 'يجب أن يكون مسجلاً على منصة موعدي' : 'Doit être inscrit sur Maw3idi'}
                   </span>
                 </label>
 
@@ -512,7 +512,7 @@ export default function DoctorLiaisonTab({
                           </h5>
                           <span className="bg-[#00A896] text-white text-[10px] font-black px-2 py-0.5 rounded-full flex items-center gap-1">
                             <CheckCircle className="w-3 h-3" />
-                            <span>{isAr ? 'طبيب معتمد على المنصة' : 'Praticien Vérifié Maw2idi'}</span>
+                            <span>{isAr ? 'طبيب معتمد على المنصة' : 'Praticien Vérifié Maw3idi'}</span>
                           </span>
                         </div>
                         <p className="text-xs text-slate-600 dark:text-slate-300 font-bold truncate mt-0.5">
@@ -625,11 +625,11 @@ export default function DoctorLiaisonTab({
                             <h5 className="text-xs sm:text-sm font-black text-rose-900 dark:text-rose-200">
                               {isAr
                                 ? 'لم يتم العثور على طبيب بهذا الاسم مسجل على المنصة !'
-                                : 'Aucun médecin correspondant inscrit sur Maw2idi !'}
+                                : 'Aucun médecin correspondant inscrit sur Maw3idi !'}
                             </h5>
                             <p className="text-xs text-rose-700 dark:text-rose-300/90 leading-relaxed max-w-md mx-auto">
                               {isAr
-                                ? 'يشترط بروتوكول الإحالة المشفر أن يكون الطبيب الزميل المستلم يملك حساباً مسجلاً ومفعلاً على Maw2idi لتسليم الملف الطبي بسرية تامة.'
+                                ? 'يشترط بروتوكول الإحالة المشفر أن يكون الطبيب الزميل المستلم يملك حساباً مسجلاً ومفعلاً على Maw3idi لتسليم الملف الطبي بسرية تامة.'
                                 : 'Le confrère destinataire doit obligatoirement disposer d\'un compte praticien actif sur la plateforme pour recevoir ce dossier crypté.'}
                             </p>
                           </div>
@@ -647,7 +647,7 @@ export default function DoctorLiaisonTab({
                           </p>
                           <p className="font-medium">
                             {isAr
-                              ? `الاسم "${recipientQuery}" غير موجود ضمن قائمة الأطباء المعتمدين على Maw2idi. يرجى اختيار زميل مسجل.`
+                              ? `الاسم "${recipientQuery}" غير موجود ضمن قائمة الأطباء المعتمدين على Maw3idi. يرجى اختيار زميل مسجل.`
                               : `Le nom "${recipientQuery}" n'est pas répertorié parmi les soignants actifs. Veuillez choisir un praticien inscrit.`}
                           </p>
                         </div>
@@ -754,7 +754,7 @@ export default function DoctorLiaisonTab({
                   }`}
                   title={
                     !selectedRecipient
-                      ? (isAr ? 'يجب اختيار طبيب مسجل على المنصة أولاً' : 'Veuillez sélectionner un médecin inscrit sur Maw2idi')
+                      ? (isAr ? 'يجب اختيار طبيب مسجل على المنصة أولاً' : 'Veuillez sélectionner un médecin inscrit sur Maw3idi')
                       : ''
                   }
                 >
@@ -767,7 +767,7 @@ export default function DoctorLiaisonTab({
                     <>
                       <Send className="w-4 h-4 rtl:rotate-180" />
                       <span>
-                        {isAr ? 'إرسال إلى الطبيب الزميل عبر Maw2idi ✈️' : 'Transmettre au Confrère via Maw2idi ✈️'}
+                        {isAr ? 'إرسال إلى الطبيب الزميل عبر Maw3idi ✈️' : 'Transmettre au Confrère via Maw3idi ✈️'}
                       </span>
                     </>
                   )}
@@ -1096,7 +1096,7 @@ export default function DoctorLiaisonTab({
 
                 <div className="text-end space-y-0.5 text-xs text-slate-600">
                   <span className="inline-block bg-[#00A896] text-white text-[10px] font-black px-2 py-0.5 rounded">
-                    Maw2idi e-Santé
+                    Maw3idi e-Santé
                   </span>
                   <p className="font-mono text-[11px] text-slate-500">Réf: {modalLetter.id}</p>
                   <p className="font-bold">
@@ -1148,7 +1148,7 @@ export default function DoctorLiaisonTab({
               {/* Official Seal / Signature Footer */}
               <div className="pt-6 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
                 <div className="space-y-1">
-                  <p className="font-bold text-slate-700">Signature Électronique Certifiée Maw2idi</p>
+                  <p className="font-bold text-slate-700">Signature Électronique Certifiée Maw3idi</p>
                   <p className="text-[10px] text-slate-400">Cryptage certifié conforme Loi Organique n° 2004-63 (INPDP Tunisie)</p>
                 </div>
                 <div className="text-center border-2 border-dashed border-teal-600/40 p-2 rounded-xl text-[11px] font-black text-teal-800">

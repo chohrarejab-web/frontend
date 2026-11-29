@@ -383,7 +383,7 @@ export default function LandingPage({ onOpenLogin }) {
                 <div className="absolute w-[68%] h-[68%] rounded-full bg-[#00b4b6] overflow-hidden flex items-center justify-center shadow-2xl border-4 border-white">
                   <img
                     src="/images/landing_hero_doctor.avif"
-                    alt={isAr ? 'طبيب ممارس Maw2idi' : 'Médecin Praticien Maw2idi'}
+                    alt={isAr ? 'طبيب ممارس Maw3idi' : 'Médecin Praticien Maw3idi'}
                     fetchPriority="high"
                     decoding="async"
                     className="w-full h-full object-cover object-center scale-100"
@@ -964,7 +964,7 @@ export default function LandingPage({ onOpenLogin }) {
             <div className="lg:col-span-5 reveal-scroll-left flex justify-center">
               <img
                 src="/images/how_it_works_user.avif"
-                alt={isAr ? 'كيف يعمل Maw2idi' : 'Comment fonctionne Maw2idi'}
+                alt={isAr ? 'كيف يعمل Maw3idi' : 'Comment fonctionne Maw3idi'}
                 loading="lazy"
                 decoding="async"
                 className="w-full max-w-[460px] h-auto object-cover rounded-[32px] shadow-lg hover:shadow-2xl hover:scale-[1.02] transition-all duration-500"
@@ -982,13 +982,13 @@ export default function LandingPage({ onOpenLogin }) {
                     <div dir="rtl">
                       <span>كيف يعمل</span> <br />
                       <span className="text-[#483d73] dark:text-white font-extrabold">
-                        موعدي (Maw2idi) ؟
+                        موعدي (Maw3idi) ؟
                       </span>
                     </div>
                   ) : (
                     <>
                       Comment fonctionne <br />
-                      <span className="text-[#483d73] dark:text-white font-extrabold">Maw2idi ?</span>
+                      <span className="text-[#483d73] dark:text-white font-extrabold">Maw3idi ?</span>
                     </>
                   )}
                 </h2>
@@ -1218,7 +1218,7 @@ export default function LandingPage({ onOpenLogin }) {
               <div className="w-64 h-64 sm:w-72 sm:h-72 rounded-[40px] bg-[#00b4b6] p-2 shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500 overflow-hidden">
                 <img
                   src="/images/doctor_selim.avif"
-                  alt={isAr ? 'فضاء الممارس Maw2idi' : 'Espace Soignant Maw2idi'}
+                  alt={isAr ? 'فضاء الممارس Maw3idi' : 'Espace Soignant Maw3idi'}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover rounded-[32px]"

@@ -285,7 +285,7 @@ export default function DoctorHeader({
         
         {/* ════════ 1. LEFT: LOGOS & INTERACTIVE DOCTOR PROFILE (Order 1 on all screens) ════════ */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1 min-[1440px]:flex-initial order-1">
-          {/* Brand Logo: Maw2idi (compact icon-only on mobile app so Row 1 never wraps) */}
+          {/* Brand Logo: Maw3idi (compact icon-only on mobile app so Row 1 never wraps) */}
           {!mobileMode && (
             <>
               <Link
@@ -297,11 +297,11 @@ export default function DoctorHeader({
               >
                 <img
                   src="/images/logo.png"
-                  alt={lang === 'ar' ? 'موعدي' : 'Maw2idi'}
+                  alt={lang === 'ar' ? 'موعدي' : 'Maw3idi'}
                   className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg object-contain shadow-xs group-hover:scale-105 transition-transform bg-white/95 p-0.5"
                 />
                 <span className="text-sm sm:text-base font-black tracking-tight text-white whitespace-nowrap hidden min-[380px]:inline">
-                  {lang === 'ar' ? 'موعدي' : 'Maw2idi'}
+                  {lang === 'ar' ? 'موعدي' : 'Maw3idi'}
                 </span>
               </Link>
               <div className="h-5 sm:h-6 w-px bg-slate-700/80 hidden xs:block"></div>
@@ -421,10 +421,10 @@ export default function DoctorHeader({
               to="/"
               id="doctor-header-home-btn"
               className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold transition-all cursor-pointer active:scale-95 shadow-xs shrink-0"
-              title={lang === 'ar' ? "العودة إلى الصفحة الرئيسية للموقع Maw2idi" : "Retour à la page d'accueil principale Maw2idi"}
+              title={lang === 'ar' ? "العودة إلى الصفحة الرئيسية للموقع Maw3idi" : "Retour à la page d'accueil principale Maw3idi"}
             >
               <Home className="w-3.5 h-3.5 text-teal-300 shrink-0" />
-              <span className="hidden min-[1600px]:inline whitespace-nowrap">{lang === 'ar' ? 'الرئيسية' : 'Accueil Maw2idi'}</span>
+              <span className="hidden min-[1600px]:inline whitespace-nowrap">{lang === 'ar' ? 'الرئيسية' : 'Accueil Maw3idi'}</span>
               <span className="hidden min-[1440px]:inline min-[1600px]:hidden whitespace-nowrap">{lang === 'ar' ? 'الرئيسية' : 'Accueil'}</span>
             </Link>
           )}

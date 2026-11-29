@@ -341,7 +341,7 @@ export default function AdminDashboardPage() {
                         {t('admin_sql_title', 'Console Interactive SQL PostgreSQL')}
                       </h2>
                       <p className="text-xs text-slate-400">
-                        {t('admin_sql_subtitle', 'Exécutez vos requêtes sécurisées sur le schéma relationnel SahaTN.')}
+                        {t('admin_sql_subtitle', 'Exécutez vos requêtes sécurisées sur le schéma relationnel Maw3idi.')}
                       </p>
                     </div>
                   </div>

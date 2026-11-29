@@ -675,11 +675,11 @@ trailer
             <Link to="/" className="flex items-center gap-2.5 group">
               <img
                 src="/images/logo.png"
-                alt={lang === 'ar' ? 'موعدي' : 'Maw2idi'}
+                alt={lang === 'ar' ? 'موعدي' : 'Maw3idi'}
                 className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-contain shadow-xs transition-transform group-hover:scale-105 duration-300 bg-white/95 p-0.5"
               />
               <span className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                {lang === 'ar' ? 'موعدي' : 'Maw2idi'}
+                {lang === 'ar' ? 'موعدي' : 'Maw3idi'}
               </span>
             </Link>
 
@@ -1723,7 +1723,7 @@ trailer
                       </div>
 
                       <p className="text-xs text-slate-600 leading-relaxed font-medium">
-                        Votre fiche de demande a bien été transmise à la direction médicale SahaTN. Votre dossier est désormais visible dans la console d'administration pour validation.
+                        Votre fiche de demande a bien été transmise à la direction médicale Maw3idi. Votre dossier est désormais visible dans la console d'administration pour validation.
                       </p>
 
                       {/* Automated Email Confirmation Banner */}
@@ -1882,7 +1882,7 @@ trailer
                           onClick={() => alert(
                             lang === 'ar'
                               ? 'لاسترجاع كلمة المرور، يرجى استخدام الاسترجاع عبر البريد الإلكتروني أو التواصل مع دعم موعدي.'
-                              : 'Pour réinitialiser votre mot de passe, veuillez utiliser la récupération par email ou contacter le support SahaTN.'
+                              : 'Pour réinitialiser votre mot de passe, veuillez utiliser la récupération par email ou contacter le support Maw3idi.'
                           )}
                           className="text-xs text-[#0086cd] dark:text-cyan-400 hover:underline font-semibold cursor-pointer"
                         >
@@ -2086,7 +2086,7 @@ trailer
               {isAr ? 'موصى به من قبل زملائك الأطباء في تونس' : 'Recommandé par vos confrères en Tunisie'}
             </h2>
             <p id="doc-reviews-subtitle" className="text-sm sm:text-lg text-slate-600 dark:text-slate-300 font-medium">
-              {isAr ? 'اكتشف كيف يغير Maw2idi الحياة اليومية للعيادات الطبية التونسية.' : 'Découvrez comment SahaTN transforme le quotidien des cabinets médicaux.'}
+              {isAr ? 'اكتشف كيف يغير Maw3idi الحياة اليومية للعيادات الطبية التونسية.' : 'Découvrez comment Maw3idi transforme le quotidien des cabinets médicaux.'}
             </p>
           </div>
 
@@ -2097,8 +2097,8 @@ trailer
                 <div className="flex items-center gap-1.5 text-amber-400 text-base">★ ★ ★ ★</div>
                 <p id="doc-review1-text" className="text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed font-medium italic">
                   {isAr 
-                    ? '«غيّر Maw2idi إدارة عيادتي بالكامل. ساهمت تنبيهات واتساب في تقليل المواعيد الفائتة بأكثر من 80%. وأخيراً ارتاحت السكرتارية من ضغط المكالمات المستمر.»'
-                    : '« SahaTN a complètement transformé la gestion de mon cabinet. Les rappels WhatsApp ont réduit les rendez-vous manqués de plus de 80%. Mon secrétariat souffle enfin. »'}
+                    ? '«غيّر Maw3idi إدارة عيادتي بالكامل. ساهمت تنبيهات واتساب في تقليل المواعيد الفائتة بأكثر من 80%. وأخيراً ارتاحت السكرتارية من ضغط المكالمات المستمر.»'
+                    : '« Maw3idi a complètement transformé la gestion de mon cabinet. Les rappels WhatsApp ont réduit les rendez-vous manqués de plus de 80%. Mon secrétariat souffle enfin. »'}
                 </p>
               </div>
               <div className="flex items-center gap-3.5 pt-4 border-t border-slate-200/70 dark:border-slate-800">
@@ -2140,7 +2140,7 @@ trailer
                 <p id="doc-review3-text" className="text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed font-medium italic">
                   {isAr
                     ? '«تم التثبيت في أقل من 24 ساعة بمساعدة فريق المنصة. الدعم الفني فائق الاستجابة ومحلي في تونس. أنصح به بشدة لكل زميل!»'
-                    : "« L'installation s'est faite en moins de 24h avec l'accompagnement de l'équipe SahaTN. L'assistance technique est ultra-réactive en Tunisie. Je recommande vivement ! »"}
+                    : "« L'installation s'est faite en moins de 24h avec l'accompagnement de l'équipe Maw3idi. L'assistance technique est ultra-réactive en Tunisie. Je recommande vivement ! »"}
                 </p>
               </div>
               <div className="flex items-center gap-3.5 pt-4 border-t border-slate-200/70 dark:border-slate-800">
@@ -2179,7 +2179,7 @@ trailer
               className="w-full p-5 sm:p-6 text-start font-extrabold text-sm sm:text-base text-[#002b49] dark:text-white flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer"
             >
               <span id="doc-faq1-q">
-                {isAr ? 'كم من الوقت يستغرق إعداد وتفعيل المنصة في عيادتي؟' : 'Combien de temps prend la mise en place de SahaTN dans mon cabinet ?'}
+                {isAr ? 'كم من الوقت يستغرق إعداد وتفعيل المنصة في عيادتي؟' : 'Combien de temps prend la mise en place de Maw3idi dans mon cabinet ?'}
               </span>
               <span id="faq-1-icon" className="text-[#0086cd] font-black text-xl">{openFaq === 1 ? '－' : '＋'}</span>
             </button>
@@ -2256,8 +2256,8 @@ trailer
               <div id="faq-4" className="px-5 sm:px-6 pb-6 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-4 font-medium animate-fadeIn text-start">
                 <span id="doc-faq4-a">
                   {isAr
-                    ? 'نعم، يدعم Maw2idi التعريفات التعاقدية للكنام، والحساب التلقائي لمبالغ الاسترجاع، وإصدار جداول التعويضات الرسمية المعتمدة.'
-                    : 'Oui, SahaTN gère les tarifs conventionnés CNAM, le calcul automatique des remboursements et la génération conforme des bordereaux de remboursement.'}
+                    ? 'نعم، يدعم Maw3idi التعريفات التعاقدية للكنام، والحساب التلقائي لمبالغ الاسترجاع، وإصدار جداول التعويضات الرسمية المعتمدة.'
+                    : 'Oui, Maw3idi gère les tarifs conventionnés CNAM, le calcul automatique des remboursements et la génération conforme des bordereaux de remboursement.'}
                 </span>
               </div>
             )}

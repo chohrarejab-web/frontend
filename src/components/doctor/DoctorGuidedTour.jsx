@@ -104,7 +104,7 @@ export const TOUR_DEFINITIONS = {
     },
     {
       target: 'whatsapp-templates',
-      titleFr: '2. Modèles Officiels Maw2idi',
+      titleFr: '2. Modèles Officiels Maw3idi',
       titleAr: '2. نماذج الرسائل المعتمدة',
       descFr: 'Gagnez du temps avec les modèles prêts à l’envoi : confirmation de RDV avec lien GPS Google Maps de votre cabinet, rappel de la veille, ou avis de retard.',
       descAr: 'نماذج جاهزة فورية: تأكيد الموعد مع رابط خريطة العيادة GPS، التذكير المسبق بالموعد أو إشعار تأخير طارئ.',
@@ -239,8 +239,8 @@ export const TOUR_DEFINITIONS = {
     },
     {
       target: 'liaison-send-btn',
-      titleFr: '3. Transmission Sécurisée Maw2idi',
-      titleAr: '3. الإرسال الآمن عبر منصة Maw2idi',
+      titleFr: '3. Transmission Sécurisée Maw3idi',
+      titleAr: '3. الإرسال الآمن عبر منصة Maw3idi',
       descFr: 'Expédiez le courrier médical crypté de bout en bout et conforme aux recommandations déontologiques de l’Ordre des Médecins.',
       descAr: 'إرسال التقرير الطبي مشفراً ومطابقاً للضوابط الرسمية لعمادة الأطباء التونسية بنقرة واحدة.',
       position: 'top'
@@ -279,7 +279,7 @@ export const TOUR_DEFINITIONS = {
       target: 'reputation-kpis',
       titleFr: '1. Score d’Évaluation & Taux de Satisfaction',
       titleAr: '1. مؤشرات التقييم ونسبة رضا المرضى',
-      descFr: 'Suivez votre note moyenne certifiée, le nombre total d’avis vérifiés Maw2idi et la répartition par critères (ponctualité, écoute, hygiène).',
+      descFr: 'Suivez votre note moyenne certifiée, le nombre total d’avis vérifiés Maw3idi et la répartition par critères (ponctualité, écoute, hygiène).',
       descAr: 'متابعة المعدل العام للتقييم، عدد الآراء المعتمدة ونسب الرضا بحسب معايير الدقة وحسن الاستماع ونظافة العيادة.',
       position: 'bottom'
     },
@@ -591,7 +591,7 @@ export default function DoctorGuidedTour({
               </span>
               <div>
                 <span className="text-[10px] font-black uppercase text-teal-600 dark:text-teal-400 tracking-wider">
-                  {isAr ? 'دليل الاستخدام التفاعلي' : 'Tutoriel Interactif Maw2idi'}
+                  {isAr ? 'دليل الاستخدام التفاعلي' : 'Tutoriel Interactif Maw3idi'}
                 </span>
                 <div className="text-xs font-extrabold text-slate-800 dark:text-white">
                   {isAr ? `الخطوة ${currentStepIndex + 1} من ${steps.length}` : `Étape ${currentStepIndex + 1} sur ${steps.length}`}

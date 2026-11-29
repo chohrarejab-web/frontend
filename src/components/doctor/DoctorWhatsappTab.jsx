@@ -56,12 +56,12 @@ Vous pouvez vous présenter à {TIME} sans attente prolongée. Merci de votre co
 يمكنكم الحضور في تمام الساعة {TIME} دون انتظار طويل. شكراً جزيلاً لتفهمكم.`
   },
   resultats_prets: {
-    fr: `Information SahaTN : Bonjour {PATIENT_NAME}, vos résultats d'analyses et bilans ont été validés par le {DOCTOR_NAME}.
+    fr: `Information Maw3idi : Bonjour {PATIENT_NAME}, vos résultats d'analyses et bilans ont été validés par le {DOCTOR_NAME}.
 
-Ils sont consultables dès à présent dans votre Espace Patient sécurisé Saha.tn.`,
-    ar: `إشعار من منصة صحة تونس (SahaTN): مرحباً {PATIENT_NAME}، تمت مراجعة والمصادقة على نتائج تحاليلكم وفحوصاتكم الطبية من قبل {DOCTOR_NAME}.
+Ils sont consultables dès à présent dans votre Espace Patient sécurisé Maw3idi.`,
+    ar: `إشعار من منصة صحة تونس (Maw3idi): مرحباً {PATIENT_NAME}، تمت مراجعة والمصادقة على نتائج تحاليلكم وفحوصاتكم الطبية من قبل {DOCTOR_NAME}.
 
-يمكنكم الاطلاع عليها الآن بكل أمان عبر فضائكم الصحي الخاص على: Saha.tn`
+يمكنكم الاطلاع عليها الآن بكل أمان عبر فضائكم الصحي الخاص على: Maw3idi`
   }
 };
 
@@ -820,7 +820,7 @@ export default function DoctorWhatsappTab({
                         {/* Network Latency & Carrier Metadata */}
                         <div className="flex flex-wrap items-center gap-3 mt-2 text-[10px] text-slate-400 dark:text-slate-500 font-mono">
                           <span>⏱️ {dateStr}</span>
-                          <span>🏢 {comm.carrier || 'Passerelle SahaTN'}</span>
+                          <span>🏢 {comm.carrier || 'Passerelle Maw3idi'}</span>
                           {comm.networkLatencyMs && (
                             <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
                               ⚡ {comm.networkLatencyMs}ms

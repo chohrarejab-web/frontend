@@ -14,7 +14,7 @@ export default function CabinetSyncBanner() {
         </span>{' '}
         {isAr
           ? 'المواعيد المعروضة للمرضى في بحث موعيدي ووحدة الحجز تتكيف فوراً مع جدول الأوقات هذا والمدة المتوسطة لكل مريض.'
-          : "Les créneaux visibles par les patients dans la recherche SahaTN et le module de réservation s'adaptent instantanément à cette grille d'horaires et à la durée moyenne par patient."}
+          : "Les créneaux visibles par les patients dans la recherche Maw3idi et le module de réservation s'adaptent instantanément à cette grille d'horaires et à la durée moyenne par patient."}
       </p>
     </div>
   );

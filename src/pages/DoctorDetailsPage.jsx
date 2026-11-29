@@ -1453,7 +1453,7 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
                   </span>
                 )}
                 <span className="bg-cyan-50/90 dark:bg-cyan-950/50 text-[#0086cd] dark:text-cyan-300 border border-cyan-200/90 dark:border-cyan-800/80 px-3.5 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-2xs">
-                  📍 {isAr ? 'ممارس معتمد ومسجل' : 'Praticien Vérifié Maw2idi'}
+                  📍 {isAr ? 'ممارس معتمد ومسجل' : 'Praticien Vérifié Maw3idi'}
                 </span>
                 {/* Edit Button - only visible for doctor of this profile */}
                 {isDoctorOwner && (
@@ -2447,8 +2447,8 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
                     const rawDigits = String(bookingSuccessData.patientPhone).replace(/\D/g, '');
                     const cleanPhone = rawDigits.length === 8 ? `216${rawDigits}` : (rawDigits.startsWith('216') ? rawDigits : `216${rawDigits}`);
                     const waMsg = isAr
-                      ? `مرحباً ${bookingSuccessData.patientName} 🩺،\nتم تأكيد موعدك الطبي مع ${doctor.name || bookingSuccessData.doctorName} بنجاح.\n📅 التاريخ: ${bookingSuccessData.date}\n⏰ التوقيت: ${bookingSuccessData.time}\n📍 العنوان: ${doctor.address || 'تونس'}\nمنصة SahaTN.`
-                      : `Bonjour ${bookingSuccessData.patientName} 🩺,\nVotre rendez-vous avec ${doctor.name || bookingSuccessData.doctorName} (${doctor.specialtyFr || doctor.specialty || 'Médecin'}) est confirmé.\n📅 Date: ${bookingSuccessData.date} à ${bookingSuccessData.time}\n📍 Lieu: ${doctor.address || 'Cabinet Médical, Tunisie'}\nSahaTN`;
+                      ? `مرحباً ${bookingSuccessData.patientName} 🩺،\nتم تأكيد موعدك الطبي مع ${doctor.name || bookingSuccessData.doctorName} بنجاح.\n📅 التاريخ: ${bookingSuccessData.date}\n⏰ التوقيت: ${bookingSuccessData.time}\n📍 العنوان: ${doctor.address || 'تونس'}\nمنصة Maw3idi.`
+                      : `Bonjour ${bookingSuccessData.patientName} 🩺,\nVotre rendez-vous avec ${doctor.name || bookingSuccessData.doctorName} (${doctor.specialtyFr || doctor.specialty || 'Médecin'}) est confirmé.\n📅 Date: ${bookingSuccessData.date} à ${bookingSuccessData.time}\n📍 Lieu: ${doctor.address || 'Cabinet Médical, Tunisie'}\nMaw3idi`;
                     const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waMsg)}`;
                     return (
                       <a

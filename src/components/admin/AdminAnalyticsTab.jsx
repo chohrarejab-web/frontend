@@ -956,7 +956,7 @@ export default function AdminAnalyticsTab({
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                {t('admin_reviews_table_subtitle', "Derniers avis certifiés et évaluations déposés par les patients sur la plateforme Maw2idi.")}
+                {t('admin_reviews_table_subtitle', "Derniers avis certifiés et évaluations déposés par les patients sur la plateforme Maw3idi.")}
               </p>
             </div>
 
@@ -1000,7 +1000,7 @@ export default function AdminAnalyticsTab({
                           {(rev.patientName || rev.patient || 'P')[0]}
                         </div>
                         <span className="font-bold text-slate-800 dark:text-slate-200">
-                          {rev.patientName || rev.patient || 'Patient Maw2idi'}
+                          {rev.patientName || rev.patient || 'Patient Maw3idi'}
                         </span>
                       </div>
                     </td>

@@ -37,7 +37,7 @@ export default function CabinetProfileSection({
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 font-normal">
             {isAr
               ? 'إعدادات بطاقة الطبيب، بيانات التواصل وجدول أوقات العمل على منصة موعيدي'
-              : 'Paramètres de la fiche praticien, coordonnées et grille des horaires de travail sur Maw2idi'}
+              : 'Paramètres de la fiche praticien, coordonnées et grille des horaires de travail sur Maw3idi'}
           </p>
         </div>
 

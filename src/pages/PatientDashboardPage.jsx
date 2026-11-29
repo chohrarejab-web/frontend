@@ -422,7 +422,7 @@ export default function PatientDashboardPage({ onOpenLogin, onOpenSignup }) {
           status: 'CONFIRMED',
           ticketNumber: 2,
           type: 'TELECONSULT',
-          address: isAr ? 'استشارة طبية بالفيديو Maw2idi' : 'Téléconsultation Vidéo Maw2idi',
+          address: isAr ? 'استشارة طبية بالفيديو Maw3idi' : 'Téléconsultation Vidéo Maw3idi',
           phone: '+216 71 444 555'
         }
       ];
@@ -1883,7 +1883,7 @@ export default function PatientDashboardPage({ onOpenLogin, onOpenSignup }) {
             {/* Boarding Pass Design */}
             <div className="bg-gradient-to-b from-teal-50 to-sky-50 dark:from-teal-950/40 dark:to-sky-950/30 p-5 rounded-2xl border-2 border-dashed border-teal-300 dark:border-teal-700 text-center space-y-3">
               <span className="text-[10px] font-black uppercase text-teal-800 dark:text-teal-300 tracking-wider block">
-                Maw2idi &bull; Billet Officiel de Consultation
+                Maw3idi &bull; Billet Officiel de Consultation
               </span>
               <div className="text-3xl font-black text-[#0086cd]">
                 TICKET #{selectedTicketApt.ticketNumber ? String(selectedTicketApt.ticketNumber).padStart(2, '0') : '04'}

@@ -117,7 +117,7 @@ export default function DoctorTeleconsultTab({ doctorName = 'Dr. Selim Ben Ali' 
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xl">🎥</span>
               <h3 className="font-black text-base sm:text-lg text-slate-900 dark:text-white">
-                {t('doc_teleconsult_title', 'Salon de Téléconsultation Sécurisé SahaTN')}
+                {t('doc_teleconsult_title', 'Salon de Téléconsultation Sécurisé Maw3idi')}
               </h3>
               <span className="bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 text-[10px] font-black px-2.5 py-0.5 rounded-full flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>

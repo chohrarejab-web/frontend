@@ -15,7 +15,7 @@ import { ENABLE_REVIEWS } from '../config/features';
 import { fuzzyMatch, matchDoctor, normalizeText } from '../utils/fuzzySearch';
 import { resolveMedicalTerm } from '../services/translator';
 
-// Static emergency clinics for SOS Mode (Matching SahaTN data.js)
+// Static emergency clinics for SOS Mode (Matching Maw3idi data.js)
 const EMERGENCY_CLINICS_24H = [
   {
     id: 'urg-1',

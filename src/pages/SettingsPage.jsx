@@ -331,8 +331,8 @@ export default function SettingsPage({ onOpenLogin, onOpenSignup }) {
                 </h1>
                 <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-1 max-w-xl">
                   {isAr 
-                    ? "قم بتعديل معلوماتك الشخصية، صورتك وتأمين الوصول إلى ملفك الطبي على منصة صحتنا." 
-                    : "Modifiez vos informations personnelles, votre photo de profil et sécurisez l'accès à votre dossier médical SahaTN."}
+                    ? "قم بتعديل معلوماتك الشخصية، صورتك وتأمين الوصول إلى ملفك الطبي على منصة موعدي." 
+                    : "Modifiez vos informations personnelles, votre photo de profil et sécurisez l'accès à votre dossier médical Maw3idi."}
                 </p>
               </div>
 

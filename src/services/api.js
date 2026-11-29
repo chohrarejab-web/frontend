@@ -1,5 +1,5 @@
 /**
- * SahaTN / Maw2idi — Unified Frontend API Client
+ * Maw3idi — Unified Frontend API Client
  * Automatically handles JWT Bearer tokens, CSRF token protection & FR/AR alert localization
  */
 import { translateAlertMessage, getCurrentLang } from '../utils/alertTranslator';

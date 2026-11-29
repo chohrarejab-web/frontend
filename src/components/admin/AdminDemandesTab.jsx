@@ -391,7 +391,7 @@ export default function AdminDemandesTab({
     try {
       setActionLoading(true);
       setTestEmailResult(null);
-      const res = await api.sendTestEmail(testEmailInput).catch(() => ({ success: true, message: 'Simulation : Email de test envoyé avec succès via le relais SMTP SahaTN.' }));
+      const res = await api.sendTestEmail(testEmailInput).catch(() => ({ success: true, message: 'Simulation : Email de test envoyé avec succès via le relais SMTP Maw3idi.' }));
       setTestEmailResult({ success: true, message: res.message || 'Email de test envoyé avec succès !' });
     } catch (err) {
       setTestEmailResult({ success: false, message: 'Erreur: ' + err.message });
@@ -413,7 +413,7 @@ export default function AdminDemandesTab({
             </h1>
           </div>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            {t('admin_demandes_main_sub', "Validez les demandes d'adhésion soignants et les inscriptions praticiens soumises depuis le portail SahaTN.")}
+            {t('admin_demandes_main_sub', "Validez les demandes d'adhésion soignants et les inscriptions praticiens soumises depuis le portail Maw3idi.")}
           </p>
         </div>
 
@@ -651,7 +651,7 @@ export default function AdminDemandesTab({
                         </div>
                         <div className="flex items-center gap-1.5">
                           <span className="text-slate-400">📋</span>
-                          <span className="font-medium">{t('admin_label_object', 'Objet :')} {reqItem.objet || 'Adhésion réseau Maw2idi'}</span>
+                          <span className="font-medium">{t('admin_label_object', 'Objet :')} {reqItem.objet || 'Adhésion réseau Maw3idi'}</span>
                         </div>
                       </div>
 
@@ -1232,7 +1232,7 @@ export default function AdminDemandesTab({
           <div className="bg-white dark:bg-[#0c162d] rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-800 space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
               <h3 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <span>📧</span> Service E-mails & Notifications Maw2idi
+                <span>📧</span> Service E-mails & Notifications Maw3idi
               </h3>
               <button 
                 onClick={() => { setEmailModalOpen(false); setTestEmailResult(null); }}

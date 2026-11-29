@@ -36,7 +36,7 @@ export default function CabinetScheduleSection({
                   : 'Horaires de Travail & Disponibilités des Consultations'}
               </h3>
               <span className="bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#00A896] dark:text-teal-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-teal-200 dark:border-teal-900">
-                {isAr ? 'مباشر على موعيدي' : 'En direct sur Maw2idi'}
+                {isAr ? 'مباشر على موعيدي' : 'En direct sur Maw3idi'}
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-normal">

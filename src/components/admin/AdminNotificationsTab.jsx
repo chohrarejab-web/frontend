@@ -31,14 +31,14 @@ export default function AdminNotificationsTab({
       setCampaignTitle('[Rappel RDV] Consultation demain avec Dr. Selim Ben Ali');
       setCampaignMessage('Bonjour M. Mohamed Trabelsi, votre consultation de cardiologie avec Dr. Selim Ben Ali est confirmée pour demain à 10:00 au Cabinet Ennasr.');
     } else if (tmplKey === 'praticien_valide') {
-      setCampaignTitle('[Maw2idi Pro] Votre compte praticien est maintenant actif');
+      setCampaignTitle('[Maw3idi Pro] Votre compte praticien est maintenant actif');
       setCampaignMessage('Félicitations Docteur ! Votre profil a été vérifié par notre équipe médicale. Vous pouvez désormais ouvrir votre téléconsultation.');
     } else if (tmplKey === 'alerte_securite') {
-      setCampaignTitle('[Sécurité Maw2idi] Connexion inhabituelle détectée');
+      setCampaignTitle('[Sécurité Maw3idi] Connexion inhabituelle détectée');
       setCampaignMessage('Une connexion à votre espace professionnel a été initiée depuis un nouvel appareil. Si ce n\'était pas vous, contactez l\'INPDP.');
     } else if (tmplKey === 'campagne_vaccin') {
       setCampaignTitle('[Santé Publique] Ouverture de la campagne de vaccination');
-      setCampaignMessage('Le ministère de la Santé et Maw2idi vous informent du début des vaccinations antigrippales dans tous les centres conventionnés.');
+      setCampaignMessage('Le ministère de la Santé et Maw3idi vous informent du début des vaccinations antigrippales dans tous les centres conventionnés.');
     }
   };
 
@@ -99,7 +99,7 @@ export default function AdminNotificationsTab({
           <button
             onClick={() => {
               setCampaignTitle('[Alerte Sanitaire] Campagne de Vaccination Saisonnière');
-              setCampaignMessage('Le ministère de la Santé et Maw2idi vous informent du début de la campagne de vaccination dans les centres conventionnés.');
+              setCampaignMessage('Le ministère de la Santé et Maw3idi vous informent du début de la campagne de vaccination dans les centres conventionnés.');
             }}
             className="bg-white/90 hover:bg-white text-slate-800 font-extrabold text-xs px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all cursor-pointer shadow-sm active:scale-95 self-start md:self-center whitespace-nowrap"
           >

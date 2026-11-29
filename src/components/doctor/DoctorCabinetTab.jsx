@@ -568,7 +568,7 @@ export default function DoctorCabinetTab({
           <span>
             {isAr
               ? 'تم حفظ إعدادات العيادة وجدول أوقات العمل بنجاح على موعيدي!'
-              : 'Configuration du cabinet et grille des horaires enregistrées avec succès sur Maw2idi !'}
+              : 'Configuration du cabinet et grille des horaires enregistrées avec succès sur Maw3idi !'}
           </span>
         </div>
       )}
@@ -777,7 +777,7 @@ export default function DoctorCabinetTab({
               <p className="text-[11px] text-slate-300">
                 {isAr 
                   ? 'يتم تطبيق ومزامنة أي تعديل على الملف الشخصي والجدول والعطل والتعطيل مباشرة على موعيدي' 
-                  : 'Modifications synchronisées en direct sur Maw2idi (profil, horaires, congés, créneaux bloqués).'}
+                  : 'Modifications synchronisées en direct sur Maw3idi (profil, horaires, congés, créneaux bloqués).'}
               </p>
             </div>
           </div>

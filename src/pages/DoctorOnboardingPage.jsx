@@ -38,7 +38,7 @@ const PRESET_DOCTOR_AVATARS = [
   { id: 'doc-m3', labelFr: 'Praticien 3', labelAr: 'طبيب 3', url: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=350&h=350&q=80&fm=avif' }
 ];
 
-// Official SahaTN Subscription Formulas & Pricing (Dynamic & Admin-manageable)
+// Official Maw3idi Subscription Formulas & Pricing (Dynamic & Admin-manageable)
 export const PLANS_PRICING = getPlansPricingMap();
 
 
@@ -1103,8 +1103,8 @@ export default function DoctorOnboardingPage() {
               </h3>
               <p className="text-xs text-emerald-100 mt-0.5 leading-relaxed">
                 {isAr 
-                  ? `تم حفظ كلمة المرور الخاصة بك وتحديد موقع العيادة على الخريطة وتفعيل باقة SahaTN ${formData.offer.toUpperCase()} بنجاح. جارٍ توجيهك إلى لوحة التحكم...`
-                  : `Votre mot de passe est enregistré, votre cabinet est positionné sur la carte et votre offre SahaTN ${formData.offer.toUpperCase()} est activée. Redirection vers votre tableau de bord...`}
+                  ? `تم حفظ كلمة المرور الخاصة بك وتحديد موقع العيادة على الخريطة وتفعيل باقة Maw3idi ${formData.offer.toUpperCase()} بنجاح. جارٍ توجيهك إلى لوحة التحكم...`
+                  : `Votre mot de passe est enregistré, votre cabinet est positionné sur la carte et votre offre Maw3idi ${formData.offer.toUpperCase()} est activée. Redirection vers votre tableau de bord...`}
               </p>
             </div>
           </div>
@@ -1128,7 +1128,7 @@ export default function DoctorOnboardingPage() {
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-lg mx-auto leading-relaxed">
                 {isAr
-                  ? 'تم استلام طلب تسجيلك بنجاح وهو حالياً قيد التحقق والتدقيق من قِبل إدارة منصة SahaTN وعمادة الأطباء بتونس. فور مراجعة وموافقة الإدارة على ملفك، ستتلقى بريداً إلكترونياً رسمياً يحتوي على رابط التفعيل الآمن.'
+                  ? 'تم استلام طلب تسجيلك بنجاح وهو حالياً قيد التحقق والتدقيق من قِبل إدارة منصة Maw3idi وعمادة الأطباء بتونس. فور مراجعة وموافقة الإدارة على ملفك، ستتلقى بريداً إلكترونياً رسمياً يحتوي على رابط التفعيل الآمن.'
                   : `Votre demande d'adhésion praticien a bien été enregistrée et est actuellement en cours de vérification réglementaire par notre équipe de modération médicale. Dès que l'administrateur aura validé vos justificatifs, vous recevrez un email officiel contenant votre lien d'activation sécurisé.`}
               </p>
             </div>
@@ -1366,7 +1366,7 @@ export default function DoctorOnboardingPage() {
             </div>
 
             <div className="text-[11px] text-slate-500 dark:text-slate-400 space-y-1">
-              <p>{isAr ? 'للمساعدة الفورية، يمكنكم أيضاً التواصل مباشرة مع الإدارة :' : 'Pour toute assistance directe, contactez la direction médicale SahaTN :'}</p>
+              <p>{isAr ? 'للمساعدة الفورية، يمكنكم أيضاً التواصل مباشرة مع الإدارة :' : 'Pour toute assistance directe, contactez la direction médicale Maw3idi :'}</p>
               <p className="font-bold text-slate-700 dark:text-slate-300">
                 📧 support.pro@sahatn.tn &bull; 📞 +216 71 884 900
               </p>
@@ -2398,7 +2398,7 @@ export default function DoctorOnboardingPage() {
                   <div>
                     <h3 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
                       <Award className="w-5 h-5 text-teal-600" />
-                      <span>{isAr ? '4. اختر باقة اشتراكك في SahaTN' : '4. Choisissez votre Formule d\'Abonnement SahaTN'}</span>
+                      <span>{isAr ? '4. اختر باقة اشتراكك في Maw3idi' : '4. Choisissez votre Formule d\'Abonnement Maw3idi'}</span>
                     </h3>
                     <p className="text-xs text-slate-500 mt-1">
                       {isAr 
@@ -2780,8 +2780,8 @@ export default function DoctorOnboardingPage() {
       <footer className="py-6 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">
         <p>
           {isAr 
-            ? 'SahaTN (موعدي) • المنصة الطبية الوطنية وعمادة أطباء تونس' 
-            : 'SahaTN (موعدي) • Plateforme Médicale Nationale & Ordre des Médecins de Tunisie'}
+            ? 'Maw3idi (موعدي) • المنصة الطبية الوطنية وعمادة أطباء تونس' 
+            : 'Maw3idi (موعدي) • Plateforme Médicale Nationale & Ordre des Médecins de Tunisie'}
         </p>
       </footer>
     </div>

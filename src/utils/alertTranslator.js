@@ -1,5 +1,5 @@
 /**
- * SahaTN / Maw2idi — Global Bilingual Alert & API Message Translator (FR <-> AR)
+ * Maw3idi — Global Bilingual Alert & API Message Translator (FR <-> AR)
  * Translates all backend API error/success responses and frontend alert/toast strings
  * dynamically according to the user's selected language ('fr' | 'ar').
  */
@@ -113,7 +113,7 @@ const EXACT_PAIRS = [
   ['reviewId et texte de réponse requis.', 'نص الرد مطلوب.'],
   ['Facture avec timbre fiscal 1.000 TND générée et téléchargée.', 'تم إنشاء وتحميل الفاتورة بالطابع الجبائي 1.000 د.ت بنجاح.'],
   ['Notes de téléconsultation enregistrées dans le Dossier Médical Partagé (EHR) avec succès !', 'تم حفظ ملاحظات الاستشارة عن بُعد في الملف الطبي المشترك بنجاح!'],
-  ['Pour réinitialiser votre mot de passe, veuillez utiliser la récupération par email ou contacter le support SahaTN.', 'لاسترجاع كلمة المرور، يرجى استخدام خيار الاسترجاع عبر البريد الإلكتروني أو التواصل مع دعم موعدي.'],
+  ['Pour réinitialiser votre mot de passe, veuillez utiliser la récupération par email ou contacter le support Maw3idi.', 'لاسترجاع كلمة المرور، يرجى استخدام خيار الاسترجاع عبر البريد الإلكتروني أو التواصل مع دعم موعدي.'],
   ['Veuillez renseigner le nom du patient.', 'يرجى إدخال اسم المريض.'],
   ['Veuillez renseigner le nom et l\'email de l\'utilisateur.', 'يرجى إدخال اسم المستخدم وبريده الإلكتروني.'],
   ['Veuillez renseigner le nom du praticien.', 'يرجى إدخال اسم الطبيب.'],

@@ -1,5 +1,5 @@
 /**
- * SahaTN Subscriptions & Pricing Data Service
+ * Maw3idi Subscriptions & Pricing Data Service
  * 
  * Centralise les formules d'abonnements, les tarifs mensuels/annuels,
  * les taux de réduction et les listes de fonctionnalités.
@@ -81,7 +81,7 @@ export const DEFAULT_PLANS = [
     features: [
       { id: 'f1', textFr: 'Prise de RDV en ligne 24h/7j', textAr: 'حجز المواعيد أونلاين 24/7' },
       { id: 'f2', textFr: 'Rappels SMS & WhatsApp', textAr: 'تذكير آلي عبر SMS والواتساب' },
-      { id: 'f3', textFr: 'Référencement sur la carte SahaTN', textAr: 'الظهور على خريطة ودليل SahaTN' }
+      { id: 'f3', textFr: 'Référencement sur la carte Maw3idi', textAr: 'الظهور على خريطة ودليل Maw3idi' }
     ]
   },
   {

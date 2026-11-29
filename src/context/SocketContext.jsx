@@ -251,7 +251,7 @@ export const SocketProvider = ({ children }) => {
             if (userRef.current.isAuthenticated && typeof window !== 'undefined' && window.Maw2idiNotify?.postMessage) {
               window.Maw2idiNotify.postMessage(JSON.stringify({
                 id: notif.id || String(Date.now()),
-                title: notif.title || 'Maw2idi',
+                title: notif.title || 'Maw3idi',
                 message: notif.message || '',
                 category: notif.category || 'system',
                 route: notif.actionUrl || (userRef.current.role === 'DOCTOR' ? '/doctor/dashboard' : '/patient/dashboard')

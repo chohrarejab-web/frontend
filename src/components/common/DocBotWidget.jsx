@@ -9,7 +9,7 @@ export default function DocBotWidget() {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      text: '3aslema ! Je suis DocBot, l\'assistant médical IA de Maw2idi. Décrivez vos symptômes en français ou en derja tunisien (ex: *wji3a fel 9alb*, *dharsa*, *s5ana*, *mal de tête*).',
+      text: '3aslema ! Je suis DocBot, l\'assistant médical IA de Maw3idi. Décrivez vos symptômes en français ou en derja tunisien (ex: *wji3a fel 9alb*, *dharsa*, *s5ana*, *mal de tête*).',
       time: 'À l\'instant'
     }
   ]);

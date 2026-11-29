@@ -1,5 +1,5 @@
 /**
- * SahaTN - Unified Notification Translator & Formatter
+ * Maw3idi - Unified Notification Translator & Formatter
  * Handles Arabic / French translations for notification popovers across
  * Navbar, DoctorHeader, and AdminHeader.
  */
@@ -183,10 +183,10 @@ export function getNotificationMessage(n, lang = 'fr') {
     return "تم تسجيل حسابك وتحديد موقعك الجغرافي بنجاح. عيادتك أصبحت مرئية للمرضى الآن!";
   }
 
-  // Pattern 12: Bienvenue {doctor} ! Votre dossier praticien a été validé sur SahaTN.
-  const m12 = text.match(/^Bienvenue (.*?) ! Votre dossier praticien a été validé sur SahaTN\.?/i);
+  // Pattern 12: Bienvenue {doctor} ! Votre dossier praticien a été validé sur Maw3idi.
+  const m12 = text.match(/^Bienvenue (.*?) ! Votre dossier praticien a été validé sur Maw3idi\.?/i);
   if (m12) {
-    return `مرحباً بك ${m12[1]}! تمت المصادقة على ملفك الطبي في منصة SahaTN.`;
+    return `مرحباً بك ${m12[1]}! تمت المصادقة على ملفك الطبي في منصة Maw3idi.`;
   }
 
   // Pattern 13: La demande de {doctor} a été refusée. Email de notification envoyé à {email}.
@@ -245,9 +245,9 @@ export function getNotificationMessage(n, lang = 'fr') {
   }
 
   // Pattern 22: Bienvenue compte praticien validé
-  const m22 = text.match(/^Bienvenue (.*?) ! Votre compte praticien a été validé sur SahaTN\.?/i);
+  const m22 = text.match(/^Bienvenue (.*?) ! Votre compte praticien a été validé sur Maw3idi\.?/i);
   if (m22) {
-    return `مرحباً بك ${m22[1]}! تم تفعيل حسابك الطبي في منصة SahaTN.`;
+    return `مرحباً بك ${m22[1]}! تم تفعيل حسابك الطبي في منصة Maw3idi.`;
   }
 
   // Pattern 23: Doctor + Specialty

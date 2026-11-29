@@ -50,11 +50,11 @@ export default function Footer({ onOpenDoctorLogin, onOpenDoctorSignup }) {
                   <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                 </svg>
                 <span className="font-bold tracking-tight text-white">
-                  Saha<span className="text-[#00b4b6]">.tn</span>
+                  Maw<span className="text-[#00b4b6]">3idi</span>
                 </span>
               </span>
               <span className="text-[11px] bg-teal-500/20 text-teal-300 font-bold px-2.5 py-0.5 rounded-full border border-teal-400/30">
-                {isAr ? 'موعدي' : 'Maw2idi'}
+                {isAr ? 'موعدي' : 'Maw3idi'}
               </span>
             </Link>
 
@@ -204,8 +204,8 @@ export default function Footer({ onOpenDoctorLogin, onOpenDoctorSignup }) {
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-300 text-[11px] sm:text-xs">
           <p className="text-center sm:text-start">
             {isAr
-              ? '© 2026 SahaTN / Maw2idi (موعدي). جميع الحقوق محفوظة. المنصة الصحية الرقمية الأولى في تونس.'
-              : '© 2026 SahaTN / Maw2idi (موعدي). Tous droits réservés. Plateforme Santé Numérique Tunisie.'}
+              ? '© 2026 Maw3idi (موعدي). جميع الحقوق محفوظة. المنصة الصحية الرقمية الأولى في تونس.'
+              : '© 2026 Maw3idi (موعدي). Tous droits réservés. Plateforme Santé Numérique Tunisie.'}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 text-slate-400">
             <span className="flex items-center gap-1 text-slate-300">

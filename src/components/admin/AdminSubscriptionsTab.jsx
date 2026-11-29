@@ -166,7 +166,7 @@ export default function AdminSubscriptionsTab() {
       order: plans.length + 1,
       features: [
         { id: `feat-1-${Date.now()}`, textFr: 'Prise de RDV en ligne', textAr: 'حجز المواعيد أونلاين' },
-        { id: `feat-2-${Date.now()}`, textFr: 'Assistance dédiée SahaTN', textAr: 'دعم مخصص' }
+        { id: `feat-2-${Date.now()}`, textFr: 'Assistance dédiée Maw3idi', textAr: 'دعم مخصص' }
       ]
     });
 
