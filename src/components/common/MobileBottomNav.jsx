@@ -69,6 +69,10 @@ export default function MobileBottomNav({ onOpenLogin }) {
       }
       return;
     }
+    if (item.id === 'doctor' && location.pathname.startsWith('/doctor/dashboard')) {
+      window.dispatchEvent(new CustomEvent('sahatn:doctor-hub-home'));
+      return;
+    }
     navigate(item.path);
   };
 

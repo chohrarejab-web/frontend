@@ -1,17 +1,22 @@
 import React, { useState, useEffect, useCallback, useMemo, lazy, Suspense } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Shield, Lock } from 'lucide-react';
+import { Shield, Lock, ArrowLeft } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 import api from '../services/api';
 
 // Doctor Header & Navigation (eager)
 import DoctorHeader from '../components/doctor/DoctorHeader';
 import DoctorTabsNav from '../components/doctor/DoctorTabsNav';
+import MobileDoctorHub from '../components/doctor/MobileDoctorHub';
+import MobileDoctorProfileSheet from '../components/doctor/MobileDoctorProfileSheet';
 import { DashboardSkeleton } from '../components/common/SkeletonLoader';
 import { ENABLE_REVIEWS, ENABLE_TELECONSULTATION } from '../config/features';
 import { isMobileApp, MOBILE_DOCTOR_TABS } from '../utils/mobilePlatform';
+
+const DoctorProfileModal = lazy(() => import('../components/doctor/DoctorProfileModal'));
 
 // Lazy-loaded Doctor Dashboard Tabs for fast loading
 const DoctorCaisseTab = lazy(() => import('../components/doctor/DoctorCaisseTab'));
@@ -30,18 +35,23 @@ const DoctorGuidedTour = lazy(() => import('../components/doctor/DoctorGuidedTou
 
 export default function DoctorDashboardPage() {
   const { user, loading, logout } = useAuth();
-  const { queue, joinDoctor, socket } = useSocket();
+  const { queue, joinDoctor, socket, delayMinutes: socketDelayMinutes = 0 } = useSocket();
   const { isDark, toggleTheme } = useTheme();
+  const { lang } = useLanguage();
+  const isAr = lang === 'ar';
   const navigate = useNavigate();
 
-  // Active Tab state: default to 'agenda'
-  const [activeTab, setActiveTab] = useState('agenda');
   const mobileMode = isMobileApp();
+  // Active Tab state: Hub grid (null) on mobile app, 'agenda' on desktop web
+  const [activeTab, setActiveTab] = useState(() => (isMobileApp() ? null : 'agenda'));
+  const [mobileProfileOpen, setMobileProfileOpen] = useState(false);
+  const [mobileAdvancedProfileOpen, setMobileAdvancedProfileOpen] = useState(false);
+  const [hubDelayMinutes, setHubDelayMinutes] = useState(0);
 
-  // In mobile app mode, keep doctor dashboard lightweight (Agenda, Retard, Teleconsultation)
+  // In mobile app mode, restrict activeTab to the 4 compact hub modules (or null for Hub)
   useEffect(() => {
-    if (mobileMode && !MOBILE_DOCTOR_TABS.includes(activeTab)) {
-      setActiveTab('agenda');
+    if (mobileMode && activeTab !== null && !MOBILE_DOCTOR_TABS.includes(activeTab)) {
+      setActiveTab(null);
     }
   }, [mobileMode, activeTab]);
   const [appointments, setAppointments] = useState([]);
@@ -79,10 +89,10 @@ export default function DoctorDashboardPage() {
     }
   }, [loading, isDoctorAuthorized, hasCachedDoctorAuth, navigate]);
 
-  // ════════ BROWSER NAVIGATION & BACK ARROW SECURITY GUARD ════════
-  // When a doctor attempts to leave the dashboard via browser Back/Forward arrows,
-  // we immediately lock and terminate the active doctor session to prevent unauthorized re-entry.
+  // ════════ BROWSER NAVIGATION & BACK ARROW SECURITY GUARD (Desktop Web only) ════════
+  // On mobile app, back navigation smoothly returns from a section to the Hub instead of logging out.
   useEffect(() => {
+    if (mobileMode) return;
     // Session is active and unlocked upon fresh dashboard entry
     sessionStorage.removeItem('sahatn_doctor_session_locked');
     sessionStorage.setItem('sahatn_doctor_active_session', 'true');
@@ -114,7 +124,7 @@ export default function DoctorDashboardPage() {
     return () => {
       window.removeEventListener('popstate', handleBrowserNavigation);
     };
-  }, []);
+  }, [mobileMode]);
 
   // Dynamic doctor identity resolution: bound to authenticated user, URL query params, or active doctor selection
   const [searchParams, setSearchParams] = useSearchParams();
@@ -396,37 +406,184 @@ export default function DoctorDashboardPage() {
     );
   }
 
+  // Mobile Profile Sheet trigger from bottom nav ("Profil / حسابي") or ?openProfile=1
+  useEffect(() => {
+    if (!mobileMode) return;
+    const handleOpenProfile = () => setMobileProfileOpen(true);
+    const handleHubHome = () => setActiveTab(null);
+    window.addEventListener('sahatn:open-doctor-profile', handleOpenProfile);
+    window.addEventListener('sahatn:doctor-hub-home', handleHubHome);
+    if (searchParams.get('openProfile') === '1') {
+      setMobileProfileOpen(true);
+    }
+    return () => {
+      window.removeEventListener('sahatn:open-doctor-profile', handleOpenProfile);
+      window.removeEventListener('sahatn:doctor-hub-home', handleHubHome);
+    };
+  }, [mobileMode, searchParams]);
+
+  // Sync live doctor delay for MobileDoctorHub stat card
+  useEffect(() => {
+    if (!mobileMode || !doctorId) return;
+    api.getQueue(doctorId)
+      .then((res) => {
+        if (res && typeof res.delayMinutes === 'number') setHubDelayMinutes(res.delayMinutes);
+      })
+      .catch(() => {});
+    const onLocalDelay = (e) => {
+      if (e?.detail && (!e.detail.doctorId || e.detail.doctorId === doctorId)) {
+        const val = typeof e.detail.delayMinutes === 'number' ? e.detail.delayMinutes : (typeof e.detail.minutes === 'number' ? e.detail.minutes : 0);
+        setHubDelayMinutes(val);
+      }
+    };
+    window.addEventListener('sahatn:delay-updated', onLocalDelay);
+    return () => window.removeEventListener('sahatn:delay-updated', onLocalDelay);
+  }, [mobileMode, doctorId]);
+
+  const handleMobileLogout = async () => {
+    try { await logout(); } catch {}
+    localStorage.removeItem('sahatn_token');
+    localStorage.removeItem('sahatn_user');
+    localStorage.removeItem('sahatn_doctor_user');
+    localStorage.removeItem('sahatn_doctor_authenticated');
+    sessionStorage.clear();
+    navigate('/doctor/auth?reason=logged_out', { replace: true });
+  };
+
+  const mobileSectionTitles = {
+    agenda: isAr ? 'الجدول وقائمة الانتظار' : 'Agenda & File d\'Attente',
+    retard: isAr ? 'تأخير العيادة' : 'Retard Cabinet',
+    caisse: isAr ? 'الصندوق والمداخيل' : 'Caisse & Recettes',
+    cabinet: isAr ? 'عيادتي وأوقات العمل' : 'Mon Cabinet & Horaires'
+  };
+
+  const confirmedCount = useMemo(() => {
+    return (appointments || []).filter(
+      (a) => a && a.status !== 'CANCELLED' && a.status !== 'BLOCKED'
+    ).length;
+  }, [appointments]);
+
+  // ════════ MOBILE APP HUB MODE (4-Tile Home Grid -> Drill-Down View) ════════
+  if (mobileMode && activeTab === null) {
+    return (
+      <>
+        <MobileDoctorHub
+          doctorId={doctorId}
+          doctorName={doctorName}
+          doctorSpecialty={doctorSpecialty}
+          doctorAvatar={doctorAvatar}
+          confirmedCount={confirmedCount}
+          waitingCount={waitingCount}
+          currentPatient={currentPatient}
+          delayMinutes={hubDelayMinutes || socketDelayMinutes || 0}
+          onSelectTab={(tabId) => setActiveTab(tabId)}
+          onOpenProfile={() => setMobileProfileOpen(true)}
+          onCallNext={handleCallNext}
+        />
+        <MobileDoctorProfileSheet
+          isOpen={mobileProfileOpen}
+          onClose={() => setMobileProfileOpen(false)}
+          doctorId={doctorId}
+          onDoctorUpdated={(updated) => {
+            if (updated) setDoctorProfile(prev => ({ ...prev, ...updated }));
+          }}
+          onOpenAdvanced={() => setMobileAdvancedProfileOpen(true)}
+          onLogout={handleMobileLogout}
+        />
+        {mobileAdvancedProfileOpen && (
+          <Suspense fallback={null}>
+            <DoctorProfileModal
+              isOpen={mobileAdvancedProfileOpen}
+              onClose={() => setMobileAdvancedProfileOpen(false)}
+              doctorId={doctorId}
+              onDoctorUpdated={(updated) => {
+                if (updated) setDoctorProfile(prev => ({ ...prev, ...updated }));
+              }}
+            />
+          </Suspense>
+        )}
+      </>
+    );
+  }
+
   return (
     <div className={`min-h-screen w-full flex flex-col transition-colors duration-300 ${isDark ? 'dark bg-[#071120] text-slate-100' : 'bg-[#F0FAF9] text-slate-800'}`}>
 
-      {/* ════════════════ TOP DEDICATED DOCTOR HEADER ════════════════ */}
-      <DoctorHeader
-        doctorId={doctorId}
-        onResetTab={() => setActiveTab('agenda')}
-        onSelectTab={setActiveTab}
-        doctorName={doctorName}
-        specialty={doctorSpecialty}
-        avatar={doctorAvatar}
-        cabinetStatus={currentPatient ? `En consultation: ${currentPatient}` : "Cabinet: Salle Libre"}
-        waitingCount={waitingCount}
-        onCallNext={handleCallNext}
-        isDark={isDark}
-        onToggleTheme={toggleTheme}
-        onDoctorUpdated={(updated) => {
-          if (updated) setDoctorProfile(prev => ({ ...prev, ...updated }));
-        }}
-        onSwitchDoctor={handleSwitchDoctor}
-      />
+      {/* ════════════════ TOP HEADER: Compact Drill-Down Back Bar on Mobile App, Full DoctorHeader on Desktop ════════════════ */}
+      {mobileMode ? (
+        <header className="sticky top-0 z-40 bg-gradient-to-r from-[#00897B] to-[#00A896] text-white px-3 py-3 shadow-sm flex items-center justify-between gap-2" dir={isAr ? 'rtl' : 'ltr'}>
+          <button
+            type="button"
+            onClick={() => setActiveTab(null)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-black active:scale-95 transition-transform cursor-pointer shrink-0"
+          >
+            <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
+            <span>{isAr ? 'رجوع' : 'Retour'}</span>
+          </button>
+          <h1 className="text-sm font-black text-white truncate flex-1 text-center">
+            {mobileSectionTitles[activeTab] || ''}
+          </h1>
+          <div className="w-16 shrink-0" />
+        </header>
+      ) : (
+        <DoctorHeader
+          doctorId={doctorId}
+          onResetTab={() => setActiveTab('agenda')}
+          onSelectTab={setActiveTab}
+          doctorName={doctorName}
+          specialty={doctorSpecialty}
+          avatar={doctorAvatar}
+          cabinetStatus={currentPatient ? `En consultation: ${currentPatient}` : "Cabinet: Salle Libre"}
+          waitingCount={waitingCount}
+          onCallNext={handleCallNext}
+          isDark={isDark}
+          onToggleTheme={toggleTheme}
+          onDoctorUpdated={(updated) => {
+            if (updated) setDoctorProfile(prev => ({ ...prev, ...updated }));
+          }}
+          onSwitchDoctor={handleSwitchDoctor}
+        />
+      )}
+
+      {/* Mobile Profile Sheet also reachable while inside a section */}
+      {mobileMode && (
+        <>
+          <MobileDoctorProfileSheet
+            isOpen={mobileProfileOpen}
+            onClose={() => setMobileProfileOpen(false)}
+            doctorId={doctorId}
+            onDoctorUpdated={(updated) => {
+              if (updated) setDoctorProfile(prev => ({ ...prev, ...updated }));
+            }}
+            onOpenAdvanced={() => setMobileAdvancedProfileOpen(true)}
+            onLogout={handleMobileLogout}
+          />
+          {mobileAdvancedProfileOpen && (
+            <Suspense fallback={null}>
+              <DoctorProfileModal
+                isOpen={mobileAdvancedProfileOpen}
+                onClose={() => setMobileAdvancedProfileOpen(false)}
+                doctorId={doctorId}
+                onDoctorUpdated={(updated) => {
+                  if (updated) setDoctorProfile(prev => ({ ...prev, ...updated }));
+                }}
+              />
+            </Suspense>
+          )}
+        </>
+      )}
 
       {/* ════════════════ MAIN BODY CONTAINER ════════════════ */}
-      <main className="flex-1 w-full max-w-[1780px] mx-auto px-3 sm:px-6 lg:px-8 py-5 space-y-5">
+      <main className="flex-1 w-full max-w-[1780px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-5 space-y-5">
 
-        {/* ════════ HORIZONTAL SCROLLABLE TABS BAR (Screenshots 1-5) ════════ */}
-        <DoctorTabsNav
-          activeTab={activeTab}
-          onSelectTab={setActiveTab}
-          onOpenTour={() => setTourOpen(true)}
-        />
+        {/* ════════ HORIZONTAL SCROLLABLE TABS BAR (Desktop Web only — Mobile uses Hub Grid) ════════ */}
+        {!mobileMode && (
+          <DoctorTabsNav
+            activeTab={activeTab}
+            onSelectTab={setActiveTab}
+            onOpenTour={() => setTourOpen(true)}
+          />
+        )}
 
         {/* ════════ ACTIVE TAB CONTENT ════════ */}
         <Suspense fallback={<DashboardSkeleton compact />}>
