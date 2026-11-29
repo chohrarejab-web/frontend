@@ -1110,10 +1110,10 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
                       {/* Subtle top accent gradient on hover or double-hover */}
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0086cd] via-[#00b4b6] to-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300 doctor-card-top-accent"></div>
 
-                      <div className="flex flex-col lg:flex-row gap-6 items-start justify-between">
+                      <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 items-stretch lg:items-start justify-between">
 
-                        {/* LEFT COLUMN: Doctor Avatar & Medical Identity */}
-                        <div className="flex flex-col sm:flex-row gap-4 sm:gap-5 items-start flex-1 min-w-0">
+                        {/* LEFT/RIGHT COLUMN: Doctor Avatar & Medical Identity (Horizontal on mobile: RTL = image right / desc left, LTR = image left / desc right) */}
+                        <div className="flex flex-row gap-3.5 sm:gap-5 items-start flex-1 min-w-0 w-full">
 
                           {/* Avatar with Ring & Status Badge */}
                           <div
@@ -1130,7 +1130,7 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
                               alt={docDisplayName}
                               loading="lazy"
                               decoding="async"
-                              className="w-20 h-20 sm:w-24 sm:h-24 md:w-26 md:h-26 rounded-2xl object-cover shadow-sm border-2 border-slate-100 dark:border-slate-700 group-hover/avatar:scale-105 group-hover/avatar:shadow-md transition-all duration-300 doctor-card-avatar"
+                              className="w-20 h-24 sm:w-24 sm:h-24 md:w-26 md:h-26 rounded-2xl object-cover shadow-sm border-2 border-slate-100 dark:border-slate-700 group-hover/avatar:scale-105 group-hover/avatar:shadow-md transition-all duration-300 doctor-card-avatar"
                             />
                             <span
                               className="absolute -bottom-1 -right-1 w-5 h-5 bg-emerald-500 border-2 border-white dark:border-slate-800 rounded-full flex items-center justify-center text-[10px] text-white font-black shadow-xs"
@@ -1141,7 +1141,7 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
                           </div>
 
                           {/* Core Medical Details */}
-                          <div className="space-y-2 flex-1 min-w-0">
+                          <div className="space-y-1.5 sm:space-y-2 flex-1 min-w-0 text-start">
 
                             {/* Header: Name, Verified Badge & Distance */}
                             <div>
@@ -1214,9 +1214,9 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
                             </div>
 
                             {/* Address with Interactive Pin */}
-                            <p className="text-xs text-slate-500 dark:text-slate-400 flex items-start gap-1.5 sm:gap-2 leading-relaxed font-medium group/addr">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 flex items-start gap-1.5 sm:gap-2 leading-relaxed font-medium group/addr min-w-0">
                               <img src="/images/gps.png" alt="Localisation" className="w-3.5 h-3.5 sm:w-4 sm:h-4 mt-0.5 shrink-0 opacity-70 group-hover/addr:opacity-100 transition-all" />
-                              <span className="truncate group-hover/addr:whitespace-normal group-hover/addr:text-slate-900 dark:group-hover/addr:text-slate-100 font-semibold transition-all">
+                              <span className="min-w-0 break-words line-clamp-2 group-hover/addr:line-clamp-none group-hover/addr:text-slate-900 dark:group-hover/addr:text-slate-100 font-semibold transition-all">
                                 {docAddress}
                               </span>
                             </p>
@@ -1391,7 +1391,7 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
           4. DISPONIBILITÉS FILTER MODAL POPUP
           ══════════════════════════════════════════════════════════════ */}
       {showAvailModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white dark:bg-[#0c1a2e] rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative space-y-6 animate-fadeIn transition-colors duration-300">
             
             {/* Modal Header */}
@@ -1499,8 +1499,8 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
           6. DOCTOR PROFILE DETAILS MODAL ("Fiche cabinet & Rendez-vous")
           ══════════════════════════════════════════════════════════════ */}
       {selectedDoctorProfile && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-fadeIn">
-          <div className="bg-white dark:bg-[#0c1a2e] rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 relative space-y-6 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+        <div className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-fadeIn">
+          <div className="bg-white dark:bg-[#0c1a2e] rounded-3xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 relative space-y-6 text-slate-900 dark:text-slate-100 transition-colors duration-300">
             
             <button
               onClick={() => setSelectedDoctorProfile(null)}
@@ -1531,7 +1531,7 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
                   {ENABLE_REVIEWS && (
                     <>⭐ {selectedDoctorProfile.rating || 4.9} ({selectedDoctorProfile.reviewsCount || 100} avis) • </>
                   )}
-                  💵 {selectedDoctorProfile.fee || 70} TND
+                  💵 {selectedDoctorProfile.fee || 70} {isAr ? 'د.ت' : 'TND'}
                 </div>
               </div>
             </div>
