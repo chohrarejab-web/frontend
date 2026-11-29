@@ -1,5 +1,6 @@
 import { DOCTOR_DETAIL } from '../data/doctorDetailData';
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { useParams, useNavigate, Link, useLocation } from 'react-router-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -1447,7 +1448,7 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
                     </span>
                   )}
                   <span className="bg-cyan-50/90 dark:bg-cyan-950/50 text-[#0086cd] dark:text-cyan-300 border border-cyan-200/90 dark:border-cyan-800/80 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold inline-flex items-center gap-1 shadow-2xs whitespace-nowrap">
-                    📍 {isAr ? 'ممارس معتمد ومسجل' : 'Praticien Vérifié Maw2idi'}
+                    📍 {isAr ? 'ممارس معتمد ومسجل' : 'Praticien Vérifié Maw3idi'}
                   </span>
                   {ENABLE_TELECONSULTATION && doctor.telehealth && (
                     <span
@@ -2390,9 +2391,12 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
       {/* ══════════════════════════════════════════════════════════════
           BOOKING CONFIRMATION MODAL
           ══════════════════════════════════════════════════════════════ */}
-      {showBookingModal && (
-        <div className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-fadeIn">
-          <div className="bg-white dark:bg-[#0c1a2e] rounded-3xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-7 pb-6 shadow-2xl border border-slate-100 dark:border-slate-800 relative space-y-4 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+      {showBookingModal && typeof document !== 'undefined' && createPortal(
+        <div
+          dir={isAr ? 'rtl' : 'ltr'}
+          className="fixed inset-0 z-[9990] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-fadeIn"
+        >
+          <div className="bg-white dark:bg-[#0c1a2e] rounded-3xl max-w-2xl w-full max-h-[88dvh] overflow-y-auto overscroll-contain p-4 sm:p-7 pb-8 shadow-2xl border border-slate-100 dark:border-slate-800 relative space-y-4 text-slate-900 dark:text-slate-100 transition-colors duration-300">
             
             {bookingSuccessData ? (
               <div className="text-center py-4 space-y-3.5">
@@ -2735,10 +2739,7 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
                       <label className="block text-[11px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                         {isAr ? 'البريد الإلكتروني (اختياري)' : 'ADRESSE E-MAIL (OPTIONNELLE)'}
                       </label>
-                      <span className="bg-[#ecfdf5] dark:bg-emerald-950/80 text-[#059669] dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
-                        <span>✉️</span>
-                        <span>{isAr ? 'إرسال آلي فوري' : 'ENVOI AUTOMATIQUE INSTANTANÉ'}</span>
-                      </span>
+                      
                     </div>
                     <input
                       type="email"
@@ -2771,7 +2772,8 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
             )}
 
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* ══════════════════════════════════════════════════════════════
