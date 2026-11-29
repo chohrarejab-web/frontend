@@ -678,20 +678,30 @@ trailer
                 alt={lang === 'ar' ? 'موعدي' : 'Maw3idi'}
                 className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-contain shadow-xs transition-transform group-hover:scale-105 duration-300 bg-white/95 p-0.5"
               />
-              <span className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              <span className="text-lg sm:text-3xl font-black text-white tracking-tight whitespace-nowrap">
                 {lang === 'ar' ? 'موعدي' : 'Maw3idi'}
               </span>
             </Link>
 
             {/* Right Action Buttons */}
-            <div className="flex items-center gap-3 sm:gap-4">
+            <div className="flex items-center gap-2 sm:gap-4 shrink-0">
 
-              {/* Language Switcher — Flag Toggle Switch */}
+              {/* Compact Language Pill on Mobile */}
+              <button
+                type="button"
+                onClick={toggleLanguage}
+                className="sm:hidden h-9 px-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-black active:scale-95 transition-transform cursor-pointer"
+                title="Changer de langue / تغيير اللغة"
+              >
+                {lang === 'ar' ? 'FR' : 'AR'}
+              </button>
+
+              {/* Language Switcher — Flag Toggle Switch (Desktop) */}
               <button
                 type="button"
                 onClick={toggleLanguage}
                 id="header-lang-btn"
-                className="sahatn-lang-switch-btn lang-toggle-btn flex-shrink-0 cursor-pointer"
+                className="hidden sm:inline-flex sahatn-lang-switch-btn lang-toggle-btn flex-shrink-0 cursor-pointer"
                 data-lang={lang}
                 title="Changer de langue / تغيير اللغة"
               >
@@ -714,30 +724,32 @@ trailer
                 <span className="slt-label slt-label-ar">AR</span>
               </button>
 
-              {/* Day / Night Theme Toggle */}
-              <DayNightToggle isDark={isDark} onToggle={toggleTheme} />
+              {/* Day / Night Theme Toggle (Desktop only) */}
+              <div className="hidden sm:block">
+                <DayNightToggle isDark={isDark} onToggle={toggleTheme} />
+              </div>
 
               {/* Button 1: Vous êtes patient ? */}
               <Link
                 to="/"
                 id="doc-nav-patient"
-                className="bg-white hover:bg-slate-100 text-[#0086cd] font-bold text-xs sm:text-sm px-4 sm:px-6 py-2.5 rounded-full shadow-md transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-lg flex items-center justify-center gap-2 whitespace-nowrap"
+                className="bg-white hover:bg-slate-100 text-[#0086cd] font-bold text-xs sm:text-sm px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full shadow-md transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
                 {lang === 'ar' ? 'هل أنت مريض ؟' : 'Vous êtes patient ?'}
               </Link>
 
-              {/* Button 2: Centre d'aide */}
+              {/* Button 2: Centre d'aide (Desktop) */}
               <a
                 href="/#aide"
                 id="doc-nav-help"
-                className="text-white hover:text-teal-100 font-bold text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 transform hover:scale-105 group/nav"
+                className="hidden sm:flex text-white hover:text-teal-100 font-bold text-xs sm:text-sm transition-all items-center gap-2 group/nav"
               >
                 <span className="w-6 h-6 rounded-full border-2 border-white/80 flex items-center justify-center text-xs font-bold group-hover/nav:bg-white group-hover/nav:text-[#0086cd] transition-all">?</span>
                 <span className="hidden md:inline">{lang === 'ar' ? 'مركز المساعدة' : 'Centre d\'aide'}</span>
               </a>
 
-              {/* Notification Bell Button & Dropdown */}
-              <div className="relative" id="sahatn-notif-wrapper">
+              {/* Notification Bell Button & Dropdown (Desktop) */}
+              <div className="hidden sm:block relative" id="sahatn-notif-wrapper">
                 <button
                   type="button"
                   onClick={() => setShowNotifMenu(!showNotifMenu)}
@@ -861,12 +873,12 @@ trailer
         {/* ============================================================== */}
         {/* MAIN CONTENT SECTION (HERO + FORM GRID)                        */}
         {/* ============================================================== */}
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 relative z-20">
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-16 relative z-20">
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 w-full items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 w-full items-stretch">
 
-            {/* LEFT HERO CONTAINER */}
-            <div className="lg:col-span-6 text-white flex flex-col justify-between space-y-8 py-4 sm:py-6">
+            {/* LEFT HERO CONTAINER (Below login form on mobile, Left on desktop) */}
+            <div className="order-2 lg:order-1 lg:col-span-6 text-white flex flex-col justify-between space-y-6 sm:space-y-8 py-2 sm:py-6">
 
               <div className="space-y-7 relative z-10">
 
@@ -957,8 +969,8 @@ trailer
 
             </div>
 
-            {/* RIGHT FORM CONTAINER */}
-            <div className="lg:col-span-6 bg-white dark:bg-[#0c1a2e] p-6 sm:p-8 lg:p-10 rounded-[32px] border border-white/80 dark:border-slate-800 shadow-2xl space-y-6 flex flex-col justify-between text-slate-800 dark:text-slate-100 transition-colors duration-300">
+            {/* RIGHT FORM CONTAINER (First on mobile for instant login, Right on desktop) */}
+            <div className="order-1 lg:order-2 lg:col-span-6 bg-white dark:bg-[#0c1a2e] p-5 sm:p-8 lg:p-10 rounded-[28px] sm:rounded-[32px] border border-white/80 dark:border-slate-800 shadow-2xl space-y-5 sm:space-y-6 flex flex-col justify-between text-slate-800 dark:text-slate-100 transition-colors duration-300">
 
               <div>
 
