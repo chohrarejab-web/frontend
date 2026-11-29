@@ -38,6 +38,16 @@ button, a, [role="button"], input, select {
   touch-action: manipulation;
 }
 
+/* Smooth visual focus highlight + scroll margin so focused inputs always sit cleanly above the mobile keyboard */
+input, textarea, select {
+  scroll-margin-top: 96px;
+  scroll-margin-bottom: 180px;
+}
+
+input:focus, textarea:focus {
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
 .gpu-sheet {
   transform: translateZ(0);
   will-change: transform, opacity;

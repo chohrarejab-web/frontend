@@ -1,8 +1,19 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Home, Search, CalendarCheck, User, Stethoscope } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAuth } from '../../context/AuthContext';
+
+function isEditableElement(el) {
+  if (!el || el.nodeType !== 1) return false;
+  const tag = el.tagName;
+  if (tag === 'TEXTAREA' || tag === 'SELECT') return true;
+  if (tag === 'INPUT') {
+    const type = (el.getAttribute('type') || 'text').toLowerCase();
+    return !['checkbox', 'radio', 'button', 'submit', 'reset', 'file', 'range', 'color', 'hidden'].includes(type);
+  }
+  return el.isContentEditable === true;
+}
 
 export default function MobileBottomNav({ onOpenLogin }) {
   const location = useLocation();
@@ -10,6 +21,73 @@ export default function MobileBottomNav({ onOpenLogin }) {
   const { lang } = useLanguage();
   const { user, isAuthenticated } = useAuth();
   const isAr = lang === 'ar';
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
+
+  // Auto-hide bottom nav bar whenever the user focuses a text field or the soft keyboard opens,
+  // and smoothly scroll the focused input into view directly above the keyboard.
+  useEffect(() => {
+    let blurTimer = null;
+    let scrollTimer = null;
+    const baseHeight = window.innerHeight || 0;
+
+    const handleFocusIn = (e) => {
+      if (!isEditableElement(e.target)) return;
+      if (blurTimer) clearTimeout(blurTimer);
+      setKeyboardOpen(true);
+
+      const target = e.target;
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        try {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+        } catch {
+          // ignore
+        }
+      }, 180);
+    };
+
+    const handleFocusOut = () => {
+      if (blurTimer) clearTimeout(blurTimer);
+      blurTimer = setTimeout(() => {
+        if (!isEditableElement(document.activeElement)) {
+          setKeyboardOpen(false);
+        }
+      }, 120);
+    };
+
+    const handleViewportResize = () => {
+      const vv = window.visualViewport;
+      if (!vv) return;
+      const heightDiff = baseHeight - vv.height;
+      if (heightDiff > 140) {
+        setKeyboardOpen(true);
+        const active = document.activeElement;
+        if (isEditableElement(active)) {
+          try {
+            active.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+          } catch {}
+        }
+      } else if (!isEditableElement(document.activeElement)) {
+        setKeyboardOpen(false);
+      }
+    };
+
+    document.addEventListener('focusin', handleFocusIn, true);
+    document.addEventListener('focusout', handleFocusOut, true);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', handleViewportResize);
+    }
+
+    return () => {
+      if (blurTimer) clearTimeout(blurTimer);
+      if (scrollTimer) clearTimeout(scrollTimer);
+      document.removeEventListener('focusin', handleFocusIn, true);
+      document.removeEventListener('focusout', handleFocusOut, true);
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener('resize', handleViewportResize);
+      }
+    };
+  }, []);
 
   const isDoctor = Boolean(
     user && (user.role === 'DOCTOR' || user.role === 'PRATICIEN' || user.doctorId)
@@ -79,7 +157,10 @@ export default function MobileBottomNav({ onOpenLogin }) {
   return (
     <nav
       aria-label={isAr ? 'التنقل السفلي' : 'Navigation mobile'}
-      className="fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-[#0c1a2e]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] pb-[env(safe-area-inset-bottom)]"
+      aria-hidden={keyboardOpen}
+      className={`fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-[#0c1a2e]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] pb-[env(safe-area-inset-bottom)] transition-transform duration-200 ease-out ${
+        keyboardOpen ? 'translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
+      }`}
     >
       <div className="max-w-lg mx-auto grid grid-cols-4 h-16 px-2">
         {items.map((item) => {

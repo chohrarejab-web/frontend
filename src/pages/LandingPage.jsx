@@ -9,6 +9,7 @@ import {
 } from '../data/tunisiaData';
 import { fuzzyMatch, matchDoctor, matchSpecialty } from '../utils/fuzzySearch';
 import { resolveDoctorName, resolveDoctorSpecialty, resolveDoctorCity } from '../utils/i18nHelper';
+import { ENABLE_REVIEWS } from '../config/features';
 
 export default function LandingPage({ onOpenLogin }) {
   const navigate = useNavigate();
@@ -486,9 +487,11 @@ export default function LandingPage({ onOpenLogin }) {
                                 <div className="min-w-0 flex-1">
                                   <div className="text-xs font-bold text-slate-800 dark:text-slate-200 dark:text-slate-200 truncate">
                                     {docName}{' '}
-                                    <span className="text-amber-500 font-extrabold text-[11px]">
-                                      ★ {d.rating || '4.9'}
-                                    </span>
+                                    {ENABLE_REVIEWS && (
+                                      <span className="text-amber-500 font-extrabold text-[11px]">
+                                        ★ {d.rating || '4.9'}
+                                      </span>
+                                    )}
                                   </div>
                                   <div className="text-[10px] text-slate-500 font-medium truncate">
                                     {docSpec} • {docCity} {docDel}
