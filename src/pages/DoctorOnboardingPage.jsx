@@ -2087,9 +2087,17 @@ export default function DoctorOnboardingPage() {
                         type="button"
                         onClick={() => {
                           const sig = formData.signature || formData.signatureData;
-                          const w = window.open('');
-                          if (w) {
-                            w.document.write(`<img src="${sig}" style="max-width:300px; margin:40px auto; display:block; border:1px solid #ccc; padding:20px; border-radius:12px;" />`);
+                          if (!sig || typeof sig !== 'string') return;
+                          const isSafeSig = /^data:image\/(png|jpeg|jpg|webp|avif);base64,[A-Za-z0-9+/=\s]+$/i.test(sig) || /^https:\/\//i.test(sig) || sig.startsWith('/api/uploads/signatures/');
+                          if (!isSafeSig) return;
+                          const w = window.open('', '_blank', 'noopener,noreferrer');
+                          if (w && w.document) {
+                            w.document.title = 'Aperçu de la signature';
+                            const img = w.document.createElement('img');
+                            img.src = sig;
+                            img.alt = 'Signature Praticien';
+                            img.style.cssText = 'max-width:300px;margin:40px auto;display:block;border:1px solid #ccc;padding:20px;border-radius:12px;';
+                            w.document.body.appendChild(img);
                           }
                         }}
                         className="absolute inset-0 bg-black/45 backdrop-blur-[1px] rounded-2xl opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-white text-[9px] font-bold transition-opacity cursor-pointer gap-0.5"

@@ -121,10 +121,14 @@ export const SocketProvider = ({ children }) => {
     }
   }, [getFilterParams]);
 
-  // Initial and reactive fetch on auth changes
+  // Initial and reactive fetch on auth changes + re-authenticate Socket.io handshake with fresh JWT
   useEffect(() => {
     refreshNotifications();
-  }, [refreshNotifications, isAuthenticated, role]);
+    if (socket && typeof socket.disconnect === 'function' && typeof socket.connect === 'function') {
+      joinedRoomsRef.current.clear();
+      socket.disconnect().connect();
+    }
+  }, [refreshNotifications, isAuthenticated, role, socket]);
 
   // Callback ref to access latest functions without re-triggering WebSocket connection
   const callbacksRef = useRef({});
@@ -146,6 +150,13 @@ export const SocketProvider = ({ children }) => {
     const s = io(currentSocketUrl, {
       transports: ['websocket', 'polling'],
       withCredentials: true,
+      auth: (cb) => {
+        try {
+          cb({ token: localStorage.getItem('sahatn_token') || '' });
+        } catch {
+          cb({ token: '' });
+        }
+      },
       reconnectionAttempts: 20,
       reconnectionDelay: 2000
     });
