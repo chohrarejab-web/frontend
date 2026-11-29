@@ -49,6 +49,42 @@ button, a, [role="button"], input, select {
   to { transform: translate3d(0, 0, 0); opacity: 1; }
 }
 
+/* 60 FPS GPU-composited Skeleton Shimmer */
+.skeleton-box {
+  position: relative;
+  overflow: hidden;
+  background-color: #e2eef2;
+  border-radius: 0.75rem;
+}
+.dark .skeleton-box {
+  background-color: #16243d;
+}
+.skeleton-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: skeletonShimmer 1.35s ease-in-out infinite;
+  will-change: transform;
+}
+.dark .skeleton-box::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+}
+@keyframes skeletonShimmer {
+  100% { transform: translate3d(100%, 0, 0); }
+}
+
 /* On mobile/touch devices, eliminate expensive per-frame backdrop-blur & giant blur-3xl repaints for locked 60fps scrolling */
 @media (max-width: 1024px), (pointer: coarse) {
   [class*="backdrop-blur"] {

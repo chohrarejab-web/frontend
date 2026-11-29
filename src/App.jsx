@@ -28,6 +28,7 @@ import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import MobileBottomNav from './components/common/MobileBottomNav';
+import { PageSkeleton } from './components/common/SkeletonLoader';
 import OfflineBanner from './components/common/OfflineBanner';
 import { isMobileApp, initMobileShell } from './utils/mobilePlatform';
 
@@ -289,7 +290,7 @@ function AppContent() {
       {/* Main Routed Content */}
       <main className={`flex-1 w-full max-w-full overflow-x-clip flex flex-col ${mobileMode && !isDoctorAuth ? 'pb-20' : ''}`}>
         <ErrorBoundary>
-          <Suspense fallback={<RouteLoader />}>
+          <Suspense fallback={<PageSkeleton />}>
             <Routes>
               <Route path="/" element={<LandingPage onOpenLogin={() => setShowLoginModal(true)} />} />
               <Route path="/search" element={<SearchDoctorsPage onOpenLogin={() => setShowLoginModal(true)} />} />

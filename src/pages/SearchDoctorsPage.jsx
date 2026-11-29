@@ -9,6 +9,7 @@ import { useSocket } from '../context/SocketContext';
 import { LOCATIONS, SPECIALTIES, INITIAL_DOCTORS, GOVERNORATES_AR, getDoctorCoordinates } from '../data/tunisiaData';
 import { resolveDoctorSpecialty, resolveDoctorCity, resolveDoctorTitle, resolveDoctorName, resolveDoctorAddress, resolveBadge } from '../utils/i18nHelper';
 import SearchHeaderBar from '../components/search/SearchHeaderBar';
+import { DoctorListSkeleton } from '../components/common/SkeletonLoader';
 import TunisianPhoneInput from '../components/common/TunisianPhoneInput';
 import { ENABLE_REVIEWS } from '../config/features';
 import { fuzzyMatch, matchDoctor, normalizeText } from '../utils/fuzzySearch';
@@ -1062,12 +1063,7 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
             {/* DOCTORS LIST MATRIX */}
             <div className="space-y-6">
               {loading ? (
-                <div className="text-center py-16 bg-white dark:bg-[#0c1a2e] rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-3 transition-colors">
-                  <div className="w-10 h-10 border-4 border-[#00b4b6] border-t-transparent rounded-full animate-spin mx-auto"></div>
-                  <p className="text-xs font-bold text-slate-400">
-                    {isAr ? 'جاري تحميل قائمة الأطباء...' : 'Recherche des praticiens en cours...'}
-                  </p>
-                </div>
+                <DoctorListSkeleton count={4} />
               ) : filteredDoctors.length === 0 ? (
                 <div className="bg-white dark:bg-[#0c1a2e] p-12 rounded-3xl text-center border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 transition-colors">
                   <div className="w-16 h-16 bg-teal-50 text-[#0086cd] rounded-full flex items-center justify-center mx-auto text-2xl font-bold">

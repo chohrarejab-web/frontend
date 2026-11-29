@@ -9,6 +9,7 @@ import api from '../services/api';
 // Doctor Header & Navigation (eager)
 import DoctorHeader from '../components/doctor/DoctorHeader';
 import DoctorTabsNav from '../components/doctor/DoctorTabsNav';
+import { DashboardSkeleton } from '../components/common/SkeletonLoader';
 import { ENABLE_REVIEWS } from '../config/features';
 import { isMobileApp, MOBILE_DOCTOR_TABS } from '../utils/mobilePlatform';
 
@@ -361,12 +362,8 @@ export default function DoctorDashboardPage() {
   // ════════ SECURITY GATES & LOADING RENDERS ════════
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#07131e] text-white p-4">
-        <div className="w-14 h-14 rounded-2xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-400 mb-4 animate-pulse">
-          <Shield className="w-7 h-7" />
-        </div>
-        <p className="text-base font-bold text-slate-200">Vérification de la session praticien...</p>
-        <p className="text-xs text-slate-400 mt-1">Accès sécurisé sous cryptage INPDP & Ordre des Médecins</p>
+      <div className="min-h-screen bg-[#F0FAF9] dark:bg-[#071120] p-4">
+        <DashboardSkeleton />
       </div>
     );
   }
@@ -432,11 +429,7 @@ export default function DoctorDashboardPage() {
         />
 
         {/* ════════ ACTIVE TAB CONTENT ════════ */}
-        <Suspense fallback={
-          <div className="min-h-[40vh] flex items-center justify-center">
-            <div className="w-8 h-8 rounded-full border-4 border-teal-500/20 border-t-[#00A896] animate-spin" />
-          </div>
-        }>
+        <Suspense fallback={<DashboardSkeleton compact />}>
         {activeTab === 'agenda' && (
           <DoctorAgendaTab
             key={`agenda-${doctorId}`}

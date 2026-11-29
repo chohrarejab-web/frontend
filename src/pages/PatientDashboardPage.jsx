@@ -13,6 +13,7 @@ import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
 import { useLanguage } from '../context/LanguageContext';
 import TunisianPhoneInput from '../components/common/TunisianPhoneInput';
+import { DashboardSkeleton } from '../components/common/SkeletonLoader';
 import {
   getNotificationTitle,
   getNotificationMessage,
@@ -724,14 +725,8 @@ export default function PatientDashboardPage({ onOpenLogin, onOpenSignup }) {
   // 1. Loading state during auth initialization
   if (authLoading) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center min-h-[60vh] px-4">
-        <div className="w-16 h-16 rounded-3xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 flex items-center justify-center mb-4 text-[#00A896]">
-          <RefreshCw className="w-7 h-7 animate-spin" />
-        </div>
-        <h3 className="text-base font-black text-slate-800 dark:text-slate-100">
-          {isAr ? 'جارٍ التحقق من جلستكم الآمنة...' : 'Vérification de votre session sécurisée...'}
-        </h3>
-        <p className="text-xs text-slate-400 mt-1">{isAr ? 'مطابق لقانون حماية المعطيات الشخصية INPDP • تشفير AES-256' : 'Conformité INPDP • Chiffrement AES-256'}</p>
+      <div className="flex-1 min-h-[60vh]">
+        <DashboardSkeleton />
       </div>
     );
   }
