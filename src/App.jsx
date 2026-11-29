@@ -74,6 +74,7 @@ const PrescriptionVerifyPage = lazyRetry(() => import('./pages/PrescriptionVerif
 const TeleconsultationPage = lazyRetry(() => import('./pages/TeleconsultationPage'));
 const DoctorDetailsPage = lazyRetry(() => import('./pages/DoctorDetailsPage'));
 const SettingsPage = lazyRetry(() => import('./pages/SettingsPage'));
+const LegalPage = lazyRetry(() => import('./pages/LegalPage'));
 
 function RouteLoader() {
   return (
@@ -353,6 +354,10 @@ function AppContent() {
                 }
               />
               <Route path="/settings" element={<Navigate to="/parametres" replace />} />
+              <Route path="/legal" element={<Navigate to="/legal/terms" replace />} />
+              <Route path="/legal/:section" element={<LegalPage />} />
+              <Route path="/terms" element={<Navigate to="/legal/terms" replace />} />
+              <Route path="/privacy" element={<Navigate to="/legal/privacy" replace />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>

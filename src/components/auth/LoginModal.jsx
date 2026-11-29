@@ -62,6 +62,7 @@ export default function LoginModal({
   const [signupPhone, setSignupPhone] = useState('');
   const [signupPassword, setSignupPassword] = useState('');
   const [signupShowPass, setSignupShowPass] = useState(false);
+  const [signupTermsAccepted, setSignupTermsAccepted] = useState(true);
   const [signupError, setSignupError] = useState('');
   const [signupLoading, setSignupLoading] = useState(false);
 
@@ -154,6 +155,10 @@ export default function LoginModal({
       setSignupError(lang === 'ar' ? 'كلمة المرور يجب أن تتكون من 6 أحرف على الأقل.' : 'Le mot de passe doit comporter au moins 6 caractères.');
       return;
     }
+    if (!signupTermsAccepted) {
+      setSignupError(lang === 'ar' ? 'يرجى الموافقة على شروط الاستخدام وسياسة الخصوصية للمتابعة.' : 'Veuillez accepter les conditions d’utilisation et la politique de confidentialité.');
+      return;
+    }
 
     setSignupLoading(true);
     try {
@@ -163,7 +168,9 @@ export default function LoginModal({
           email: signupEmail.trim().toLowerCase(),
           phone: cleanPhone,
           password: signupPassword,
-          role: 'PATIENT'
+          role: 'PATIENT',
+          termsAccepted: true,
+          termsVersion: '2026-11-v1'
         });
       }
       handleClose();
@@ -586,6 +593,33 @@ export default function LoginModal({
                     </button>
                   </div>
                 </div>
+
+                {/* Required Terms & Privacy Consent */}
+                <label className="flex items-start gap-2.5 text-[11px] text-slate-600 dark:text-slate-300 cursor-pointer pt-0.5">
+                  <input
+                    type="checkbox"
+                    checked={signupTermsAccepted}
+                    onChange={(e) => setSignupTermsAccepted(e.target.checked)}
+                    className="mt-0.5 w-4 h-4 rounded accent-[#00A896] shrink-0 cursor-pointer"
+                  />
+                  <span className="leading-snug">
+                    {lang === 'ar' ? (
+                      <>
+                        أوافق على{' '}
+                        <button type="button" onClick={() => { handleClose(); navigate('/legal/terms'); }} className="text-[#0086cd] dark:text-cyan-400 font-bold underline cursor-pointer">شروط الاستخدام</button>
+                        {' '}و{' '}
+                        <button type="button" onClick={() => { handleClose(); navigate('/legal/privacy'); }} className="text-[#0086cd] dark:text-cyan-400 font-bold underline cursor-pointer">سياسة الخصوصية (INPDP)</button>.
+                      </>
+                    ) : (
+                      <>
+                        J’accepte les{' '}
+                        <button type="button" onClick={() => { handleClose(); navigate('/legal/terms'); }} className="text-[#0086cd] dark:text-cyan-400 font-bold underline cursor-pointer">Conditions d’utilisation</button>
+                        {' '}et la{' '}
+                        <button type="button" onClick={() => { handleClose(); navigate('/legal/privacy'); }} className="text-[#0086cd] dark:text-cyan-400 font-bold underline cursor-pointer">Politique de confidentialité (INPDP)</button>.
+                      </>
+                    )}
+                  </span>
+                </label>
 
                 {/* Submit Signup Button */}
                 <button

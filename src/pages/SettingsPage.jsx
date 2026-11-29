@@ -743,6 +743,25 @@ export default function SettingsPage({ onOpenLogin, onOpenSignup }) {
           onClose={() => setErrorMsg('')}
         />
       )}
+
+      {/* Legal & Privacy Links */}
+      <div className="max-w-5xl mx-auto px-4 mt-6 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-slate-400">
+        <Link to="/legal/terms" className="hover:text-[#00897B]">
+          {isAr ? 'شروط الاستخدام' : 'Conditions d’utilisation (CGU)'}
+        </Link>
+        <span>•</span>
+        <Link to="/legal/privacy" className="hover:text-[#00897B]">
+          {isAr ? 'سياسة الخصوصية (INPDP)' : 'Politique de confidentialité'}
+        </Link>
+        <span>•</span>
+        <Link to="/legal/cookies" className="hover:text-[#00897B]">
+          {isAr ? 'ملفات الارتباط والإشعارات' : 'Cookies & Push'}
+        </Link>
+        <span>•</span>
+        <Link to="/legal/mentions" className="hover:text-[#00897B]">
+          {isAr ? 'البيانات القانونية' : 'Mentions légales'}
+        </Link>
+      </div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 import { X, Camera, Save, LogOut, Phone, MapPin, DollarSign, Shield, Video, Check, ChevronRight } from 'lucide-react';
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
@@ -316,6 +317,21 @@ export default function MobileDoctorProfileSheet({
                 <span>{isAr ? 'خروج' : 'Déconnexion'}</span>
               </button>
             )}
+          </div>
+
+          {/* Legal Links */}
+          <div className="pt-1 flex items-center justify-center gap-3 text-[11px] font-semibold text-slate-400">
+            <Link to="/legal/terms" onClick={onClose} className="hover:text-[#00897B]">
+              {isAr ? 'شروط الاستخدام' : 'CGU'}
+            </Link>
+            <span>•</span>
+            <Link to="/legal/privacy" onClick={onClose} className="hover:text-[#00897B]">
+              {isAr ? 'سياسة الخصوصية' : 'Confidentialité'}
+            </Link>
+            <span>•</span>
+            <Link to="/legal/mentions" onClick={onClose} className="hover:text-[#00897B]">
+              {isAr ? 'البيانات القانونية' : 'Mentions'}
+            </Link>
           </div>
         </form>
       </div>

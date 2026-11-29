@@ -200,6 +200,22 @@ export default function Footer({ onOpenDoctorLogin, onOpenDoctorSignup }) {
 
         </div>
 
+        {/* Legal Links Row */}
+        <div className="pt-2 pb-3 border-b border-slate-700/50 flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2 text-[11px] sm:text-xs font-bold text-slate-300">
+          <Link to="/legal/terms" className="hover:text-[#00b4b6] transition-colors">
+            {isAr ? 'شروط الاستخدام (CGU)' : 'Conditions d’utilisation (CGU)'}
+          </Link>
+          <Link to="/legal/privacy" className="hover:text-[#00b4b6] transition-colors">
+            {isAr ? 'سياسة الخصوصية (INPDP)' : 'Politique de confidentialité'}
+          </Link>
+          <Link to="/legal/cookies" className="hover:text-[#00b4b6] transition-colors">
+            {isAr ? 'ملفات الارتباط والإشعارات' : 'Cookies & Push'}
+          </Link>
+          <Link to="/legal/mentions" className="hover:text-[#00b4b6] transition-colors">
+            {isAr ? 'البيانات القانونية' : 'Mentions légales'}
+          </Link>
+        </div>
+
         {/* Bottom Bar: Copyright & Security Badges */}
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-300 text-[11px] sm:text-xs">
           <p className="text-center sm:text-start">
