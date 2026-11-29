@@ -231,10 +231,6 @@ export default function Footer({ onOpenDoctorLogin, onOpenDoctorSignup }) {
             <span className="flex items-center gap-1 text-slate-300">
               {isAr ? '📜 سجل Merkle INPDP' : '📜 Registre Merkle INPDP'}
             </span>
-            <span>•</span>
-            <Link to="/admin/dashboard" className="text-cyan-400 hover:underline font-semibold">
-              {isAr ? 'لوحة تحكم المشرف' : 'Administration'}
-            </Link>
           </div>
         </div>
 

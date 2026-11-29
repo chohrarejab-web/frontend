@@ -1771,12 +1771,6 @@ trailer
                       </div>
 
                       <div className="space-y-2 pt-2">
-                        <Link
-                          to="/admin/dashboard"
-                          className="w-full bg-[#0086cd] hover:bg-[#0074b3] text-white font-extrabold py-3.5 px-4 rounded-xl text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
-                        >
-                          <span>👨💼</span> Ouvrir l'Espace Admin pour Valider / Décliner
-                        </Link>
                         <button
                           type="button"
                           onClick={handleResetSignUp}

@@ -133,14 +133,6 @@ export default function Navbar({ onOpenLogin, onOpenSignup }) {
               <span>🩺</span>
               <span>{t('nav_doctor_space', 'Espace Médecin')}</span>
             </Link>
-          ) : role === 'SUPER_ADMIN' || role === 'ADMIN' ? (
-            <Link
-              to="/admin/dashboard"
-              className="hidden md:flex bg-amber-400 hover:bg-amber-300 text-amber-950 font-black text-xs sm:text-sm px-3 sm:px-5 py-1.5 sm:py-2.5 rounded-full shadow-md transition-all items-center gap-1.5 whitespace-nowrap"
-            >
-              <span>🛡️</span>
-              <span>Console Admin</span>
-            </Link>
           ) : !isAuthenticated ? (
             <Link
               to="/doctor/auth"
@@ -597,15 +589,6 @@ export default function Navbar({ onOpenLogin, onOpenSignup }) {
                   >
                     <span className="text-lg">🩺</span>
                     <span>{t('nav_doctor_space', 'Espace Médecin')}</span>
-                  </Link>
-                ) : !mobileMode && (role === 'SUPER_ADMIN' || role === 'ADMIN') ? (
-                  <Link
-                    to="/admin/dashboard"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 font-black text-xs sm:text-sm border border-amber-200 dark:border-amber-800/60"
-                  >
-                    <span className="text-lg">🛡️</span>
-                    <span>Console Administrateur</span>
                   </Link>
                 ) : !isAuthenticated ? (
                   <Link
