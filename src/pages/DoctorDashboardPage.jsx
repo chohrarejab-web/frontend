@@ -10,7 +10,7 @@ import api from '../services/api';
 import DoctorHeader from '../components/doctor/DoctorHeader';
 import DoctorTabsNav from '../components/doctor/DoctorTabsNav';
 import { DashboardSkeleton } from '../components/common/SkeletonLoader';
-import { ENABLE_REVIEWS } from '../config/features';
+import { ENABLE_REVIEWS, ENABLE_TELECONSULTATION } from '../config/features';
 import { isMobileApp, MOBILE_DOCTOR_TABS } from '../utils/mobilePlatform';
 
 // Lazy-loaded Doctor Dashboard Tabs for fast loading
@@ -184,7 +184,7 @@ export default function DoctorDashboardPage() {
 
   // Redirect from disabled tabs
   useEffect(() => {
-    if (!ENABLE_REVIEWS && activeTab === 'reputation') {
+    if ((!ENABLE_REVIEWS && activeTab === 'reputation') || (!ENABLE_TELECONSULTATION && activeTab === 'teleconsult')) {
       setActiveTab('agenda');
     }
   }, [activeTab]);

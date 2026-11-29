@@ -14,6 +14,7 @@ import { useSocket } from '../context/SocketContext';
 import { useLanguage } from '../context/LanguageContext';
 import TunisianPhoneInput from '../components/common/TunisianPhoneInput';
 import { DashboardSkeleton } from '../components/common/SkeletonLoader';
+import { ENABLE_TELECONSULTATION } from '../config/features';
 import {
   getNotificationTitle,
   getNotificationMessage,
@@ -1110,7 +1111,7 @@ export default function PatientDashboardPage({ onOpenLogin, onOpenSignup }) {
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               {[
                 { id: 'upcoming', label: isAr ? 'المواعيد القادمة' : 'À venir', count: activeUpcomingAppointments.length },
-                { id: 'teleconsult', label: isAr ? 'استشارات عن بعد' : 'Téléconsultations' },
+                ...(ENABLE_TELECONSULTATION ? [{ id: 'teleconsult', label: isAr ? 'استشارات عن بعد' : 'Téléconsultations' }] : []),
                 { id: 'past', label: isAr ? 'السجل والمواعيد السابقة' : 'Historique' }
               ].map(f => (
                 <button
@@ -1292,7 +1293,7 @@ export default function PatientDashboardPage({ onOpenLogin, onOpenSignup }) {
                 { id: 'all', label: isAr ? 'الكل' : 'Tous', count: pastAppointments.length },
                 { id: 'completed', label: isAr ? 'مكتملة' : 'Terminés', count: pastAppointments.filter(a => a.status === 'COMPLETED' || (!a.status && isAppointmentExpired(a))).length },
                 { id: 'cancelled', label: isAr ? 'ملغاة' : 'Annulés', count: pastAppointments.filter(a => a.status === 'CANCELLED').length },
-                { id: 'teleconsult', label: isAr ? 'عن بعد' : 'Téléconsultations', count: pastAppointments.filter(a => a.type === 'TELECONSULT').length }
+                ...(ENABLE_TELECONSULTATION ? [{ id: 'teleconsult', label: isAr ? 'عن بعد' : 'Téléconsultations', count: pastAppointments.filter(a => a.type === 'TELECONSULT').length }] : [])
               ].map(f => (
                 <button
                   key={f.id}

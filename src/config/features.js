@@ -6,4 +6,5 @@
  * il suffit de passer ENABLE_REVIEWS à true.
  */
 export const ENABLE_REVIEWS = false;
+export const ENABLE_TELECONSULTATION = false;
 

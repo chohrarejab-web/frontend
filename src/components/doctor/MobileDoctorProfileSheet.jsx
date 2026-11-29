@@ -5,6 +5,7 @@ import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { resolveDoctorName, resolveDoctorSpecialty } from '../../utils/i18nHelper';
+import { ENABLE_TELECONSULTATION } from '../../config/features';
 
 function resolveAvatar(avatar) {
   if (!avatar || typeof avatar !== 'string') return '/images/doctor_selim.avif';
@@ -233,7 +234,7 @@ export default function MobileDoctorProfileSheet({
           </label>
 
           {/* Simple Toggles */}
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className={`grid ${ENABLE_TELECONSULTATION ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5`}>
             <button
               type="button"
               onClick={() => setForm((p) => ({ ...p, cnam: !p.cnam }))}
@@ -249,20 +250,22 @@ export default function MobileDoctorProfileSheet({
               <span className={`w-2.5 h-2.5 rounded-full ${form.cnam ? 'bg-emerald-500' : 'bg-slate-300'}`} />
             </button>
 
-            <button
-              type="button"
-              onClick={() => setForm((p) => ({ ...p, telehealth: !p.telehealth }))}
-              className={`p-3 rounded-2xl border text-xs font-extrabold flex items-center justify-between transition-colors ${
-                form.telehealth
-                  ? 'bg-sky-50 dark:bg-sky-950/40 border-sky-300 text-sky-700 dark:text-sky-300'
-                  : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500'
-              }`}
-            >
-              <span className="flex items-center gap-1.5">
-                <Video className="w-3.5 h-3.5" /> {isAr ? 'عن بعد' : 'Vidéo'}
-              </span>
-              <span className={`w-2.5 h-2.5 rounded-full ${form.telehealth ? 'bg-sky-500' : 'bg-slate-300'}`} />
-            </button>
+            {ENABLE_TELECONSULTATION && (
+              <button
+                type="button"
+                onClick={() => setForm((p) => ({ ...p, telehealth: !p.telehealth }))}
+                className={`p-3 rounded-2xl border text-xs font-extrabold flex items-center justify-between transition-colors ${
+                  form.telehealth
+                    ? 'bg-sky-50 dark:bg-sky-950/40 border-sky-300 text-sky-700 dark:text-sky-300'
+                    : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500'
+                }`}
+              >
+                <span className="flex items-center gap-1.5">
+                  <Video className="w-3.5 h-3.5" /> {isAr ? 'عن بعد' : 'Vidéo'}
+                </span>
+                <span className={`w-2.5 h-2.5 rounded-full ${form.telehealth ? 'bg-sky-500' : 'bg-slate-300'}`} />
+              </button>
+            )}
           </div>
 
           {/* Save Button */}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { ENABLE_TELECONSULTATION } from '../../config/features';
 import { useLanguage } from '../../context/LanguageContext';
 import { SPECIALTIES, INITIAL_DOCTORS } from '../../data/tunisiaData';
 import { fuzzyMatch, matchDoctor, matchSpecialty, matchLocation, normalizeText } from '../../utils/fuzzySearch';
@@ -461,17 +462,19 @@ export default function SearchHeaderBar({
               <span>🏛️</span> {isAr ? 'متعاقد مع الكنام' : 'Conventionné CNAM'}
             </button>
 
-            <button
-              type="button"
-              onClick={() => toggleChip && toggleChip('telehealth')}
-              className={`text-[11px] sm:text-xs font-extrabold px-3 sm:px-3.5 py-1.5 rounded-full transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
-                activeChips.has('telehealth')
-                  ? 'bg-[#032b43] dark:bg-teal-600 text-white border-2 border-[#032b43] dark:border-teal-400 shadow-md'
-                  : 'bg-white/90 dark:bg-slate-800/90 hover:bg-white dark:hover:bg-slate-700 text-[#032b43] dark:text-slate-100 shadow-xs border border-white/60 dark:border-slate-700'
-              }`}
-            >
-              <span>📹</span> {isAr ? 'استشارة عن بعد' : 'Téléconsultation'}
-            </button>
+            {ENABLE_TELECONSULTATION && (
+              <button
+                type="button"
+                onClick={() => toggleChip && toggleChip('telehealth')}
+                className={`text-[11px] sm:text-xs font-extrabold px-3 sm:px-3.5 py-1.5 rounded-full transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
+                  activeChips.has('telehealth')
+                    ? 'bg-[#032b43] dark:bg-teal-600 text-white border-2 border-[#032b43] dark:border-teal-400 shadow-md'
+                    : 'bg-white/90 dark:bg-slate-800/90 hover:bg-white dark:hover:bg-slate-700 text-[#032b43] dark:text-slate-100 shadow-xs border border-white/60 dark:border-slate-700'
+                }`}
+              >
+                <span>📹</span> {isAr ? 'استشارة عن بعد' : 'Téléconsultation'}
+              </button>
+            )}
 
             <button
               type="button"

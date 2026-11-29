@@ -27,7 +27,7 @@ export function isNativeMobile() {
  * Lightweight Doctor companion tabs enabled on the mobile app.
  * Heavy administrative/EHR/billing modules remain on the desktop web portal.
  */
-export const MOBILE_DOCTOR_TABS = ['agenda', 'retard', 'teleconsult'];
+export const MOBILE_DOCTOR_TABS = ['agenda', 'retard'];
 
 /**
  * Initialize native status bar & Android hardware back button cleanly.

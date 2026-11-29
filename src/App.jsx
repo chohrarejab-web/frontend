@@ -31,6 +31,7 @@ import MobileBottomNav from './components/common/MobileBottomNav';
 import { PageSkeleton } from './components/common/SkeletonLoader';
 import OfflineBanner from './components/common/OfflineBanner';
 import { isMobileApp, initMobileShell } from './utils/mobilePlatform';
+import { ENABLE_TELECONSULTATION } from './config/features';
 
 // Landing Page eager, heavy widgets & secondary pages lazy-loaded via resilient code splitting
 import LandingPage from './pages/LandingPage';
@@ -338,7 +339,10 @@ function AppContent() {
               <Route path="/verify/prescription" element={<PrescriptionVerifyPage />} />
               <Route path="/pages/Prescriptions/verify.html" element={<PrescriptionVerifyPage />} />
               <Route path="/pages/Prescriptions/verify" element={<PrescriptionVerifyPage />} />
-              <Route path="/teleconsultation" element={<TeleconsultationPage />} />
+              <Route
+                path="/teleconsultation"
+                element={ENABLE_TELECONSULTATION ? <TeleconsultationPage /> : <Navigate to="/" replace />}
+              />
               <Route
                 path="/parametres"
                 element={

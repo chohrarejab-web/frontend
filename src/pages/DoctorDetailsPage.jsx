@@ -13,7 +13,7 @@ import DoctorProfileModal, { formatTunisianPhone } from '../components/doctor/Do
 import TunisianPhoneInput from '../components/common/TunisianPhoneInput';
 import { useRealtimeTranslation, useTranslatedList, resolveMedicalTerm, translateText, isArabicText } from '../services/translator';
 import { resolveDoctorSpecialty, resolveDoctorCity, resolveDoctorTitle, resolveBadge, resolveDoctorName, resolveDoctorAddress } from '../utils/i18nHelper';
-import { ENABLE_REVIEWS } from '../config/features';
+import { ENABLE_REVIEWS, ENABLE_TELECONSULTATION } from '../config/features';
 
 function normalizeText(str) {
   if (!str) return '';
@@ -1444,7 +1444,7 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
                     🏛️ {isAr ? 'متعاقد مع الكنام (CNAM)' : 'Conventionné CNAM'}
                   </span>
                 )}
-                {doctor.telehealth && (
+                {ENABLE_TELECONSULTATION && doctor.telehealth && (
                   <span
                     id="doc-hero-telehealth-badge"
                     className="bg-cyan-50 dark:bg-cyan-950/50 text-[#0086cd] dark:text-cyan-300 border border-cyan-200/90 dark:border-cyan-800/80 px-3.5 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-2xs"
@@ -2673,38 +2673,40 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
                     )}
                   </div>
 
-                  {/* 4. Consultation Type Buttons */}
-                  <div className="space-y-2">
-                    <label className="block text-[11px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider">
-                      {isAr ? 'طريقة الاستشارة' : 'MODE DE CONSULTATION'}
-                    </label>
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setConsultType('CABINET')}
-                        className={`py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                          consultType === 'CABINET'
-                            ? 'border-[#38bdf8] bg-[#f0f9ff] dark:bg-sky-950/50 text-[#0284c7] dark:text-sky-300 shadow-2xs font-extrabold'
-                            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-600 dark:text-slate-400 hover:bg-slate-50'
-                        }`}
-                      >
-                        <span className="text-sm">🏢</span>
-                        <span>{isAr ? 'في العيادة' : 'Au Cabinet'}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setConsultType('TELECONSULTATION')}
-                        className={`py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                          consultType === 'TELECONSULTATION'
-                            ? 'border-[#38bdf8] bg-[#f0f9ff] dark:bg-sky-950/50 text-[#0284c7] dark:text-sky-300 shadow-2xs font-extrabold'
-                            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-600 dark:text-slate-400 hover:bg-slate-50'
-                        }`}
-                      >
-                        <span className="text-sm">📹</span>
-                        <span>{isAr ? 'استشارة عن بعد' : 'Téléconsultation'}</span>
-                      </button>
+                  {/* 4. Consultation Type Buttons (Hidden when Teleconsultation is disabled — Cabinet only) */}
+                  {ENABLE_TELECONSULTATION && (
+                    <div className="space-y-2">
+                      <label className="block text-[11px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                        {isAr ? 'طريقة الاستشارة' : 'MODE DE CONSULTATION'}
+                      </label>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setConsultType('CABINET')}
+                          className={`py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                            consultType === 'CABINET'
+                              ? 'border-[#38bdf8] bg-[#f0f9ff] dark:bg-sky-950/50 text-[#0284c7] dark:text-sky-300 shadow-2xs font-extrabold'
+                              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-600 dark:text-slate-400 hover:bg-slate-50'
+                          }`}
+                        >
+                          <span className="text-sm">🏢</span>
+                          <span>{isAr ? 'في العيادة' : 'Au Cabinet'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConsultType('TELECONSULTATION')}
+                          className={`py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                            consultType === 'TELECONSULTATION'
+                              ? 'border-[#38bdf8] bg-[#f0f9ff] dark:bg-sky-950/50 text-[#0284c7] dark:text-sky-300 shadow-2xs font-extrabold'
+                              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-600 dark:text-slate-400 hover:bg-slate-50'
+                          }`}
+                        >
+                          <span className="text-sm">📹</span>
+                          <span>{isAr ? 'استشارة عن بعد' : 'Téléconsultation'}</span>
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* 5. CNAM Carnet Number */}
                   <div className="space-y-1.5">

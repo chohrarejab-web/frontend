@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { ENABLE_TELECONSULTATION } from '../../config/features';
 
 export default function Footer({ onOpenDoctorLogin, onOpenDoctorSignup }) {
   const { lang, isRtl } = useLanguage();
@@ -98,15 +99,17 @@ export default function Footer({ onOpenDoctorLogin, onOpenDoctorSignup }) {
                   <span>{isAr ? 'دليل الأطباء والاختصاصات' : 'Recherche Médecins & Spécialités'}</span>
                 </Link>
               </li>
-              <li>
-                <Link
-                  to="/teleconsultation"
-                  className="hover:text-[#00b4b6] hover:translate-x-1 rtl:hover:-translate-x-1 transition-all inline-flex items-center gap-2"
-                >
-                  <span className="text-[#00b4b6] font-bold">›</span>
-                  <span>{isAr ? 'الاستشارات الطبية المرئية عن بعد' : 'Téléconsultation Médicale en Direct'}</span>
-                </Link>
-              </li>
+              {ENABLE_TELECONSULTATION && (
+                <li>
+                  <Link
+                    to="/teleconsultation"
+                    className="hover:text-[#00b4b6] hover:translate-x-1 rtl:hover:-translate-x-1 transition-all inline-flex items-center gap-2"
+                  >
+                    <span className="text-[#00b4b6] font-bold">›</span>
+                    <span>{isAr ? 'الاستشارات الطبية المرئية عن بعد' : 'Téléconsultation Médicale en Direct'}</span>
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link
                   to="/patient/dashboard"

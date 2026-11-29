@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
-import { ENABLE_REVIEWS } from '../../config/features';
+import { ENABLE_REVIEWS, ENABLE_TELECONSULTATION } from '../../config/features';
 import { isMobileApp, MOBILE_DOCTOR_TABS } from '../../utils/mobilePlatform';
 
 export default function DoctorTabsNav({ activeTab, onSelectTab, onOpenTour }) {
@@ -24,7 +24,11 @@ export default function DoctorTabsNav({ activeTab, onSelectTab, onOpenTour }) {
     { id: 'teleconsult', icon: '🎥', label: t('doc_tab_teleconsult', 'Salon Téléconsultation'), isHighlight: true }
   ];
 
-  const baseTabs = ENABLE_REVIEWS ? allTabs : allTabs.filter(t => t.id !== 'reputation');
+  const baseTabs = allTabs.filter(t => {
+    if (!ENABLE_REVIEWS && t.id === 'reputation') return false;
+    if (!ENABLE_TELECONSULTATION && t.id === 'teleconsult') return false;
+    return true;
+  });
   const tabs = mobileMode ? baseTabs.filter(tab => MOBILE_DOCTOR_TABS.includes(tab.id)) : baseTabs;
 
   const handleScrollLeft = () => {
@@ -47,7 +51,7 @@ export default function DoctorTabsNav({ activeTab, onSelectTab, onOpenTour }) {
 
   if (mobileMode) {
     return (
-      <div className="w-full grid grid-cols-3 gap-1.5 bg-white dark:bg-[#0c162d] p-1.5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-xs select-none">
+      <div className={`w-full grid ${tabs.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-1.5 bg-white dark:bg-[#0c162d] p-1.5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-xs select-none`}>
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
