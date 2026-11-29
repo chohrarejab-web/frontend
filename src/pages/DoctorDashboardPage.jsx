@@ -630,21 +630,6 @@ export default function DoctorDashboardPage() {
             />
           )}
 
-          {activeTab === 'agenda' && (
-            <DoctorAgendaTab
-              queue={appointments}
-              currentPatient={currentPatient}
-              onCallPatient={handleCallSpecificPatient}
-              onEndConsultation={() => setCurrentPatient('')}
-              playChime={playMedicalChime}
-              onSelectTab={setActiveTab}
-              doctorId={doctorId}
-              doctorName={doctorName}
-              doctorSpecialty={doctorSpecialty}
-              doctorProfile={doctorProfile}
-            />
-          )}
-
           {activeTab === 'ordonnance' && (
             <DoctorOrdonnanceTab
               doctorId={doctorId}
