@@ -592,76 +592,78 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       
-      {/* ════════ TOP 3 KPI METRIC CARDS (Exact Screenshot 1) ════════ */}
-      <div data-tour="caisse-metrics" className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {/* ════════ TOP 3 KPI METRIC CARDS (Hero total + 2-col split on mobile, 3-col on desktop) ════════ */}
+      <div data-tour="caisse-metrics" className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-5">
         
         {/* Card 1: RECETTES TOTALES DU JOUR */}
-        <div className="bg-white dark:bg-[#0c162d] rounded-3xl p-6 border border-slate-100 dark:border-slate-800 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase text-slate-400 tracking-wider">
+        <div className="col-span-2 md:col-span-1 bg-gradient-to-br from-[#00897B] to-[#00A896] md:bg-none md:bg-white dark:md:bg-[#0c162d] text-white md:text-slate-900 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-teal-500/30 md:border-slate-100 dark:md:border-slate-800 shadow-sm md:shadow-xs flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-black uppercase text-teal-50 md:text-slate-400 tracking-wider">
               {t('doc_caisse_total_recettes', 'RECETTES TOTALES DU JOUR')}
             </span>
-            <span className="bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-900 text-[10px] font-black px-2.5 py-0.5 rounded-full">
-              Journée
+            <span className="bg-white/20 md:bg-emerald-50 dark:md:bg-emerald-950/60 text-white md:text-emerald-700 dark:md:text-emerald-300 border border-white/25 md:border-emerald-200/80 dark:md:border-emerald-900 text-[10px] font-black px-2 py-0.5 rounded-full shrink-0">
+              {isAr ? 'اليوم' : 'Journée'}
             </span>
           </div>
-          <div className="my-3">
-            <div className="text-3xl sm:text-4xl font-black text-[#00A896]">
-              {totalRecettes} <span className="text-xl sm:text-2xl font-bold">TND</span>
+          <div className="my-2 sm:my-3">
+            <div className="text-3xl sm:text-4xl font-black text-white md:text-[#00A896]" dir="ltr">
+              {totalRecettes} <span className="text-lg sm:text-2xl font-bold">TND</span>
             </div>
           </div>
-          <p className="text-xs text-slate-500 font-medium">
-            {encaissements.length} Encaissements enregistrés aujourd'hui
+          <p className="text-[11px] sm:text-xs text-teal-50/90 md:text-slate-500 font-medium">
+            {isAr
+              ? `${encaissements.length} عملية مسجلة اليوم`
+              : `${encaissements.length} Encaissements enregistrés aujourd'hui`}
           </p>
         </div>
 
         {/* Card 2: RÈGLEMENTS DIRECTS (ESPÈCES / CARTE) */}
-        <div className="bg-white dark:bg-[#0c162d] rounded-3xl p-6 border border-slate-100 dark:border-slate-800 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase text-slate-400 tracking-wider">
-              {t('doc_caisse_direct_patient', 'RÈGLEMENTS DIRECTS (ESPÈCES / CARTE)')}
+        <div className="bg-white dark:bg-[#0c162d] rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 border border-slate-100 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] sm:text-[11px] font-black uppercase text-slate-400 tracking-wider truncate">
+              {isAr ? 'الدفع المباشر' : t('doc_caisse_direct_patient', 'RÈGLEMENTS DIRECTS')}
             </span>
-            <span className="bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-900 text-[10px] font-black px-2.5 py-0.5 rounded-full">
-              Comptoir
+            <span className="bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-900 text-[9px] sm:text-[10px] font-black px-1.5 sm:px-2.5 py-0.5 rounded-full shrink-0">
+              {isAr ? 'مباشر' : 'Comptoir'}
             </span>
           </div>
-          <div className="my-3">
-            <div className="text-3xl sm:text-4xl font-black text-[#071a2b] dark:text-white">
-              {totalDirects} <span className="text-xl sm:text-2xl font-bold">TND</span>
+          <div className="my-2 sm:my-3">
+            <div className="text-2xl sm:text-4xl font-black text-[#071a2b] dark:text-white" dir="ltr">
+              {totalDirects} <span className="text-sm sm:text-2xl font-bold">TND</span>
             </div>
           </div>
-          <p className="text-xs text-slate-500 font-medium">
-            Encaissements perçus en caisse cabinet
+          <p className="text-[10px] sm:text-xs text-slate-500 font-medium truncate">
+            {isAr ? 'مقابيض العيادة المباشرة' : 'Encaissements perçus en caisse'}
           </p>
         </div>
 
         {/* Card 3: PART CNAM PRISE EN CHARGE (70%) */}
-        <div className="bg-white dark:bg-[#0c162d] rounded-3xl p-6 border border-slate-100 dark:border-slate-800 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase text-slate-400 tracking-wider">
-              {t('doc_caisse_teletransmis', 'PART CNAM PRISE EN CHARGE (70%)')}
+        <div className="bg-white dark:bg-[#0c162d] rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 border border-slate-100 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] sm:text-[11px] font-black uppercase text-slate-400 tracking-wider truncate">
+              {isAr ? 'مستحقات الكنام' : t('doc_caisse_teletransmis', 'PART CNAM (70%)')}
             </span>
-            <span className="bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-900 text-[10px] font-black px-2.5 py-0.5 rounded-full">
-              Tiers Payant
+            <span className="bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-900 text-[9px] sm:text-[10px] font-black px-1.5 sm:px-2.5 py-0.5 rounded-full shrink-0">
+              {isAr ? 'الكنام' : 'Tiers Payant'}
             </span>
           </div>
-          <div className="my-3">
-            <div className="text-3xl sm:text-4xl font-black text-[#00A896]">
-              {totalCnam} <span className="text-xl sm:text-2xl font-bold">TND</span>
+          <div className="my-2 sm:my-3">
+            <div className="text-2xl sm:text-4xl font-black text-[#00A896]" dir="ltr">
+              {totalCnam} <span className="text-sm sm:text-2xl font-bold">TND</span>
             </div>
           </div>
-          <p className="text-xs text-slate-500 font-medium">
-            Bordereaux à télétransmettre au centre CNAM
+          <p className="text-[10px] sm:text-xs text-slate-500 font-medium truncate">
+            {isAr ? 'مستحقات للتحويل للكنام' : 'Bordereaux à télétransmettre CNAM'}
           </p>
         </div>
 
       </div>
 
       {/* ════════ MAIN TABLE CARD (Screenshot 1) ════════ */}
-      <div className="bg-white dark:bg-[#0c162d] rounded-3xl border border-slate-100 dark:border-slate-800 shadow-xs overflow-hidden">
+      <div className="bg-white dark:bg-[#0c162d] rounded-2xl sm:rounded-3xl border border-slate-100 dark:border-slate-800 shadow-xs overflow-hidden">
         
         {/* Card Header & Action Buttons */}
-        <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="p-4 sm:p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xl">💳</span>
@@ -669,7 +671,7 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
                 {t('doc_caisse_title', 'Journal de Caisse & Règlements Praticien')}
               </h2>
               <span className="bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 text-[10px] font-black px-2 py-0.5 rounded-full">
-                Actif
+                {isAr ? 'نشط' : 'Actif'}
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">

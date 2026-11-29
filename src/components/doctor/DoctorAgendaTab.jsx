@@ -1910,80 +1910,80 @@ export default function DoctorAgendaTab({
         </div>
       )}
       
-      {/* ════════════════ 1. TOP 4 KPI METRIC CARDS ════════════════ */}
-      <div data-tour="agenda-kpis" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* ════════════════ 1. TOP 4 KPI METRIC CARDS (2x2 compact grid on mobile, 4-col on desktop) ════════════════ */}
+      <div data-tour="agenda-kpis" className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         
         {/* Card 1: RDV Confirmés */}
-        <div className="bg-white dark:bg-[#0c162d] rounded-3xl p-5 border border-slate-100 dark:border-slate-800 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase text-slate-400 tracking-wider">
+        <div className="bg-white dark:bg-[#0c162d] rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 border border-sky-100 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] sm:text-[11px] font-black uppercase text-slate-400 tracking-wider truncate">
               {isToday ? t('doc_stat_today_rdv', 'RDV DU JOUR') : `RDV (${shortDateStr})`}
             </span>
-            <span className="bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/80 text-[10px] font-black px-2 py-0.5 rounded-full">
+            <span className="bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/80 text-[9px] sm:text-[10px] font-black px-1.5 sm:px-2 py-0.5 rounded-full shrink-0">
               {t('doc_stat_planning', 'Planning')}
             </span>
           </div>
-          <div className="my-2">
-            <div className="text-3xl font-black text-[#0086cd]">
+          <div className="my-1.5 sm:my-2">
+            <div className="text-2xl sm:text-3xl font-black text-[#0086cd] leading-tight">
               {confirmedCount > 0 ? (
                 <>
-                  {confirmedCount} <span className="text-lg font-bold">{t('doc_stat_confirmed', 'Confirmés')}</span>
+                  {confirmedCount} <span className="text-sm sm:text-lg font-bold">{t('doc_stat_confirmed', 'Confirmés')}</span>
                 </>
               ) : (
                 totalUpcomingAppointments.length > 0 ? (
-                  <div className="flex items-baseline gap-1.5 flex-wrap">
+                  <div className="flex items-baseline gap-1 flex-wrap">
                     <span>{totalUpcomingAppointments.length}</span>
-                    <span className="text-base font-bold text-teal-600 dark:text-teal-400">{isAr ? 'مواعيد قادمة' : 'RDV à venir'}</span>
+                    <span className="text-xs sm:text-base font-bold text-teal-600 dark:text-teal-400">{isAr ? 'مواعيد قادمة' : 'RDV à venir'}</span>
                   </div>
                 ) : (
                   <>
-                    0 <span className="text-lg font-bold text-slate-400">{t('doc_stat_confirmed', 'Confirmés')}</span>
+                    0 <span className="text-sm sm:text-lg font-bold text-slate-400">{t('doc_stat_confirmed', 'Confirmés')}</span>
                   </>
                 )
               )}
             </div>
           </div>
-          <p className="text-[11px] text-slate-500 font-medium">
+          <p className="text-[10px] sm:text-[11px] text-slate-500 font-medium truncate">
             {totalUpcomingAppointments.length > 0
-              ? `${totalUpcomingAppointments.length} RDV confirmés au total dans l'agenda`
+              ? (isAr ? `إجمالي ${totalUpcomingAppointments.length} موعد مؤكد` : `${totalUpcomingAppointments.length} RDV confirmés au total`)
               : t('doc_stat_planning_desc', 'Planning prévisionnel du jour')}
           </p>
         </div>
 
         {/* Card 2: En Attente */}
-        <div className="bg-white dark:bg-[#0c162d] rounded-3xl p-5 border border-slate-100 dark:border-slate-800 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase text-slate-400 tracking-wider">
+        <div className="bg-white dark:bg-[#0c162d] rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 border border-amber-100 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] sm:text-[11px] font-black uppercase text-slate-400 tracking-wider truncate">
               {t('doc_stat_waiting_room', "SALLE D'ATTENTE")}
             </span>
-            <span className="bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/80 text-[10px] font-black px-2 py-0.5 rounded-full">
+            <span className="bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/80 text-[9px] sm:text-[10px] font-black px-1.5 sm:px-2 py-0.5 rounded-full shrink-0">
               {t('doc_stat_file_active', 'File Active')}
             </span>
           </div>
-          <div className="my-2">
-            <div className="text-3xl font-black text-amber-500">
-              {waitingCount} <span className="text-lg font-bold">{t('doc_filter_waiting', 'En Attente')}</span>
+          <div className="my-1.5 sm:my-2">
+            <div className="text-2xl sm:text-3xl font-black text-amber-500 leading-tight">
+              {waitingCount} <span className="text-sm sm:text-lg font-bold">{t('doc_filter_waiting', 'En Attente')}</span>
             </div>
           </div>
-          <p className="text-[11px] text-slate-500">{t('doc_stat_waiting_desc', 'Présents au cabinet ou virtuels')}</p>
+          <p className="text-[10px] sm:text-[11px] text-slate-500 truncate">{t('doc_stat_waiting_desc', 'Présents au cabinet')}</p>
         </div>
 
         {/* Card 3: En Consultation Actuelle */}
-        <div className="bg-white dark:bg-[#0c162d] rounded-3xl p-5 border border-slate-100 dark:border-slate-800 shadow-xs flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase text-slate-400 tracking-wider">
-              {t('doc_stat_current_consult', 'CONSULTATION ACTUELLE')}
+        <div className="bg-white dark:bg-[#0c162d] rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 border border-emerald-100 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] sm:text-[11px] font-black uppercase text-slate-400 tracking-wider truncate">
+              {t('doc_stat_current_consult', 'CONSULTATION')}
             </span>
-            <span className="bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 text-[10px] font-black px-2 py-0.5 rounded-full">
+            <span className="bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 text-[9px] sm:text-[10px] font-black px-1.5 sm:px-2 py-0.5 rounded-full shrink-0">
               {t('doc_stat_live', 'En direct')}
             </span>
           </div>
-          <div className="my-2">
-            <div className="text-lg sm:text-xl font-black text-slate-900 dark:text-white truncate">
+          <div className="my-1.5 sm:my-2">
+            <div className="text-base sm:text-xl font-black text-slate-900 dark:text-white truncate">
               {activeConsultation ? activeConsultation.name : t('doc_stat_no_patient', 'Aucun patient')}
             </div>
           </div>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[10px] sm:text-[11px] text-slate-500 truncate">
             {activeConsultation ? `${activeConsultation.act} · ${activeConsultation.time}` : t('doc_stat_cabinet_free', 'Cabinet libre')}
           </p>
         </div>
@@ -1991,42 +1991,42 @@ export default function DoctorAgendaTab({
         {/* Card 4: Retard Cabinet / Décalage Estimé */}
         <div 
           onClick={() => onSelectTab && onSelectTab('retard')}
-          className={`bg-white dark:bg-[#0c162d] rounded-3xl p-5 border shadow-xs flex flex-col justify-between cursor-pointer group hover:border-teal-400 dark:hover:border-teal-600 transition-all ${
+          className={`bg-white dark:bg-[#0c162d] rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 border shadow-xs flex flex-col justify-between cursor-pointer group hover:border-teal-400 dark:hover:border-teal-600 transition-colors ${
             doctorDelay > 0 
               ? 'border-amber-200 dark:border-amber-800/60 bg-amber-50/20' 
-              : 'border-slate-100 dark:border-slate-800'
+              : 'border-teal-100 dark:border-slate-800'
           }`}
           title={isAr ? 'اضغط لتعديل تأخير العيادة' : 'Cliquez pour modifier le décalage / retard du cabinet'}
         >
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase text-slate-400 tracking-wider group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
-              {isAr ? 'التأخير التقديري' : t('doc_stat_estimated_delay', 'DÉCALAGE ESTIMÉ')}
+          <div className="flex items-center justify-between gap-1">
+            <span className="text-[10px] sm:text-[11px] font-black uppercase text-slate-400 tracking-wider truncate group-hover:text-teal-600 dark:group-hover:text-teal-400">
+              {isAr ? 'التأخير' : t('doc_stat_estimated_delay', 'DÉCALAGE')}
             </span>
-            <span className={`text-[10px] font-black px-2 py-0.5 rounded-full border transition-all ${
+            <span className={`text-[9px] sm:text-[10px] font-black px-1.5 sm:px-2 py-0.5 rounded-full border shrink-0 ${
               doctorDelay > 0
                 ? 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700'
                 : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
             }`}>
               {doctorDelay > 0
-                ? (isAr ? `⏱️ +${doctorDelay} دق` : `⏱️ +${doctorDelay} min`)
-                : (isAr ? '🟢 في الموعد' : t('doc_stat_on_time', "● À l'heure"))}
+                ? (isAr ? `+${doctorDelay} دق` : `+${doctorDelay} min`)
+                : (isAr ? '● في الموعد' : t('doc_stat_on_time', "● À l'heure"))}
             </span>
           </div>
-          <div className="my-2">
-            <div className={`text-3xl font-black ${
+          <div className="my-1.5 sm:my-2">
+            <div className={`text-2xl sm:text-3xl font-black leading-tight ${
               doctorDelay > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-[#00A896]'
             }`}>
               {doctorDelay > 0 ? `+${doctorDelay}` : 0}{' '}
-              <span className="text-lg font-bold">{isAr ? 'دق' : t('doc_min', 'min')}</span>
+              <span className="text-sm sm:text-lg font-bold">{isAr ? 'دق' : t('doc_min', 'min')}</span>
             </div>
           </div>
           <div className="flex items-center justify-between">
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            <p className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 truncate">
               {doctorDelay > 0
-                ? (isAr ? 'تم إعلام المرضى في قاعة الانتظار' : 'Signalé aux secrétaires et patients')
-                : (isAr ? 'تدفق الاستشارات منتظم وفي الوقت المحدد' : t('doc_stat_delay_sync', 'Flux des consultations synchronisé'))}
+                ? (isAr ? 'تم إعلام المرضى' : 'Signalé aux patients')
+                : (isAr ? 'العيادة في الوقت المحدد' : t('doc_stat_delay_sync', 'Flux synchronisé'))}
             </p>
-            <span className="text-[10px] text-teal-600 dark:text-teal-400 font-extrabold opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="hidden sm:inline text-[10px] text-teal-600 dark:text-teal-400 font-extrabold opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
               {isAr ? 'تعديل ➔' : 'Gérer ➔'}
             </span>
           </div>
