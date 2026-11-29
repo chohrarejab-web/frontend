@@ -14,16 +14,16 @@ import { isMobileApp } from '../utils/mobilePlatform';
 
 // Preset avatar options pour le patient (utilisateur simple)
 const getPresetAvatars = (isAr) => [
-  { id: 'av-1', label: isAr ? 'امرأة 1' : 'Femme 1', url: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=256&h=256&q=80' },
-  { id: 'av-2', label: isAr ? 'رجل 1' : 'Homme 1', url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&h=256&q=80' },
-  { id: 'av-3', label: isAr ? 'امرأة 2' : 'Femme 2', url: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&h=256&q=80' },
-  { id: 'av-4', label: isAr ? 'رجل 2' : 'Homme 2', url: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=256&h=256&q=80' },
-  { id: 'av-5', label: isAr ? 'امرأة 3' : 'Femme 3', url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&h=256&q=80' },
-  { id: 'av-6', label: isAr ? 'رجل 3' : 'Homme 3', url: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=256&h=256&q=80' },
+  { id: 'av-1', label: isAr ? 'امرأة 1' : 'Femme 1', url: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=256&h=256&q=80&fm=avif' },
+  { id: 'av-2', label: isAr ? 'رجل 1' : 'Homme 1', url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&h=256&q=80&fm=avif' },
+  { id: 'av-3', label: isAr ? 'امرأة 2' : 'Femme 2', url: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&h=256&q=80&fm=avif' },
+  { id: 'av-4', label: isAr ? 'رجل 2' : 'Homme 2', url: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=256&h=256&q=80&fm=avif' },
+  { id: 'av-5', label: isAr ? 'امرأة 3' : 'Femme 3', url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&h=256&q=80&fm=avif' },
+  { id: 'av-6', label: isAr ? 'رجل 3' : 'Homme 3', url: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=256&h=256&q=80&fm=avif' },
 ];
 
 function resolveAvatar(avatar) {
-  if (!avatar) return 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=256&h=256&q=80';
+  if (!avatar) return 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=256&h=256&q=80&fm=avif';
   if (avatar.startsWith('http://') || avatar.startsWith('https://') || avatar.startsWith('data:')) return avatar;
   const cleaned = avatar.replace(/^(\.\.\/)+/, '').replace(/^\/?images\//, '');
   return `/images/${cleaned}`;
@@ -368,7 +368,7 @@ export default function SettingsPage({ onOpenLogin, onOpenSignup }) {
                 {formData.avatar ? (
                   <img
                     src={resolveAvatar(formData.avatar)}
-                    onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=256&h=256&q=80'; }}
+                    onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=256&h=256&q=80&fm=avif'; }}
                     alt={formData.name || (isAr ? 'الملف الشخصي' : 'Profil')}
                     className="w-32 h-32 sm:w-36 sm:h-36 rounded-3xl object-cover border-4 border-white dark:border-slate-800 shadow-xl ring-4 ring-teal-500/20 group-hover:ring-teal-400 group-hover:scale-102 transition-all"
                   />

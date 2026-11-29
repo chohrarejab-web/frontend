@@ -30,12 +30,12 @@ import {
 
 // Preset doctor avatars matching DoctorProfileModal
 const PRESET_DOCTOR_AVATARS = [
-  { id: 'selim', labelFr: 'Dr. Selim', labelAr: 'د. سليم', url: '/images/doctor_selim.jpg' },
-  { id: 'doc-m1', labelFr: 'Praticien 1', labelAr: 'طبيب 1', url: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=350&h=350&q=80' },
-  { id: 'doc-f1', labelFr: 'Praticienne 1', labelAr: 'طبيبة 1', url: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=350&h=350&q=80' },
-  { id: 'doc-m2', labelFr: 'Praticien 2', labelAr: 'طبيب 2', url: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=350&h=350&q=80' },
-  { id: 'doc-f2', labelFr: 'Praticienne 2', labelAr: 'طبيبة 2', url: 'https://images.unsplash.com/photo-1594824813585-055db37a8585?auto=format&fit=crop&w=350&h=350&q=80' },
-  { id: 'doc-m3', labelFr: 'Praticien 3', labelAr: 'طبيب 3', url: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=350&h=350&q=80' }
+  { id: 'selim', labelFr: 'Dr. Selim', labelAr: 'د. سليم', url: '/images/doctor_selim.avif' },
+  { id: 'doc-m1', labelFr: 'Praticien 1', labelAr: 'طبيب 1', url: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=350&h=350&q=80&fm=avif' },
+  { id: 'doc-f1', labelFr: 'Praticienne 1', labelAr: 'طبيبة 1', url: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=350&h=350&q=80&fm=avif' },
+  { id: 'doc-m2', labelFr: 'Praticien 2', labelAr: 'طبيب 2', url: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=350&h=350&q=80&fm=avif' },
+  { id: 'doc-f2', labelFr: 'Praticienne 2', labelAr: 'طبيبة 2', url: 'https://images.unsplash.com/photo-1594824813585-055db37a8585?auto=format&fit=crop&w=350&h=350&q=80&fm=avif' },
+  { id: 'doc-m3', labelFr: 'Praticien 3', labelAr: 'طبيب 3', url: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=350&h=350&q=80&fm=avif' }
 ];
 
 // Official SahaTN Subscription Formulas & Pricing (Dynamic & Admin-manageable)
@@ -98,7 +98,7 @@ export default function DoctorOnboardingPage() {
       lat: 36.8065,
       lng: 10.1815,
       // Step 3: Profil Médical, Photo & Présentation
-      avatar: '/images/doctor_selim.jpg',
+      avatar: '/images/doctor_selim.avif',
       title: 'Ancien Interne des Hôpitaux de Tunis',
       specialty: 'Cardiologie & Maladies Vasculaires',
       specialty_fr: 'Cardiologie & Maladies Vasculaires',
@@ -951,7 +951,7 @@ export default function DoctorOnboardingPage() {
           address: res.doctor?.address || formData.address,
           city: res.doctor?.city || formData.city,
           fee: res.doctor?.fee !== undefined ? res.doctor.fee : (formData.fee !== undefined ? `${formData.fee} TND` : '70 TND'),
-          avatar: res.doctor?.avatar || '/images/3ila_doctor.jpeg'
+          avatar: res.doctor?.avatar || '/images/3ila_doctor.avif'
         };
 
         const authToken = res.token || `token-${Date.now()}`;
@@ -2008,7 +2008,7 @@ export default function DoctorOnboardingPage() {
 
                     <button
                       type="button"
-                      onClick={() => setFormData(prev => ({ ...prev, avatar: '/images/doctor_selim.jpg' }))}
+                      onClick={() => setFormData(prev => ({ ...prev, avatar: '/images/doctor_selim.avif' }))}
                       className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold transition-all cursor-pointer"
                     >
                       {isAr ? 'الصورة الافتراضية' : 'Photo par défaut'}

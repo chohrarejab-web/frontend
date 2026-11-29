@@ -27,7 +27,7 @@ export const DOCTOR_DETAIL = [
     "telehealth": true,
     "rating": 5,
     "reviewsCount": 1,
-    "avatar": "/images/doctor_selim.jpg",
+    "avatar": "/images/doctor_selim.avif",
     "presentation": "Médecin cardiologue agréé exerçant à Kébili. Le cabinet dispose d'équipements de pointe pour le suivi complet des pathologies cardiovasculaires, l'échocardiographie Doppler et l'électrocardiogramme numérique.",
     "presentationAr": "طبيب أخصائي في أمراض القلب والأوعية الدموية بقبلي. عيادة مجهزة بأحدث تقنيات تخطيط صدى القلب دوبلر والتخطيط الكهربائي لمتابعة دقيقة وشاملة للمرضى.",
     "diplomas": [
@@ -141,7 +141,7 @@ export const DOCTOR_DETAIL = [
     "telehealth": true,
     "rating": 4.92,
     "reviewsCount": 142,
-    "avatar": "/images/doctor_selim.jpg",
+    "avatar": "/images/doctor_selim.avif",
     "presentation": "Médecin spécialiste hautement qualifié exerçant en Tunisie. Le cabinet dispose d'équipements médicaux de pointe pour le suivi complet des consultations, le diagnostic précis et la prise en charge personnalisée des patients.",
     "presentationAr": "طبيب أخصائي مؤهل تأهيلا عاليا يمارس في تونس. تتوفر في العيادة أحدث التجهيزات الطبية لمتابعة شاملة للاستشارات والتشخيص الدقيق.",
     "diplomas": [
@@ -252,7 +252,7 @@ export const DOCTOR_DETAIL = [
     "telehealth": true,
     "rating": 5.0,
     "reviewsCount": 1,
-    "avatar": "/images/doctor_selim.jpg",
+    "avatar": "/images/doctor_selim.avif",
     "presentation": "Cardiologue interventionnel expérimenté spécialisé dans la prise en charge des pathologies cardiovasculaires, l'hypertension et le bilan cardiaque complet.",
     "diplomas": [
       "Diplôme d'État de Docteur en Médecine",

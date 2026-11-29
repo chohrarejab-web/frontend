@@ -18,7 +18,7 @@ export const POPULAR_LOCALITIES = [
 export const QUICK_CITIES = ['Tunis', 'Ariana', 'Ben Arous', 'Bizerte', 'Nabeul', 'Sousse', 'Monastir', 'Sfax', 'Kébili', 'Tataouine', ''];
 
 function defaultResolveAvatar(avatar) {
-  if (!avatar) return '/images/3ila_doctor.jpeg';
+  if (!avatar) return '/images/3ila_doctor.avif';
   if (avatar.startsWith('http://') || avatar.startsWith('https://') || avatar.startsWith('data:')) return avatar;
   const cleaned = avatar.replace(/^(\.\.\/)+/, '').replace(/^\/?images\//, '');
   return `/images/${cleaned}`;
@@ -283,7 +283,7 @@ export default function SearchHeaderBar({
                           <div className="flex items-center gap-2.5">
                             <img
                               src={resolveAvatar(doc.avatar)}
-                              onError={(e) => { e.currentTarget.src = '/images/3ila_doctor.jpeg'; }}
+                              onError={(e) => { e.currentTarget.src = '/images/3ila_doctor.avif'; }}
                               className="w-8 h-8 rounded-xl object-cover shrink-0 border border-slate-100 dark:border-slate-700"
                               alt=""
                             />

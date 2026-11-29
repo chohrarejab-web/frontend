@@ -164,7 +164,7 @@ export default function DoctorDashboardPage() {
 
   const doctorName = doctorProfile?.name || user?.name || (user?.role === 'DOCTOR' ? 'Dr. Praticien' : 'Dr. Selim Ben Ali');
   const doctorSpecialty = doctorProfile?.specialtyFr || doctorProfile?.specialty || user?.specialty || (user?.role === 'DOCTOR' ? 'Médecine Générale' : 'Cardiologue');
-  const doctorAvatar = doctorProfile?.avatar || user?.avatar || '/images/doctor_selim.jpg';
+  const doctorAvatar = doctorProfile?.avatar || user?.avatar || '/images/doctor_selim.avif';
 
   const [currentPatient, setCurrentPatient] = useState('');
 

@@ -382,7 +382,7 @@ export default function LandingPage({ onOpenLogin }) {
                 <div className="absolute w-[82%] h-[82%] rounded-full bg-[#3ec7c7]/80 flex items-center justify-center"></div>
                 <div className="absolute w-[68%] h-[68%] rounded-full bg-[#00b4b6] overflow-hidden flex items-center justify-center shadow-2xl border-4 border-white">
                   <img
-                    src="/images/landing_hero_doctor.jpg"
+                    src="/images/landing_hero_doctor.avif"
                     alt={isAr ? 'طبيب ممارس Maw2idi' : 'Médecin Praticien Maw2idi'}
                     fetchPriority="high"
                     decoding="async"
@@ -476,7 +476,7 @@ export default function LandingPage({ onOpenLogin }) {
                               >
                                 <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0 overflow-hidden border border-teal-200">
                                   <img
-                                    src={d.avatar || '/images/doctor_selim.jpg'}
+                                    src={d.avatar || '/images/doctor_selim.avif'}
                                     alt={docName}
                                     loading="lazy"
                                     decoding="async"
@@ -546,7 +546,7 @@ export default function LandingPage({ onOpenLogin }) {
                                   >
                                     <div className="w-7 h-7 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0 overflow-hidden">
                                       <img
-                                        src={d.avatar || '/images/doctor_selim.jpg'}
+                                        src={d.avatar || '/images/doctor_selim.avif'}
                                         alt={docName}
                                         loading="lazy"
                                         decoding="async"
@@ -963,7 +963,7 @@ export default function LandingPage({ onOpenLogin }) {
             {/* Image Column */}
             <div className="lg:col-span-5 reveal-scroll-left flex justify-center">
               <img
-                src="/images/how_it_works_user.png"
+                src="/images/how_it_works_user.avif"
                 alt={isAr ? 'كيف يعمل Maw2idi' : 'Comment fonctionne Maw2idi'}
                 loading="lazy"
                 decoding="async"
@@ -1217,7 +1217,7 @@ export default function LandingPage({ onOpenLogin }) {
               <div className="absolute inset-0 rounded-full bg-[#00b4b6]/10 blur-2xl"></div>
               <div className="w-64 h-64 sm:w-72 sm:h-72 rounded-[40px] bg-[#00b4b6] p-2 shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500 overflow-hidden">
                 <img
-                  src="/images/doctor_selim.jpg"
+                  src="/images/doctor_selim.avif"
                   alt={isAr ? 'فضاء الممارس Maw2idi' : 'Espace Soignant Maw2idi'}
                   loading="lazy"
                   decoding="async"
