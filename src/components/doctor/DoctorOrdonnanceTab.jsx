@@ -1212,7 +1212,7 @@ export default function DoctorOrdonnanceTab({
                         </a>
                       </div>
                       <span className="block font-mono text-[8.5px] text-slate-600">
-                        Réf : <strong>{ordSerial}</strong> · Sha256: <span className="text-teal-700 font-bold">{shaDisplay}</span>
+                        Réf : <strong>{ordSerial}</strong> · Code : <span className="text-teal-700 font-bold">{shaDisplay}</span>
                       </span>
                       <span className="block text-[8px] text-slate-400 leading-tight">
                         {isAr 

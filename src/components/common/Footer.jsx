@@ -216,22 +216,13 @@ export default function Footer({ onOpenDoctorLogin, onOpenDoctorSignup }) {
           </Link>
         </div>
 
-        {/* Bottom Bar: Copyright & Security Badges */}
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-300 text-[11px] sm:text-xs">
+        {/* Bottom Bar: Copyright */}
+        <div className="pt-4 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4 text-slate-300 text-[11px] sm:text-xs">
           <p className="text-center sm:text-start">
             {isAr
               ? '© 2026 Maw3idi (موعدي). جميع الحقوق محفوظة. المنصة الصحية الرقمية الأولى في تونس.'
               : '© 2026 Maw3idi (موعدي). Tous droits réservés. Plateforme Santé Numérique Tunisie.'}
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 text-slate-400">
-            <span className="flex items-center gap-1 text-slate-300">
-              {isAr ? '🔒 تشفير AES-256' : '🔒 Chiffrement AES-256'}
-            </span>
-            <span>•</span>
-            <span className="flex items-center gap-1 text-slate-300">
-              {isAr ? '📜 سجل Merkle INPDP' : '📜 Registre Merkle INPDP'}
-            </span>
-          </div>
         </div>
 
       </div>

@@ -166,8 +166,8 @@ export default function LegalPage() {
                 </h3>
                 <p>
                   {isAr
-                    ? 'جميع الاتصالات محمية بتشفير HTTPS/TLS، والمعطيات الطبية الحساسة مشفرة بمعيار AES-256-GCM مع سجل تدقيق آمن. نحن لا نبيع ولا نشارك معطياتكم الشخصية أو الطبية مع أي طرف إعلاني.'
-                    : 'Toutes les communications sont chiffrées en HTTPS/TLS et les champs médicaux sensibles sont chiffrés au repos en AES-256-GCM avec journal d’audit. Nous ne vendons ni ne partageons jamais vos données personnelles ou médicales à des fins publicitaires.'}
+                    ? 'نطبّق إجراءات تقنية وتنظيمية صارمة لحماية سرية وسلامة معطياتكم الشخصية والصحية. نحن لا نبيع ولا نشارك معطياتكم مع أي طرف إعلاني.'
+                    : 'Nous appliquons des mesures techniques et organisationnelles strictes pour protéger la confidentialité et l’intégrité de vos données personnelles et médicales. Nous ne vendons ni ne partageons jamais vos données à des fins publicitaires.'}
                 </p>
               </section>
 

@@ -2071,7 +2071,7 @@ trailer
                 {isAr ? 'أمان معتمد INPDP للبيانات الصحية' : 'Sécurité INPDP Santé'}
               </h3>
               <p id="doc-card4-desc" className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
-                {isAr ? 'بيانات مستضافة في تونس تحت تشفير SSL 256-bit، متوافقة تماماً مع القانون عدد 2004-63.' : 'Données hébergées en Tunisie sous cryptage SSL 256-bit, totalement conforme à la loi N° 2004-63.'}
+                {isAr ? 'بيانات صحية محمية وسرية، متوافقة تماماً مع القانون عدد 2004-63.' : 'Données de santé protégées et confidentielles, totalement conformes à la loi N° 2004-63.'}
               </p>
             </div>
             <div id="doc-card4-link" className="text-xs sm:text-sm font-black text-emerald-600 flex items-center gap-1.5">
@@ -2216,8 +2216,8 @@ trailer
               <div id="faq-2" className="px-5 sm:px-6 pb-6 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-4 font-medium animate-fadeIn text-start">
                 <span id="doc-faq2-a">
                   {isAr
-                    ? 'نعم، بنسبة 100%. يتم تخزين جميع البيانات الصحية على خوادم آمنة معتمدة داخل تونس، مع تشفير SSL 256-bit ونسخ احتياطي يومي تلقائي وفقاً لقانون حماية المعطيات الشخصية عدد 2004-63 (الهيئة الوطنية لحماية المعطيات الشخصية INPDP).'
-                    : 'Oui, à 100%. Toutes les données de santé sont stockées sur des serveurs sécurisés certifiés en Tunisie, avec chiffrement SSL 256-bit et sauvegarde quotidienne automatique conformément à la loi N° 2004-63 (INPDP).'}
+                    ? 'نعم، بنسبة 100%. تتم حماية جميع البيانات الصحية وفقاً لقانون حماية المعطيات الشخصية عدد 2004-63 (الهيئة الوطنية لحماية المعطيات الشخصية INPDP).'
+                    : 'Oui, à 100%. Toutes les données de santé sont protégées de manière confidentielle conformément à la loi N° 2004-63 (INPDP).'}
                 </span>
               </div>
             )}

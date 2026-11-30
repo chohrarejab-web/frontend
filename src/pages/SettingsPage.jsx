@@ -198,7 +198,7 @@ export default function SettingsPage({ onOpenLogin, onOpenSignup }) {
           {isAr ? 'جاري التحقق من جلستك الآمنة...' : 'Vérification de votre session sécurisée...'}
         </h3>
         <p className="text-xs text-slate-400 mt-1">
-          {isAr ? 'مطابقة لمعايير INPDP • تشفير AES-256' : 'Conformité INPDP • Chiffrement AES-256'}
+          {isAr ? 'حماية وسرية المعطيات الطبية' : 'Confidentialité & protection des données'}
         </p>
       </div>
     );
@@ -469,7 +469,7 @@ export default function SettingsPage({ onOpenLogin, onOpenSignup }) {
               <div className="flex items-center justify-between text-slate-600 dark:text-slate-400">
                 <span>{isAr ? "حالة الأمان :" : "Statut sécurité :"}</span>
                 <span className="text-emerald-600 font-bold flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5" /> {isAr ? "مفعل ومؤمّن" : "Actif (AES-256)"}
+                  <ShieldCheck className="w-3.5 h-3.5" /> {isAr ? "مفعل ومؤمّن" : "Actif et protégé"}
                 </span>
               </div>
             </div>
@@ -682,8 +682,8 @@ export default function SettingsPage({ onOpenLogin, onOpenSignup }) {
               ) : (
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-3">
                   {isAr 
-                    ? "كلمة المرور الخاصة بك مشفرة بتقنية bcrypt التشفيرية المعتمدة بنكياً ومطابقة لمعايير الهيئة الوطنية لحماية المعطيات الشخصية INPDP." 
-                    : "Votre mot de passe est chiffré par hachage cryptographique bcrypt (norme bancaire et INPDP)."}
+                    ? "يتم حفظ كلمة المرور الخاصة بك بطريقة آمنة وسرية لحماية حسابك." 
+                    : "Votre mot de passe est protégé de manière confidentielle pour sécuriser votre compte."}
                 </p>
               )}
             </div>

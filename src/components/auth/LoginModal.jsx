@@ -766,7 +766,7 @@ export default function LoginModal({
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="w-5 h-5 rounded-full bg-cyan-400/20 border border-cyan-300/40 flex items-center justify-center text-cyan-300 text-xs shrink-0 mt-0.5">✓</span>
-                  <span>{lang === 'ar' ? 'سجل صحي رقمي خاص بك محمي بنظام تشفير عالي الأمان' : 'Dossier médical numérique sécurisé et confidentiel'}</span>
+                  <span>{lang === 'ar' ? 'سجل صحي رقمي خاص بك وسري' : 'Dossier médical numérique sécurisé et confidentiel'}</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="w-5 h-5 rounded-full bg-cyan-400/20 border border-cyan-300/40 flex items-center justify-center text-cyan-300 text-xs shrink-0 mt-0.5">✓</span>

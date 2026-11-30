@@ -166,7 +166,7 @@ export default function TeleconsultationPage() {
             </h3>
             <p className="text-[11px] text-teal-400 flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-              <span>{isAr ? 'تشفير WebRTC طبي متكامل' : 'Chiffrement WebRTC de bout en bout (INPDP)'}</span>
+              <span>{isAr ? 'اتصال طبي آمن وسري' : 'Connexion médicale sécurisée et confidentielle'}</span>
             </p>
           </div>
         </div>

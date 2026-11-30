@@ -761,7 +761,7 @@ export default function DoctorLiaisonTab({
                   {sending ? (
                     <>
                       <RefreshCw className="w-4 h-4 animate-spin" />
-                      <span>{isAr ? 'جارٍ الإرسال والتشفير...' : 'Transmission en cours...'}</span>
+                      <span>{isAr ? 'جارٍ الإرسال...' : 'Transmission en cours...'}</span>
                     </>
                   ) : (
                     <>

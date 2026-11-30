@@ -679,8 +679,8 @@ export default function PatientDashboardPage({ onOpenLogin, onOpenSignup }) {
       setEditCarnetOpen(false);
       setActionSuccessMsg(
         isAr
-          ? 'تم تحديث الدفتر الصحي الرقمي وتشفيره بمعيار AES-256 بنجاح.'
-          : 'Votre carnet de santé numérique a été mis à jour et chiffré AES-256.'
+          ? 'تم تحديث الدفتر الصحي الرقمي بنجاح.'
+          : 'Votre carnet de santé numérique a été mis à jour avec succès.'
       );
       setTimeout(() => setActionSuccessMsg(''), 4000);
     } catch (err) {
@@ -839,7 +839,7 @@ export default function PatientDashboardPage({ onOpenLogin, onOpenSignup }) {
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5 flex-wrap">
             <Shield className="w-3.5 h-3.5 text-teal-600" />
-            <span>{isAr ? 'ملف طبي مشفر ومؤمن • تشفير طرفي AES-256 مطابق لمعايير الهيئة الوطنية لحماية المعطيات الشخصية بتونس (INPDP)' : 'Dossier Médical Sécurisé • Chiffrement AES-256 conforme loi INPDP Tunisie'}</span>
+            <span>{isAr ? 'ملف طبي رقمي محمي ومطابق لمعايير حماية المعطيات الشخصية بتونس (INPDP)' : 'Dossier Médical Numérique Protégé • Conforme loi INPDP Tunisie'}</span>
           </p>
         </div>
 
@@ -1016,7 +1016,7 @@ export default function PatientDashboardPage({ onOpenLogin, onOpenSignup }) {
             </p>
           </div>
           <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-            <span className="text-emerald-600 dark:text-emerald-400 font-black">{isAr ? '✓ مشفر AES-256' : '✓ Chiffré AES-256'}</span>
+            <span className="text-emerald-600 dark:text-emerald-400 font-black">{isAr ? '✓ محمي وسري' : '✓ Sécurisé'}</span>
             <button
               onClick={() => setActiveTab('carnet')}
               className="text-[11px] font-extrabold text-[#0086cd] hover:underline cursor-pointer flex items-center gap-1"
@@ -1604,7 +1604,7 @@ export default function PatientDashboardPage({ onOpenLogin, onOpenSignup }) {
                 <span>🩸</span> <span>{isAr ? 'الملف الطبي الشخصي والدفتر الصحي الرقمي (EHR)' : 'Dossier Médical Personnel & Carnet Numérique (EHR)'}</span>
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                {isAr ? 'تشفير شامل من البداية إلى النهاية بتقنية AES-256 معتمد ومطابق لمعايير الهيئة الوطنية لحماية المعطيات الشخصية والصحية بتونس (INPDP).' : 'Chiffrement de bout en bout AES-256 certifié conforme aux normes INPDP Santé Tunisie.'}
+                {isAr ? 'بياناتك الصحية محفوظة بسرية تامة ومطابقة لمعايير حماية المعطيات الشخصية والصحية بتونس (INPDP).' : 'Vos données de santé sont protégées de manière confidentielle, conformément aux normes INPDP Santé Tunisie.'}
               </p>
             </div>
 

@@ -330,7 +330,7 @@ export default function PrescriptionVerifyPage() {
             <div className="pt-4 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-400">
               <div className="flex items-center gap-1.5 font-mono text-[10px]">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span>Horodatage Merkle Scellé &bull; {cert.cnamConvention || 'CNAM Conventionné'}</span>
+                <span>Vérification électronique certifiée &bull; {cert.cnamConvention || 'CNAM Conventionné'}</span>
               </div>
               <button
                 type="button"
