@@ -212,6 +212,22 @@ function AppContent() {
     return () => cleanup();
   }, []);
 
+  // Preload core route chunks during browser idle time for instant 60fps tab switching
+  useEffect(() => {
+    const preloadCoreRoutes = () => {
+      import('./pages/SearchDoctorsPage').catch(() => {});
+      import('./pages/DoctorDetailsPage').catch(() => {});
+      import('./pages/PatientDashboardPage').catch(() => {});
+      import('./pages/DoctorDashboardPage').catch(() => {});
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(preloadCoreRoutes, { timeout: 2500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = setTimeout(preloadCoreRoutes, 1200);
+    return () => clearTimeout(timer);
+  }, []);
+
   // Universal Escape key listener to close ANY open modal across the application
   useEffect(() => {
     const handleGlobalKeyDown = (e) => {

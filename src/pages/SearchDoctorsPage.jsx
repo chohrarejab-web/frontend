@@ -1102,7 +1102,7 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
                       key={doc.id}
                       id={`doctor-card-${doc.id}`}
                       onClick={() => navigate(`/soignant/${doc.id}`, { state: { doctor: doc } })}
-                      className={`cursor-pointer bg-white dark:bg-[#0c1a2e] rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-7 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-xl hover:border-cyan-400/80 dark:hover:border-teal-500/60 transition-all duration-300 relative overflow-hidden group scroll-mt-28 w-full max-w-full ${
+                      className={`cv-card cursor-pointer bg-white dark:bg-[#0c1a2e] rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-7 border border-slate-200/90 dark:border-slate-800 shadow-xs hover:shadow-xl hover:border-cyan-400/80 dark:hover:border-teal-500/60 transition-[border-color,box-shadow] duration-200 relative overflow-hidden group scroll-mt-28 w-full max-w-full ${
                         isHighlighted ? 'doctor-card-double-hover' : ''
                       }`}
                       title={isAr ? 'عرض بيانات العيادة والحجز' : 'Voir la fiche cabinet & rendez-vous'}

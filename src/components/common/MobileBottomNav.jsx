@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, memo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Home, Search, CalendarCheck, User, Stethoscope } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
@@ -15,7 +15,7 @@ function isEditableElement(el) {
   return el.isContentEditable === true;
 }
 
-export default function MobileBottomNav({ onOpenLogin }) {
+function MobileBottomNav({ onOpenLogin }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { lang } = useLanguage();
@@ -158,7 +158,7 @@ export default function MobileBottomNav({ onOpenLogin }) {
     <nav
       aria-label={isAr ? 'التنقل السفلي' : 'Navigation mobile'}
       aria-hidden={keyboardOpen}
-      className={`fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-[#0c1a2e]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] pb-[env(safe-area-inset-bottom)] transition-transform duration-200 ease-out ${
+      className={`fixed bottom-0 inset-x-0 z-50 gpu-layer bg-white dark:bg-[#0c1a2e] border-t border-slate-200/80 dark:border-slate-800 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] pb-[env(safe-area-inset-bottom)] transition-[transform,opacity] duration-150 ease-out ${
         keyboardOpen ? 'translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'
       }`}
     >
@@ -170,7 +170,7 @@ export default function MobileBottomNav({ onOpenLogin }) {
               key={item.id}
               type="button"
               onClick={() => handleNav(item)}
-              className={`flex flex-col items-center justify-center gap-1 rounded-xl transition-all cursor-pointer active:scale-95 ${
+              className={`flex flex-col items-center justify-center gap-1 rounded-xl transition-transform duration-150 cursor-pointer active:scale-95 ${
                 item.active
                   ? 'text-[#0086cd] dark:text-cyan-400 font-extrabold'
                   : 'text-slate-500 dark:text-slate-400 font-semibold hover:text-slate-700 dark:hover:text-slate-200'
@@ -185,3 +185,5 @@ export default function MobileBottomNav({ onOpenLogin }) {
     </nav>
   );
 }
+
+export default memo(MobileBottomNav);

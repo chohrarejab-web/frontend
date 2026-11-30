@@ -38,6 +38,32 @@ button, a, [role="button"], input, select {
   touch-action: manipulation;
 }
 
+/* Content-visibility virtualization for long lists & cards (skips offscreen layout/paint for locked 60/120fps scroll) */
+.cv-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 210px;
+  contain: layout style paint;
+}
+
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+}
+
+.cv-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 76px;
+  contain: layout style paint;
+}
+
+/* Dedicated GPU compositor layer for fixed bars & floating sheets */
+.gpu-layer {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+}
+
 /* Smooth visual focus highlight + scroll margin so focused inputs always sit cleanly above the mobile keyboard */
 input, textarea, select {
   scroll-margin-top: 96px;
@@ -45,18 +71,28 @@ input, textarea, select {
 }
 
 input:focus, textarea:focus {
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
 .gpu-sheet {
-  transform: translateZ(0);
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
   will-change: transform, opacity;
-  animation: sheetSlideUp 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: sheetSlideUp 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes sheetSlideUp {
-  from { transform: translate3d(0, 24px, 0); opacity: 0.7; }
+  from { transform: translate3d(0, 20px, 0); opacity: 0.75; }
   to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+.animate-fadeIn {
+  animation: gpuFadeIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gpuFadeIn {
+  from { opacity: 0; transform: translate3d(0, 4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 /* 60 FPS GPU-composited Skeleton Shimmer */
@@ -95,9 +131,12 @@ input:focus, textarea:focus {
   100% { transform: translate3d(100%, 0, 0); }
 }
 
-/* On mobile/touch devices, eliminate expensive per-frame backdrop-blur & giant blur-3xl repaints for locked 60fps scrolling */
+/* On mobile/touch devices, eliminate expensive per-frame backdrop-blur, giant blur-3xl repaints,
+   and layout-thrashing transition-all for locked 60/120fps scrolling & interactions */
 @media (max-width: 1024px), (pointer: coarse) {
-  [class*="backdrop-blur"] {
+  [class*="backdrop-blur"],
+  .sahatn-lang-switch-btn,
+  .sahatn-lang-pill {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
@@ -105,8 +144,16 @@ input:focus, textarea:focus {
     filter: none !important;
     display: none !important;
   }
+  .transition-all {
+    transition-property: transform, opacity, background-color, border-color, color !important;
+    transition-duration: 150ms !important;
+  }
   .animate-pulse {
     animation-duration: 2.8s;
+  }
+  .animate-ping,
+  .animate-bounce {
+    animation: none !important;
   }
 }
 
@@ -232,9 +279,7 @@ body.lang-ar {
   position: relative !important;
   height: 34px !important;
   user-select: none !important;
-  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease !important;
   vertical-align: middle !important;
 }
 .sahatn-lang-switch-btn:hover, .sahatn-lang-pill:hover {

@@ -1606,7 +1606,7 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
           <div className="lg:col-span-7 space-y-8 min-w-0">
 
             {/* SECTION 1: PRÉSENTATION & BIOGRAPHIE */}
-            <div className="bg-white dark:bg-[#0c1a2e] rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors duration-300">
+            <div className="cv-section bg-white dark:bg-[#0c1a2e] rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors duration-300">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 flex-wrap gap-2">
                 <h2 className="text-xl sm:text-2xl font-extrabold text-[#002b49] dark:text-white flex items-center gap-2.5">
                   <span className="w-9 h-9 rounded-2xl bg-cyan-50 dark:bg-cyan-950/60 text-[#0086cd] dark:text-cyan-300 flex items-center justify-center text-lg shrink-0 overflow-hidden" title="Médecin Praticien">
