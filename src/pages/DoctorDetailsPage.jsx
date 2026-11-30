@@ -15,6 +15,7 @@ import TunisianPhoneInput from '../components/common/TunisianPhoneInput';
 import { useRealtimeTranslation, useTranslatedList, resolveMedicalTerm, translateText, isArabicText } from '../services/translator';
 import { resolveDoctorSpecialty, resolveDoctorCity, resolveDoctorTitle, resolveBadge, resolveDoctorName, resolveDoctorAddress } from '../utils/i18nHelper';
 import { ENABLE_REVIEWS, ENABLE_TELECONSULTATION } from '../config/features';
+import { triggerHaptic } from '../utils/mobilePlatform';
 
 function normalizeText(str) {
   if (!str) return '';
@@ -1164,6 +1165,7 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
 
   // Open Booking Modal for a specific slot (with AbortController live pre-check & fresh Idempotency-Key)
   const handleOpenBooking = (dayObj, slotTime) => {
+    triggerHaptic('light');
     if (slotCheckAbortRef.current) {
       slotCheckAbortRef.current.abort();
     }
@@ -1273,6 +1275,7 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
 
       const res = await api.createAppointment(payload, { idempotencyKey: idempotencyKeyRef.current });
       if (res.success || res.data) {
+        triggerHaptic('success');
         setBookingSuccessData(res.data || payload);
         fetchDoctorScheduleAndAppointments();
       } else {
@@ -1455,8 +1458,36 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
         </div>
       )}
 
-      {/* Breadcrumb Navigation Bar */}
-      <div className="bg-white dark:bg-[#0a1e34] border-b border-slate-200/80 dark:border-slate-800/80 py-3 shadow-xs transition-colors duration-300">
+      {/* SLIM NATIVE MOBILE APP BAR (replaces web breadcrumbs on phones) */}
+      <div className="sm:hidden sticky top-0 z-30 gpu-layer bg-white dark:bg-[#0c1a2e] border-b border-slate-200/80 dark:border-slate-800 px-3 h-14 flex items-center justify-between gap-2 shadow-2xs">
+        <button
+          type="button"
+          onClick={() => {
+            triggerHaptic('light');
+            if (window.history.length > 1) navigate(-1);
+            else navigate('/search');
+          }}
+          className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center font-black text-base active:scale-95 transition-transform shrink-0 cursor-pointer"
+          aria-label={isAr ? 'رجوع' : 'Retour'}
+        >
+          {isAr ? '→' : '←'}
+        </button>
+        <div className="min-w-0 flex-1 text-center">
+          <div className="text-sm font-black text-slate-900 dark:text-white truncate">{docName}</div>
+          <div className="text-[10.5px] font-bold text-[#0086cd] dark:text-cyan-400 truncate">{docSpec}</div>
+        </div>
+        <a
+          href={`tel:${String(doctor.phone || '+21671999888').replace(/\s+/g, '')}`}
+          onClick={() => triggerHaptic('light')}
+          className="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200/80 dark:border-teal-800 text-[#00A896] flex items-center justify-center text-sm active:scale-95 transition-transform shrink-0"
+          aria-label={isAr ? 'اتصال' : 'Appeler'}
+        >
+          📞
+        </a>
+      </div>
+
+      {/* Breadcrumb Navigation Bar (Desktop) */}
+      <div className="hidden sm:block bg-white dark:bg-[#0a1e34] border-b border-slate-200/80 dark:border-slate-800/80 py-3 shadow-xs transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center justify-between gap-4 flex-wrap">
           <div className="flex items-center gap-2 overflow-x-auto whitespace-nowrap">
             <Link to="/" className="hover:text-[#0086cd] dark:hover:text-cyan-400 transition-colors">{isAr ? 'الرئيسية' : 'Accueil'}</Link>
@@ -2488,9 +2519,13 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
       {showBookingModal && typeof document !== 'undefined' && createPortal(
         <div
           dir={isAr ? 'rtl' : 'ltr'}
-          className="fixed inset-0 z-[9990] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-fadeIn"
+          className="fixed inset-0 z-[9990] bg-slate-950/75 flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn"
         >
-          <div className="bg-white dark:bg-[#0c1a2e] rounded-3xl max-w-2xl w-full max-h-[88dvh] overflow-y-auto overscroll-contain p-4 sm:p-7 pb-8 shadow-2xl border border-slate-100 dark:border-slate-800 relative space-y-4 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+          <div className="gpu-sheet bg-white dark:bg-[#0c1a2e] rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto overscroll-contain p-4 sm:p-7 pb-8 shadow-2xl border-t sm:border border-slate-100 dark:border-slate-800 relative space-y-4 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+            {/* Mobile Bottom-Sheet Drag Handle */}
+            <div className="sm:hidden flex justify-center -mt-1 mb-1" aria-hidden="true">
+              <span className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
+            </div>
             
             {bookingSuccessData ? (
               <div className="text-center py-4 space-y-3.5">

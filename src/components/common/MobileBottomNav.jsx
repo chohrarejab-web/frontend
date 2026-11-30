@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Home, Search, CalendarCheck, User, Stethoscope } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAuth } from '../../context/AuthContext';
+import { triggerHaptic } from '../../utils/mobilePlatform';
 
 function isEditableElement(el) {
   if (!el || el.nodeType !== 1) return false;
@@ -135,6 +136,7 @@ function MobileBottomNav({ onOpenLogin }) {
   ];
 
   const handleNav = (item) => {
+    triggerHaptic('light');
     if ((item.id === 'appointments' || item.id === 'settings') && !isAuthenticated && onOpenLogin) {
       onOpenLogin();
       return;
@@ -170,14 +172,23 @@ function MobileBottomNav({ onOpenLogin }) {
               key={item.id}
               type="button"
               onClick={() => handleNav(item)}
-              className={`flex flex-col items-center justify-center gap-1 rounded-xl transition-transform duration-150 cursor-pointer active:scale-95 ${
+              className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl transition-transform duration-150 cursor-pointer active:scale-95 ${
                 item.active
                   ? 'text-[#0086cd] dark:text-cyan-400 font-extrabold'
                   : 'text-slate-500 dark:text-slate-400 font-semibold hover:text-slate-700 dark:hover:text-slate-200'
               }`}
             >
-              <Icon className={`w-5 h-5 ${item.active ? 'stroke-[2.5]' : 'stroke-[2]'}`} />
-              <span className="text-[11px] leading-none">{item.label}</span>
+              {item.active && (
+                <span className="absolute top-0 w-8 h-1 rounded-b-full bg-gradient-to-r from-[#00b4b6] to-[#0086cd]" />
+              )}
+              <span
+                className={`flex items-center justify-center w-10 h-7 rounded-full transition-colors duration-150 ${
+                  item.active ? 'bg-cyan-50 dark:bg-cyan-950/60' : 'bg-transparent'
+                }`}
+              >
+                <Icon className={`w-5 h-5 ${item.active ? 'stroke-[2.5]' : 'stroke-[2]'}`} />
+              </span>
+              <span className="text-[10.5px] leading-none">{item.label}</span>
             </button>
           );
         })}

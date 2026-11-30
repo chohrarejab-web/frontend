@@ -10,6 +10,7 @@ import {
 import { fuzzyMatch, matchDoctor, matchSpecialty } from '../utils/fuzzySearch';
 import { resolveDoctorName, resolveDoctorSpecialty, resolveDoctorCity } from '../utils/i18nHelper';
 import { ENABLE_REVIEWS } from '../config/features';
+import MobileAppHome from '../components/landing/MobileAppHome';
 
 export default function LandingPage({ onOpenLogin }) {
   const navigate = useNavigate();
@@ -342,6 +343,11 @@ export default function LandingPage({ onOpenLogin }) {
 
   return (
     <div className="w-full min-h-screen bg-[#edf7f9] dark:bg-[#071120] text-slate-800 dark:text-slate-100 transition-colors duration-300">
+      {/* NATIVE-STYLE MOBILE APP HOME (< md) */}
+      <MobileAppHome onOpenLogin={onOpenLogin} />
+
+      {/* DESKTOP LANDING EXPERIENCE (>= md) */}
+      <div className="hidden md:block">
       {/* ======================================================== */}
       {/* 1. HERO SECTION                                          */}
       {/* ======================================================== */}
@@ -1231,6 +1237,7 @@ export default function LandingPage({ onOpenLogin }) {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }

@@ -24,6 +24,25 @@ export function isNativeMobile() {
 }
 
 /**
+ * Subtle tactile haptic feedback for mobile buttons, tab switches, and booking confirmations.
+ */
+export function triggerHaptic(type = 'light') {
+  try {
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      if (type === 'success') {
+        navigator.vibrate([12, 28, 18]);
+      } else if (type === 'medium') {
+        navigator.vibrate(16);
+      } else {
+        navigator.vibrate(8);
+      }
+    }
+  } catch {
+    // Ignore on unsupported browsers
+  }
+}
+
+/**
  * Lightweight Doctor companion tabs enabled on the mobile app.
  * Heavy administrative/EHR/billing modules remain on the desktop web portal.
  */

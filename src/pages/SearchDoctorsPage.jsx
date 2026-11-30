@@ -14,6 +14,7 @@ import TunisianPhoneInput from '../components/common/TunisianPhoneInput';
 import { ENABLE_REVIEWS } from '../config/features';
 import { fuzzyMatch, matchDoctor, normalizeText } from '../utils/fuzzySearch';
 import { resolveMedicalTerm } from '../services/translator';
+import { triggerHaptic } from '../utils/mobilePlatform';
 
 // Static emergency clinics for SOS Mode (Matching Maw3idi data.js)
 const EMERGENCY_CLINICS_24H = [
@@ -1246,13 +1247,36 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
                           </div>
                         </div>
 
-                        {/* RIGHT COLUMN: Action Buttons (Fiche cabinet & Évaluer) */}
-                        <div className="w-full lg:w-auto shrink-0 flex flex-col sm:flex-row lg:flex-col justify-center gap-3 self-stretch lg:self-center lg:min-w-[240px]">
+                        {/* RIGHT COLUMN: Quick-Book Slots & Action Button (Fiche cabinet) */}
+                        <div className="w-full lg:w-auto shrink-0 flex flex-col justify-center gap-2.5 self-stretch lg:self-center lg:min-w-[240px]">
+                          {/* 2-Tap Quick Slot Pills */}
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="text-[10.5px] font-extrabold text-teal-700 dark:text-teal-300 shrink-0">
+                              ⚡ {isAr ? 'أقرب المواعيد :' : 'Prochains créneaux :'}
+                            </span>
+                            {(Array.isArray(doc.slots) && doc.slots.length > 0 ? doc.slots : ['09:30', '10:30', '14:30']).slice(0, 3).map((slot, sIdx) => (
+                              <button
+                                key={sIdx}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  triggerHaptic('light');
+                                  navigate(`/soignant/${doc.id}`, { state: { doctor: doc, preselectedSlot: slot } });
+                                }}
+                                className="px-2.5 py-1 rounded-lg bg-cyan-50 dark:bg-cyan-950/60 hover:bg-[#0086cd] hover:text-white text-[#0086cd] dark:text-cyan-300 border border-cyan-200/80 dark:border-cyan-800/70 text-[11px] font-black tabular-nums active:scale-95 transition-transform cursor-pointer"
+                              >
+                                {slot}
+                              </button>
+                            ))}
+                          </div>
                           <Link
                             to={`/soignant/${doc.id}`}
                             state={{ doctor: doc }}
-                            onClick={(e) => e.stopPropagation()}
-                            className="flex-1 lg:flex-initial bg-[#0086cd] hover:bg-[#0074b3] text-white font-black py-3 px-5 rounded-2xl text-xs sm:text-sm shadow-md shadow-cyan-500/20 hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer text-center"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              triggerHaptic('light');
+                            }}
+                            className="flex-1 lg:flex-initial bg-[#0086cd] hover:bg-[#0074b3] text-white font-black py-3 px-5 rounded-2xl text-xs sm:text-sm shadow-md shadow-cyan-500/20 hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer text-center active:scale-[0.98]"
                           >
                             <span>{isAr ? 'بيانات العيادة والحجز' : 'Fiche cabinet & Rendez-vous'}</span>
                             <span>›</span>
@@ -1595,6 +1619,23 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
           </div>
         </div>
       )}
+
+      {/* FLOATING MOBILE MAP / LIST TOGGLE PILL */}
+      <button
+        type="button"
+        onClick={() => {
+          triggerHaptic('light');
+          setMapRevealed((prev) => !prev);
+        }}
+        className="lg:hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-40 gpu-layer bg-[#032b43] dark:bg-[#0086cd] text-white font-extrabold text-xs px-4 py-2.5 rounded-full shadow-lg border border-white/15 flex items-center gap-2 active:scale-95 transition-transform cursor-pointer"
+      >
+        <span>{mapRevealed ? '📋' : '🗺️'}</span>
+        <span>
+          {mapRevealed
+            ? (isAr ? 'عرض القائمة' : 'Voir la liste')
+            : (isAr ? 'عرض الخريطة' : 'Voir la carte')}
+        </span>
+      </button>
 
     </div>
   );
