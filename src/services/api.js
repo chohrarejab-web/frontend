@@ -153,10 +153,10 @@ export const api = {
   },
   getDoctorById: (id) => apiRequest(`/api/doctors/${id}`),
   getDoctorSlots: (doctorId, date) => apiRequest(`/api/appointments/available-slots/${doctorId}?dateIso=${encodeURIComponent(date)}`),
-  getDoctorSchedule: (doctorId = 'doc-1') => apiRequest(`/api/appointments/schedule/${doctorId}`),
+  getDoctorSchedule: (doctorId = 'doc-1', options = {}) => apiRequest(`/api/appointments/schedule/${doctorId}`, options),
   saveDoctorSchedule: (doctorId = 'doc-1', schedule) => apiRequest(`/api/appointments/schedule/${doctorId}`, { method: 'PUT', body: JSON.stringify(schedule) }),
-  getAvailableSlots: (doctorId = 'doc-1', dateIso) => apiRequest(`/api/appointments/available-slots/${doctorId}${dateIso ? `?dateIso=${encodeURIComponent(dateIso)}` : ''}`),
-  getAvailableSlotsBatch: (doctorId = 'doc-1', dates = []) => apiRequest(`/api/appointments/available-slots-batch/${doctorId}?dates=${encodeURIComponent(dates.join(','))}`),
+  getAvailableSlots: (doctorId = 'doc-1', dateIso, options = {}) => apiRequest(`/api/appointments/available-slots/${doctorId}${dateIso ? `?dateIso=${encodeURIComponent(dateIso)}` : ''}`, options),
+  getAvailableSlotsBatch: (doctorId = 'doc-1', dates = [], options = {}) => apiRequest(`/api/appointments/available-slots-batch/${doctorId}?dates=${encodeURIComponent(dates.join(','))}`, options),
   getBlockedSlots: (doctorId = 'doc-1') => apiRequest(`/api/appointments/blocked-slots/${doctorId}`),
   blockSlot: (payload) => apiRequest('/api/appointments/block', { method: 'POST', body: JSON.stringify(payload) }),
   unblockSlot: (id, params = {}) => {
@@ -171,7 +171,10 @@ export const api = {
     const qs = new URLSearchParams(params).toString();
     return apiRequest(`/api/appointments${qs ? `?${qs}` : ''}`);
   },
-  createAppointment: (payload) => apiRequest('/api/appointments', { method: 'POST', body: JSON.stringify(payload) }),
+  createAppointment: (payload, { idempotencyKey, signal } = {}) => {
+    const headers = idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {};
+    return apiRequest('/api/appointments', { method: 'POST', headers, signal, body: JSON.stringify(payload) });
+  },
   cancelAppointment: (id) => apiRequest(`/api/appointments/${id}/cancel`, { method: 'PUT' }),
   updateAppointment: (id, payload) => apiRequest(`/api/appointments/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
   completeAppointment: (id, payload = {}) => apiRequest(`/api/appointments/${id}`, { method: 'PATCH', body: JSON.stringify({ status: 'COMPLETED', ...payload }) }),

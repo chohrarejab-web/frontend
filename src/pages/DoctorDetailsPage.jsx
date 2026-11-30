@@ -723,12 +723,31 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
     return get5ConsecutiveDays(calendarOffset, isAr);
   }, [calendarOffset, isAr]);
 
-  // Fetch real persistent doctor schedule and live slot availability in 1 single batch request (eliminates 6x N+1 fan-out)
+  // Race-condition protection refs: AbortControllers, synchronous submit mutex, Idempotency-Key & live modal tracker
+  const scheduleAbortRef = useRef(null);
+  const slotCheckAbortRef = useRef(null);
+  const bookingSubmitLockRef = useRef(false);
+  const idempotencyKeyRef = useRef('');
+  const bookingModalStateRef = useRef({ open: false, dateIso: '', slot: '' });
+  bookingModalStateRef.current = { open: showBookingModal, dateIso: bookingDateIso, slot: bookingSlot };
+
+  // Fetch real persistent doctor schedule and live slot availability in 1 single batch request (AbortController-protected)
   const fetchDoctorScheduleAndAppointments = useCallback(async () => {
     if (!doctor?.id) return;
+    if (scheduleAbortRef.current) {
+      scheduleAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    scheduleAbortRef.current = controller;
+    const { signal } = controller;
+
     try {
       const dates = calendarDays.map((d) => d.iso);
-      const batchRes = await api.getAvailableSlotsBatch(doctor.id, dates).catch(() => null);
+      const batchRes = await api.getAvailableSlotsBatch(doctor.id, dates, { signal }).catch((err) => {
+        if (err?.name === 'AbortError') throw err;
+        return null;
+      });
+      if (signal.aborted) return;
 
       if (batchRes?.success && batchRes?.days) {
         if (batchRes.schedule) {
@@ -765,9 +784,10 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
 
       // Fallback if batch endpoint is not yet deployed on older server
       const [schedRes, ...slotResponses] = await Promise.all([
-        api.getDoctorSchedule(doctor.id).catch(() => null),
-        ...calendarDays.map((d) => api.getAvailableSlots(doctor.id, d.iso).catch(() => null))
+        api.getDoctorSchedule(doctor.id, { signal }).catch(() => null),
+        ...calendarDays.map((d) => api.getAvailableSlots(doctor.id, d.iso, { signal }).catch(() => null))
       ]);
+      if (signal.aborted) return;
       if (schedRes?.schedule) {
         setDoctorSchedule(schedRes.schedule);
       }
@@ -801,23 +821,75 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
 
       setDoctorAppointments(publicBookedAndBlocked);
     } catch (err) {
+      if (err?.name === 'AbortError') return;
       console.warn('Error fetching doctor schedule/appointments:', err);
     }
   }, [doctor?.id, calendarDays]);
 
   useEffect(() => {
     fetchDoctorScheduleAndAppointments();
+    return () => {
+      if (scheduleAbortRef.current) scheduleAbortRef.current.abort();
+      if (slotCheckAbortRef.current) slotCheckAbortRef.current.abort();
+    };
   }, [fetchDoctorScheduleAndAppointments]);
 
-  // Real-time synchronization scoped strictly to this doctor (prevents 1000-user thundering herd)
+  // Real-time synchronization scoped strictly to this doctor (instant PII-free slot:updated + live conflict alert)
   useEffect(() => {
     if (!socket) return;
+    if (doctor?.id) {
+      socket.emit('join:doctor', doctor.id);
+    }
+
+    const handleSlotUpdated = (evt) => {
+      if (!evt || !evt.time) return;
+      if (evt.doctorId && doctor?.id && String(evt.doctorId) !== String(doctor.id)) return;
+
+      const slotTime = String(evt.time).trim().replace('h', ':');
+      const slotDateIso = evt.dateIso || '';
+
+      // 1. Instant 0ms optimistic state update on the 5-day calendar
+      setDoctorAppointments((prev) => {
+        const filtered = prev.filter(
+          (a) => !(a.dateIso === slotDateIso && String(a.time || '').trim().replace('h', ':') === slotTime)
+        );
+        if (evt.status === 'FREED') return filtered;
+        return [
+          ...filtered,
+          {
+            id: `live-${evt.status}-${slotDateIso}-${slotTime}`,
+            dateIso: slotDateIso,
+            date: slotDateIso,
+            time: slotTime,
+            status: evt.status === 'BLOCKED' ? 'BLOCKED' : 'CONFIRMED'
+          }
+        ];
+      });
+
+      // 2. If user currently has the Booking Modal open for this exact slot, alert immediately
+      const modalState = bookingModalStateRef.current;
+      if (modalState.open && modalState.dateIso === slotDateIso && modalState.slot === slotTime) {
+        if (evt.status === 'FREED') {
+          setSlotUnavailable(false);
+          setBookingError('');
+        } else {
+          setSlotUnavailable(true);
+          setBookingError(
+            isAr
+              ? `تم حجز الموعد ${slotTime} للتو من طرف مريض آخر. يرجى اختيار موعد آخر.`
+              : `Le créneau ${slotTime} vient d'être réservé à l'instant. Veuillez choisir un autre créneau.`
+          );
+        }
+      }
+    };
+
     const handleSync = (evt) => {
       const evtDocId = evt?.doctorId || evt?.appointment?.doctorId || evt?.data?.doctorId;
       if (evtDocId && doctor?.id && evtDocId !== doctor.id) return;
       fetchDoctorScheduleAndAppointments();
     };
 
+    socket.on('slot:updated', handleSlotUpdated);
     socket.on('appointment:new', handleSync);
     socket.on('appointment:cancelled', handleSync);
     socket.on('slot:blocked', handleSync);
@@ -848,6 +920,7 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
     socket.on('review:updated', handleReviewSync);
 
     return () => {
+      socket.off('slot:updated', handleSlotUpdated);
       socket.off('doctor:updated', handleDoctorSync);
       socket.off('doctor:map-updated', handleDoctorSync);
       socket.off('review:new', handleReviewSync);
@@ -859,7 +932,7 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
       socket.off('slot:unblocked', handleSync);
       socket.off('schedule:updated', handleSync);
     };
-  }, [socket, fetchDoctorScheduleAndAppointments]);
+  }, [socket, doctor?.id, isAr, fetchDoctorScheduleAndAppointments]);
 
   // Fetch real persistent doctor reviews from database
   const fetchDoctorReviews = useCallback(async (targetDocId) => {
@@ -1089,8 +1162,18 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
     return reviewsList;
   }, [reviewsList, activeReviewFilter]);
 
-  // Open Booking Modal for a specific slot (with instant live availability pre-check)
+  // Open Booking Modal for a specific slot (with AbortController live pre-check & fresh Idempotency-Key)
   const handleOpenBooking = (dayObj, slotTime) => {
+    if (slotCheckAbortRef.current) {
+      slotCheckAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    slotCheckAbortRef.current = controller;
+
+    // Generate unique Idempotency-Key for this booking intent (safe across flaky 3G retries)
+    idempotencyKeyRef.current = `bk-${doctor?.id || 'doc'}-${dayObj?.iso || ''}-${slotTime}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    bookingSubmitLockRef.current = false;
+
     setBookingSlot(slotTime);
     setBookingDateStr(dayObj.canonicalDateStr || dayObj.fullDateStr);
     setBookingDateIso(dayObj.iso);
@@ -1110,8 +1193,9 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
 
     const docId = doctor?.id || doctor?.uuid;
     if (docId && dayObj?.iso && slotTime) {
-      api.getAvailableSlots(docId, dayObj.iso)
+      api.getAvailableSlots(docId, dayObj.iso, { signal: controller.signal })
         .then((res) => {
+          if (controller.signal.aborted) return;
           const data = res?.data || res || {};
           const booked = Array.isArray(data.bookedSlots) ? data.bookedSlots : [];
           const blocked = Array.isArray(data.blockedSlots) ? data.blockedSlots : [];
@@ -1127,15 +1211,18 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
           }
         })
         .catch(() => {})
-        .finally(() => setCheckingSlot(false));
+        .finally(() => {
+          if (!controller.signal.aborted) setCheckingSlot(false);
+        });
     } else {
       setCheckingSlot(false);
     }
   };
 
-  // Submit Appointment Booking
+  // Submit Appointment Booking (synchronous useRef double-submit lock + Idempotency-Key)
   const handleConfirmBooking = async (e) => {
     e.preventDefault();
+    if (bookingSubmitLockRef.current) return;
     if (!bookingSlot) {
       setBookingError(isAr ? 'يرجى اختيار موعد.' : 'Veuillez sélectionner un créneau.');
       return;
@@ -1162,6 +1249,7 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
       return;
     }
 
+    bookingSubmitLockRef.current = true;
     setBookingSubmitting(true);
     setBookingError('');
 
@@ -1183,14 +1271,19 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
         relation: isRelative ? relativeRelation : 'SELF'
       };
 
-      const res = await api.createAppointment(payload);
+      const res = await api.createAppointment(payload, { idempotencyKey: idempotencyKeyRef.current });
       if (res.success || res.data) {
         setBookingSuccessData(res.data || payload);
         fetchDoctorScheduleAndAppointments();
       } else {
-        setBookingError(res.message || (isAr ? 'تعذر تأكيد الحجز.' : 'Créneau indisponible.'));
+        if (res.conflict) setSlotUnavailable(true);
+        setBookingError((isAr && res.messageAr) ? res.messageAr : (res.message || (isAr ? 'تعذر تأكيد الحجز.' : 'Créneau indisponible.')));
       }
     } catch (err) {
+      if (err?.status === 409) {
+        setSlotUnavailable(true);
+        fetchDoctorScheduleAndAppointments();
+      }
       setBookingError(
         err?.message ||
         (isAr
@@ -1198,6 +1291,7 @@ export default function DoctorDetailsPage({ onOpenLogin }) {
           : 'Impossible de contacter le serveur pour confirmer le rendez-vous. Veuillez réessayer.')
       );
     } finally {
+      bookingSubmitLockRef.current = false;
       setBookingSubmitting(false);
     }
   };

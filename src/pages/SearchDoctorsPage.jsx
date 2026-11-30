@@ -328,12 +328,14 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
     setTimeout(() => setToastMessage(null), 3500);
   };
 
-  // Fetch doctors on mount
+  // Fetch doctors on mount (with cancellation guard against stale async responses)
   useEffect(() => {
+    let cancelled = false;
     async function loadDoctors() {
       setLoading(true);
       try {
         const res = await api.getDoctors();
+        if (cancelled) return;
         if (res.success && res.data && res.data.length > 0) {
           // Filter out unfinalized / unactivated practitioner accounts
           const activeDocs = res.data.filter(d => d.accountFinalized !== false && d.active !== false);
@@ -353,10 +355,11 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
           setDoctors(withCoords);
         }
       } catch (err) {
+        if (cancelled) return;
         console.warn('Fallback to INITIAL_DOCTORS:', err);
         setDoctors(INITIAL_DOCTORS);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     }
     loadDoctors();
@@ -364,14 +367,18 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
     async function loadAppointments() {
       try {
         const res = await api.getAppointments();
+        if (cancelled) return;
         if (res.success && res.data) {
           setAllAppointments(res.data);
         }
       } catch (err) {
-        console.warn('Load appointments notice:', err);
+        if (!cancelled) console.warn('Load appointments notice:', err);
       }
     }
     loadAppointments();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Live real-time socket listener to keep search slots in sync
