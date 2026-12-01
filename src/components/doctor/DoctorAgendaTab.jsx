@@ -9,6 +9,7 @@ import { useSocket } from '../../context/SocketContext';
 import api from '../../services/api';
 import TunisianPhoneInput from '../common/TunisianPhoneInput';
 import { resolveActName, resolveCnamRegime } from '../../utils/i18nHelper';
+import { ENABLE_TELECONSULTATION } from '../../config/features';
 
 // Helper date formatters
 const getISODate = (d) => {
@@ -3532,7 +3533,8 @@ export default function DoctorAgendaTab({
                     )}
                   </div>
 
-                  {/* 4. Consultation Type Buttons */}
+                  {/* 4. Consultation Type Buttons (Hidden when Teleconsultation is disabled) */}
+                  {ENABLE_TELECONSULTATION && (
                   <div className="space-y-2">
                     <label className="block text-[11px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                       {isAr ? 'طريقة الاستشارة' : 'MODE DE CONSULTATION'}
@@ -3564,6 +3566,7 @@ export default function DoctorAgendaTab({
                       </button>
                     </div>
                   </div>
+                  )}
 
                   {/* 5. Motif / Acte médical & Créneau horaire */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -3908,7 +3911,8 @@ export default function DoctorAgendaTab({
                     )}
                   </div>
 
-                  {/* 4. Consultation Type Buttons */}
+                  {/* 4. Consultation Type Buttons (Hidden when Teleconsultation is disabled) */}
+                  {ENABLE_TELECONSULTATION && (
                   <div className="space-y-2">
                     <label className="block text-[11px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                       {isAr ? 'طريقة الاستشارة' : 'MODE DE CONSULTATION'}
@@ -3940,6 +3944,7 @@ export default function DoctorAgendaTab({
                       </button>
                     </div>
                   </div>
+                  )}
 
                   {/* 5. Motif / Acte médical */}
                   <div>

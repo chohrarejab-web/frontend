@@ -21,6 +21,7 @@ import ToastNotification from '../common/ToastNotification';
 import TunisianPhoneInput from '../common/TunisianPhoneInput';
 import SpecialtyDropdown from '../common/SpecialtyDropdown';
 import { translateText, isArabicText } from '../../services/translator';
+import { ENABLE_TELECONSULTATION } from '../../config/features';
 import { 
   getSmartDiplomaSuggestions, 
   getSmartEquipmentSuggestions,
@@ -2049,7 +2050,8 @@ export default function DoctorProfileModal({
                   </div>
                 </div>
 
-                {/* Teleconsultation */}
+                {/* Teleconsultation (Hidden when feature flag is off) */}
+                {ENABLE_TELECONSULTATION && (
                 <div 
                   onClick={() => setFormData(prev => ({ ...prev, telehealth: !prev.telehealth }))}
                   className={`p-4 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between ${
@@ -2073,6 +2075,7 @@ export default function DoctorProfileModal({
                     {formData.telehealth && <Check className="w-4 h-4" />}
                   </div>
                 </div>
+                )}
 
               </div>
 

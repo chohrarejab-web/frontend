@@ -768,10 +768,6 @@ export default function LoginModal({
                   <span className="w-5 h-5 rounded-full bg-cyan-400/20 border border-cyan-300/40 flex items-center justify-center text-cyan-300 text-xs shrink-0 mt-0.5">✓</span>
                   <span>{lang === 'ar' ? 'سجل صحي رقمي خاص بك وسري' : 'Dossier médical numérique sécurisé et confidentiel'}</span>
                 </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-cyan-400/20 border border-cyan-300/40 flex items-center justify-center text-cyan-300 text-xs shrink-0 mt-0.5">✓</span>
-                  <span>{lang === 'ar' ? 'إمكانية الاستشارة الطبية عن بعد عبر تقنية الفيديو المباشر' : 'Téléconsultations vidéo avec vos médecins partout en Tunisie'}</span>
-                </li>
                 <li className="flex items-center gap-2.5 pt-1">
                   <img src="/images/stars2.png" alt="★" className="w-5 h-5 object-contain shrink-0" />
                   <span className="text-cyan-200 font-extrabold">{lang === 'ar' ? '! حساب مريض مجاني 100% ومفعل فوراً بدون أي اشتراك' : 'Inscription 100% gratuite et activation immédiate !'}</span>

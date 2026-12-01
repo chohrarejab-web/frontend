@@ -900,8 +900,8 @@ export default function LandingPage({ onOpenLogin }) {
                 className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed"
               >
                 {isAr
-                  ? 'احجز استشاراتك عبر الفيديو أو بالعيادة مباشرة، واحصل على تذكير بمواعيدك دون تأخير.'
-                  : 'Réservez des consultations vidéo ou en présentiel, et recevez des rappels pour ne jamais les manquer.'}
+                  ? 'احجز استشاراتك بالعيادة مباشرة في بضع نقرات، واحصل على تذكير بمواعيدك دون تأخير.'
+                  : 'Réservez vos consultations en cabinet en quelques clics, et recevez des rappels pour ne jamais les manquer.'}
               </p>
             </div>
 
