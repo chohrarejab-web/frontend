@@ -1284,6 +1284,9 @@ export default function DoctorAgendaTab({
       const saved = localStorage.getItem(storageKey);
       const list = saved ? JSON.parse(saved) : [];
 
+      const completedIso = new Date().toISOString();
+      const resolvedBaseFee = billing?.baseFee !== undefined ? Number(billing.baseFee) : consultFee;
+
       const newSession = {
         id: `SNC-${String(list.length + 1).padStart(4, '0')}`,
         doctorId: docKey,
@@ -1297,6 +1300,7 @@ export default function DoctorAgendaTab({
         telephone: finishing.phone || '+216 98 123 456',
         age: 'Patient Cabinet',
         acte: combinedActe,
+        baseFee: resolvedBaseFee,
         extraActs: billing?.extraActs || [],
         isFreeControl: Boolean(billing?.isFreeControl),
         diagnostic: billing?.notes || 'Séance de consultation terminée avec succès au cabinet.',
@@ -1309,6 +1313,8 @@ export default function DoctorAgendaTab({
         cnamFiliere: isCnam ? (finishing.cnam || 'Filière Privée') : 'Secteur Libre',
         paymentStatus: isUnpaid ? 'UNPAID' : 'PAID',
         paid: !isUnpaid,
+        validatedBy: activeDocName,
+        completedAt: completedIso,
         statut: statutLabel
       };
 
@@ -1331,6 +1337,11 @@ export default function DoctorAgendaTab({
         heure: newSession.heure,
         patient: newSession.patient,
         acte: newSession.acte,
+        baseFee: newSession.baseFee,
+        extraActs: newSession.extraActs,
+        isFreeControl: newSession.isFreeControl,
+        validatedBy: newSession.validatedBy,
+        completedAt: newSession.completedAt,
         mode: payMode,
         partPatient: newSession.partPatient,
         partCnam: newSession.partCnam,
@@ -1395,6 +1406,7 @@ export default function DoctorAgendaTab({
         statut: statutLabel,
         paid: !isUnpaid,
         paymentStatus: isUnpaid ? 'UNPAID' : 'PAID',
+        baseFee: resolvedBaseFee,
         total: consultFee,
         fee: `${consultFee} TND`,
         partPatient,
@@ -1405,7 +1417,8 @@ export default function DoctorAgendaTab({
         extraActs: billing?.extraActs || [],
         isFreeControl: Boolean(billing?.isFreeControl),
         notes: billing?.notes || '',
-        completedAt: new Date().toISOString(),
+        validatedBy: activeDocName,
+        completedAt: completedIso,
         patientName: finishing.name,
         patient: finishing.name,
         doctorId: docKey,
@@ -1466,6 +1479,9 @@ export default function DoctorAgendaTab({
         }
       }
 
+      const completedIso = new Date().toISOString();
+      const resolvedBaseFee = billing?.baseFee !== undefined ? Number(billing.baseFee) : consultFee;
+
       const newSession = {
         id: `SNC-${String(list.length + 1).padStart(4, '0')}`,
         doctorId: docKey,
@@ -1479,6 +1495,7 @@ export default function DoctorAgendaTab({
         telephone: slot.phone || '+216 98 123 456',
         age: 'Patient Cabinet',
         acte: combinedActe,
+        baseFee: resolvedBaseFee,
         extraActs: billing?.extraActs || [],
         isFreeControl: Boolean(billing?.isFreeControl),
         diagnostic: billing?.notes || 'Séance de consultation terminée avec succès au cabinet.',
@@ -1491,6 +1508,8 @@ export default function DoctorAgendaTab({
         cnamFiliere: isCnam ? 'Filière Privée' : 'Secteur Libre',
         paymentStatus: isUnpaid ? 'UNPAID' : 'PAID',
         paid: !isUnpaid,
+        validatedBy: activeDocName,
+        completedAt: completedIso,
         statut: statutLabel
       };
 
@@ -1513,6 +1532,11 @@ export default function DoctorAgendaTab({
         heure: newSession.heure,
         patient: newSession.patient,
         acte: newSession.acte,
+        baseFee: newSession.baseFee,
+        extraActs: newSession.extraActs,
+        isFreeControl: newSession.isFreeControl,
+        validatedBy: newSession.validatedBy,
+        completedAt: newSession.completedAt,
         mode: payMode,
         partPatient: newSession.partPatient,
         partCnam: newSession.partCnam,
@@ -1527,6 +1551,7 @@ export default function DoctorAgendaTab({
         statut: statutLabel,
         paid: !isUnpaid,
         paymentStatus: isUnpaid ? 'UNPAID' : 'PAID',
+        baseFee: resolvedBaseFee,
         total: consultFee,
         fee: `${consultFee} TND`,
         partPatient,
@@ -1537,7 +1562,8 @@ export default function DoctorAgendaTab({
         extraActs: billing?.extraActs || [],
         isFreeControl: Boolean(billing?.isFreeControl),
         notes: billing?.notes || '',
-        completedAt: new Date().toISOString(),
+        validatedBy: activeDocName,
+        completedAt: completedIso,
         patientName: slot.patient,
         patient: slot.patient,
         doctorId: docKey,

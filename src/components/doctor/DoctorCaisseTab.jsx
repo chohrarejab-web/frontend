@@ -299,6 +299,14 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
           const resolvedMode = apt.mode || bd.mode || 'Espèces';
           const isUnpaid = apt.paymentStatus === 'UNPAID' || bd.paymentStatus === 'UNPAID' || resolvedMode === 'Impayé';
 
+          const resolvedExtraActs = Array.isArray(apt.extraActs)
+            ? apt.extraActs
+            : (Array.isArray(bd.extraActs) ? bd.extraActs : []);
+          const extraSum = resolvedExtraActs.reduce((s, item) => s + (Number(item?.price) || 0), 0);
+          const resolvedBaseFee = apt.baseFee !== undefined && apt.baseFee !== null
+            ? Number(apt.baseFee)
+            : (bd.baseFee !== undefined && bd.baseFee !== null ? Number(bd.baseFee) : Math.max(0, resolvedTotal - extraSum));
+
           baseList.unshift({
             id: `SNC-${String(baseList.length + 1).padStart(4, '0')}`,
             doctorId: doctorId || 'doc-1',
@@ -313,6 +321,11 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
             telephone: apt.patientPhone || '+216 -- --- ---',
             age: apt.age || 'Patient Cabinet',
             acte: apt.acte || bd.acte || apt.motif || apt.type || 'Consultation',
+            baseFee: resolvedBaseFee,
+            extraActs: resolvedExtraActs,
+            isFreeControl: Boolean(apt.isFreeControl || bd.isFreeControl),
+            validatedBy: apt.validatedBy || bd.validatedBy || doctorName || 'Praticien',
+            completedAt: apt.completedAt || bd.completedAt || apt.createdAt || null,
             diagnostic: apt.notes || bd.notes || apt.diagnostic || 'Séance de consultation terminée avec succès au cabinet.',
             traitement: apt.traitement || 'Ordonnance délivrée et consignes remises.',
             mode: resolvedMode,
@@ -942,10 +955,8 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
 
             <div className="p-4 bg-slate-50 border border-dashed border-slate-300 rounded-2xl font-mono text-[11px] space-y-2">
               <div className="text-center border-b border-dashed pb-2">
-                <h4 className="font-black text-sm">CABINET DR. SELIM BEN ALI</h4>
-                <p className="text-[10px] text-slate-500">Cardiologie & Maladies Vasculaires</p>
-                <p className="text-[9px] text-slate-400">Avenue Hédi Nouira, Ennasr 2, Tunis</p>
-                <p className="text-[9px] text-slate-400">Tél : +216 71 830 900</p>
+                <h4 className="font-black text-sm uppercase">CABINET {(doctorName || 'Maw3idi').replace(/^cabinet\s+/i, '')}</h4>
+                <p className="text-[10px] text-slate-500">Note d&apos;Honoraires & Reçu Caisse</p>
               </div>
 
               <div className="flex justify-between text-[10px]">
@@ -955,20 +966,51 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
               <div className="text-[10px]">
                 <strong>Patient :</strong> {modalReceipt.patient}
               </div>
-              <div className="border-t border-dashed pt-1 flex justify-between">
-                <span>{modalReceipt.acte}</span>
-                <span>{modalReceipt.total} TND</span>
+
+              {/* Line-by-line itemized acts */}
+              <div className="border-t border-dashed pt-1.5 space-y-1">
+                {Array.isArray(modalReceipt.extraActs) && modalReceipt.extraActs.length > 0 ? (
+                  <>
+                    <div className="flex justify-between text-[10px]">
+                      <span>{modalReceipt.isFreeControl ? 'Contrôle gratuit' : 'Consultation de base'}</span>
+                      <span>
+                        {modalReceipt.baseFee !== undefined
+                          ? modalReceipt.baseFee
+                          : Math.max(0, Number(modalReceipt.total || 0) - modalReceipt.extraActs.reduce((s, a) => s + (Number(a.price) || 0), 0))} TND
+                      </span>
+                    </div>
+                    {modalReceipt.extraActs.map((act, idx) => (
+                      <div key={idx} className="flex justify-between text-[10px]">
+                        <span>+ {act.label}</span>
+                        <span>{Number(act.price) || 0} TND</span>
+                      </div>
+                    ))}
+                    <div className="border-t border-dashed pt-1 flex justify-between font-bold">
+                      <span>TOTAL BRUT :</span>
+                      <span>{modalReceipt.total} TND</span>
+                    </div>
+                  </>
+                ) : (
+                  <div className="flex justify-between font-bold">
+                    <span>{modalReceipt.acte}</span>
+                    <span>{modalReceipt.total} TND</span>
+                  </div>
+                )}
               </div>
+
               <div className="flex justify-between text-slate-500 text-[10px]">
                 <span>Part CNAM (Tiers Payant) :</span>
                 <span>{modalReceipt.partCnam} TND</span>
               </div>
-              <div className="border-t border-b border-dashed py-1 flex justify-between font-black text-xs text-[#00A896]">
-                <span>PAYÉ PAR PATIENT :</span>
+              <div className="border-t border-b border-dashed py-1.5 flex justify-between font-black text-xs text-[#00A896]">
+                <span>{modalReceipt.mode === 'Impayé' || modalReceipt.statut === 'Impayé' ? 'RESTE À PAYER :' : 'ENCAISSÉ COMPTOIR :'}</span>
                 <span>{modalReceipt.partPatient} TND</span>
               </div>
-              <div className="text-[10px] text-center text-slate-400 pt-1">
-                Mode : {modalReceipt.mode} · Sceau Maw3idi Numérique
+              <div className="text-[9.5px] text-center text-slate-500 pt-0.5 space-y-0.5">
+                <div>Mode : <strong>{modalReceipt.mode}</strong> · Statut : <strong>{modalReceipt.statut || 'Réglé'}</strong></div>
+                {modalReceipt.validatedBy && (
+                  <div>Validé par : {modalReceipt.validatedBy}</div>
+                )}
               </div>
             </div>
 
@@ -1400,29 +1442,98 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
                 )}
               </div>
 
-              {/* Billing summary */}
-              <div className="p-3.5 bg-teal-50/50 dark:bg-teal-950/30 rounded-2xl border border-teal-200 dark:border-teal-900 space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-slate-600 dark:text-slate-400">Total Consultation :</span>
-                  <strong className="font-black text-slate-900 dark:text-white text-sm">{sessionDetailModal.total} TND</strong>
-                </div>
-                {sessionDetailModal.cnam && (
-                  <>
-                    <div className="flex items-center justify-between text-[11px] text-slate-500">
-                      <span>Part Patient (Comptoir) :</span>
-                      <strong className="text-slate-800 dark:text-slate-200">{sessionDetailModal.partPatient} TND</strong>
+              {/* Detailed Anti-Fraud Financial Breakdown */}
+              {(() => {
+                const extraActs = Array.isArray(sessionDetailModal.extraActs) ? sessionDetailModal.extraActs : [];
+                const extraSum = extraActs.reduce((sum, a) => sum + (Number(a?.price) || 0), 0);
+                const baseAmount = sessionDetailModal.baseFee !== undefined && sessionDetailModal.baseFee !== null
+                  ? Number(sessionDetailModal.baseFee)
+                  : Math.max(0, Number(sessionDetailModal.total || 0) - extraSum);
+                const isUnpaid = sessionDetailModal.paymentStatus === 'UNPAID' || sessionDetailModal.mode === 'Impayé' || String(sessionDetailModal.statut || '').toLowerCase().includes('impay');
+                const completedStamp = sessionDetailModal.completedAt
+                  ? new Date(sessionDetailModal.completedAt).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+                  : `${getExactPaymentDate(sessionDetailModal)} à ${sessionDetailModal.heure}`;
+
+                return (
+                  <div className="p-4 bg-teal-50/50 dark:bg-teal-950/30 rounded-2xl border border-teal-200 dark:border-teal-900 space-y-2.5">
+                    <div className="flex items-center justify-between border-b border-teal-200/70 dark:border-teal-800/70 pb-1.5">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-teal-800 dark:text-teal-300">
+                        Détail Financier & Contrôle Caisse
+                      </span>
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
+                        isUnpaid
+                          ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200'
+                          : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200'
+                      }`}>
+                        {isUnpaid ? 'Impayé' : (sessionDetailModal.isFreeControl ? 'Contrôle gratuit' : 'Réglé')}
+                      </span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-teal-700 dark:text-teal-300">
-                      <span>Part Prise en charge CNAM :</span>
-                      <strong>{sessionDetailModal.partCnam} TND</strong>
+
+                    {/* Line-by-line act prices */}
+                    <div className="space-y-1 text-[11.5px]">
+                      <div className="flex items-center justify-between text-slate-700 dark:text-slate-300">
+                        <span>{sessionDetailModal.isFreeControl ? 'Contrôle gratuit' : 'Consultation de base'}</span>
+                        <strong className="font-extrabold text-slate-900 dark:text-white">{baseAmount} TND</strong>
+                      </div>
+                      {extraActs.map((act, idx) => (
+                        <div key={idx} className="flex items-center justify-between text-slate-700 dark:text-slate-300">
+                          <span>+ {act.label}</span>
+                          <strong className="font-extrabold text-slate-900 dark:text-white">{Number(act.price) || 0} TND</strong>
+                        </div>
+                      ))}
                     </div>
-                  </>
-                )}
-                <div className="flex items-center justify-between text-[11px] pt-1 border-t border-teal-200 dark:border-teal-800">
-                  <span className="text-slate-500">Mode de Paiement :</span>
-                  <span className="font-bold text-slate-700 dark:text-slate-200">{sessionDetailModal.mode}</span>
-                </div>
-              </div>
+
+                    {/* Subtotal / Total */}
+                    <div className="pt-2 border-t border-teal-200/80 dark:border-teal-800 flex items-center justify-between">
+                      <span className="font-bold text-slate-700 dark:text-slate-300">Total Brut de la Séance :</span>
+                      <strong className="font-black text-slate-900 dark:text-white text-sm">{sessionDetailModal.total} TND</strong>
+                    </div>
+
+                    {/* CNAM vs Patient split */}
+                    <div className="space-y-1 text-[11px]">
+                      <div className="flex items-center justify-between text-teal-700 dark:text-teal-300">
+                        <span>Part Prise en charge CNAM :</span>
+                        <strong>{sessionDetailModal.cnam ? `${sessionDetailModal.partCnam} TND` : '0 TND (Secteur libre)'}</strong>
+                      </div>
+                    </div>
+
+                    {/* Highlighted Cash-Drawer Expected Amount */}
+                    <div className={`p-2.5 rounded-xl border flex items-center justify-between ${
+                      isUnpaid
+                        ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800'
+                        : 'bg-white dark:bg-[#0B172A] border-teal-300 dark:border-teal-800'
+                    }`}>
+                      <div>
+                        <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+                          {isUnpaid ? 'Reste à encaisser (Impayé)' : `Montant attendu en caisse (${sessionDetailModal.mode})`}
+                        </span>
+                        <span className="text-[10.5px] font-semibold text-slate-500">
+                          Part Patient au comptoir
+                        </span>
+                      </div>
+                      <strong className={`text-base font-black ${isUnpaid ? 'text-amber-700 dark:text-amber-300' : 'text-[#059669] dark:text-emerald-400'}`}>
+                        {sessionDetailModal.partPatient} TND
+                      </strong>
+                    </div>
+
+                    {/* Audit Traceability */}
+                    <div className="pt-1.5 border-t border-teal-200/60 dark:border-teal-800/60 grid grid-cols-2 gap-2 text-[10px] text-slate-500 dark:text-slate-400">
+                      <div>
+                        <span className="block font-bold uppercase text-[9px]">Validé par</span>
+                        <span className="font-extrabold text-slate-700 dark:text-slate-200">{sessionDetailModal.validatedBy || doctorName || 'Praticien'}</span>
+                      </div>
+                      <div className="text-right">
+                        <span className="block font-bold uppercase text-[9px]">Horodatage exact</span>
+                        <span className="font-mono font-bold text-slate-700 dark:text-slate-200">{completedStamp}</span>
+                      </div>
+                      <div className="col-span-2 flex items-center justify-between pt-0.5">
+                        <span>Réf. Reçu : <strong className="font-mono text-slate-700 dark:text-slate-200">{sessionDetailModal.recuId || sessionDetailModal.id}</strong></span>
+                        <span>Mode : <strong className="text-slate-700 dark:text-slate-200">{sessionDetailModal.mode}</strong></span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
 
             </div>
 
@@ -1442,11 +1553,15 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
                     heure: sessionDetailModal.heure,
                     patient: sessionDetailModal.patient,
                     acte: sessionDetailModal.acte,
+                    baseFee: sessionDetailModal.baseFee,
+                    extraActs: sessionDetailModal.extraActs || [],
+                    isFreeControl: sessionDetailModal.isFreeControl,
+                    validatedBy: sessionDetailModal.validatedBy || doctorName,
                     mode: sessionDetailModal.mode,
                     partPatient: sessionDetailModal.partPatient,
                     partCnam: sessionDetailModal.partCnam,
                     total: sessionDetailModal.total,
-                    statut: 'Réglé'
+                    statut: sessionDetailModal.paymentStatus === 'UNPAID' || sessionDetailModal.mode === 'Impayé' ? 'Impayé' : 'Réglé'
                   });
                   setSessionDetailModal(null);
                 }}
