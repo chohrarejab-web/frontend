@@ -172,7 +172,7 @@ export default function MobileAppHome({ onOpenLogin }) {
   const ArrowIcon = isAr ? ChevronLeft : ChevronRight;
 
   return (
-    <div dir={isAr ? 'rtl' : 'ltr'} className="md:hidden pb-24 bg-[#edf7f9] dark:bg-[#071120] min-h-screen">
+    <div dir={isAr ? 'rtl' : 'ltr'} className="pb-24 bg-[#edf7f9] dark:bg-[#071120] min-h-screen">
       {/* 1. COMPACT TEAL APP HEADER: CITY PILL + SOS PILL + GREETING + SEARCH */}
       <div className="bg-gradient-to-br from-[#00b4b6] via-[#0099b8] to-[#0086cd] px-4 pt-4 pb-6 rounded-b-[28px] shadow-md text-white space-y-3.5">
         {/* Top utility row: City selector + SOS pill */}
