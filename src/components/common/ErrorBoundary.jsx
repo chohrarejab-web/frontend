@@ -14,10 +14,10 @@ export default class ErrorBoundary extends React.Component {
     console.error('ErrorBoundary caught an error:', error, errorInfo);
     this.setState({ errorInfo });
     const msg = error?.message || String(error);
-    if (/failed to fetch dynamically imported module/i.test(msg)) {
-      const reloaded = sessionStorage.getItem('sahatn_dyn_import_reloaded');
-      if (!reloaded) {
-        sessionStorage.setItem('sahatn_dyn_import_reloaded', 'true');
+    if (/failed to fetch dynamically imported module|importing a module script failed|error loading dynamically imported module/i.test(msg)) {
+      const lastReload = Number(sessionStorage.getItem('sahatn_dyn_import_reloaded_at') || 0);
+      if (!lastReload || (Date.now() - lastReload) > 15000) {
+        sessionStorage.setItem('sahatn_dyn_import_reloaded_at', String(Date.now()));
         window.location.reload();
         return;
       }
