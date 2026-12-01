@@ -3,6 +3,7 @@ import { Bell, Calendar, Users, Clock, ChevronRight, Volume2, X } from 'lucide-r
 import { useLanguage } from '../../context/LanguageContext';
 import { useSocket } from '../../context/SocketContext';
 import { resolveDoctorName, resolveDoctorSpecialty } from '../../utils/i18nHelper';
+import { getSubscriptionCountdown } from '../../data/subscriptionsData';
 import {
   getNotificationTitle,
   getNotificationMessage,
@@ -25,6 +26,7 @@ export default function MobileDoctorHub({
   waitingCount = 0,
   currentPatient = '',
   delayMinutes = 0,
+  subscription = null,
   onSelectTab,
   onOpenProfile,
   onCallNext
@@ -190,6 +192,27 @@ export default function MobileDoctorHub({
           <p className="text-xs font-medium text-teal-50/90 truncate">
             {resolveDoctorSpecialty(doctorSpecialty, lang)} · {isAr ? 'إدارة المواعيد والعيادة' : 'Gérez vos disponibilités et vos rendez-vous'}
           </p>
+          {subscription && (() => {
+            const cd = getSubscriptionCountdown(subscription, isAr);
+            if (cd.status === 'none') return null;
+            const pillCls = cd.urgency === 'danger'
+              ? 'bg-rose-500/90 text-white border-rose-300/60'
+              : cd.urgency === 'warning'
+              ? 'bg-amber-400 text-slate-950 border-amber-200'
+              : 'bg-white/15 text-white border-white/25';
+            return (
+              <button
+                type="button"
+                onClick={() => onSelectTab('abonnement')}
+                className={`mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-extrabold active:scale-95 transition-transform cursor-pointer ${pillCls}`}
+              >
+                <Clock className="w-3 h-3 shrink-0" />
+                <span>{subscription.planName || (isAr ? 'الاشتراك' : 'Abonnement')}</span>
+                <span>•</span>
+                <span>{cd.shortLabel}</span>
+              </button>
+            );
+          })()}
         </div>
       </div>
 

@@ -21,6 +21,7 @@ import {
 import api from '../../services/api';
 import { useLanguage } from '../../context/LanguageContext';
 import { useSocket } from '../../context/SocketContext';
+import { getSubscriptionCountdown } from '../../data/subscriptionsData';
 
 const METHOD_META = {
   bank_transfer: {
@@ -260,17 +261,31 @@ export default function DoctorSubscriptionTab({ doctorId, doctorName }) {
               {renderStatusBadge(subscription?.status || 'none')}
             </div>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-              {subscription?.status === 'active' ? (
-                <>
-                  {isAr ? 'الباقة الحالية:' : 'Formule active :'}{' '}
-                  <strong className="text-slate-800 dark:text-slate-200">{subscription.planName}</strong>
-                  {' • '}
-                  <Calendar className="w-3.5 h-3.5 inline mx-1 text-[#00A896]" />
-                  {isAr ? 'صالح إلى غاية' : "Valable jusqu'au"}{' '}
-                  <strong>{new Date(subscription.expiresAt).toLocaleDateString(isAr ? 'ar-TN' : 'fr-FR')}</strong>
-                  {' '}({subscription.daysRemaining} {isAr ? 'يوم متبقي' : 'jours restants'})
-                </>
-              ) : (
+              {subscription?.status === 'active' ? (() => {
+                const cd = getSubscriptionCountdown(subscription, isAr);
+                return (
+                  <span className="block space-y-2">
+                    <span className="block">
+                      {isAr ? 'الباقة الحالية:' : 'Formule active :'}{' '}
+                      <strong className="text-slate-800 dark:text-slate-200">{subscription.planName}</strong>
+                      {' • '}
+                      <Calendar className="w-3.5 h-3.5 inline mx-1 text-[#00A896]" />
+                      {isAr ? 'صالح إلى غاية' : "Valable jusqu'au"}{' '}
+                      <strong>{cd.expiresDateStr}</strong>
+                      {' — '}
+                      <strong className={cd.urgency === 'danger' ? 'text-rose-600 dark:text-rose-400' : cd.urgency === 'warning' ? 'text-amber-600 dark:text-amber-400' : 'text-[#00A896]'}>
+                        {cd.shortLabel}
+                      </strong>
+                    </span>
+                    <span className="block w-full max-w-md h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                      <span
+                        className={`block h-full rounded-full ${cd.urgency === 'danger' ? 'bg-rose-500' : cd.urgency === 'warning' ? 'bg-amber-500' : 'bg-[#00A896]'}`}
+                        style={{ width: `${cd.percentLeft}%` }}
+                      />
+                    </span>
+                  </span>
+                );
+              })() : (
                 isAr
                   ? `مرحباً ${doctorName || ''} — اختر باقتك وأرسل وصل التحويل البنكي أو D17 لتفعيل حسابك.`
                   : `Bonjour ${doctorName || ''} — Choisissez votre formule et transmettez votre justificatif (Virement RIB, D17/Poste, Chèque ou Espèces) pour activer votre abonnement.`

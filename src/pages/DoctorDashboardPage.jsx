@@ -15,6 +15,7 @@ import MobileDoctorProfileSheet from '../components/doctor/MobileDoctorProfileSh
 import { DashboardSkeleton } from '../components/common/SkeletonLoader';
 import { ENABLE_REVIEWS, ENABLE_TELECONSULTATION } from '../config/features';
 import { isMobileApp, MOBILE_DOCTOR_TABS } from '../utils/mobilePlatform';
+import { getSubscriptionCountdown } from '../data/subscriptionsData';
 
 const DoctorProfileModal = lazy(() => import('../components/doctor/DoctorProfileModal'));
 
@@ -422,6 +423,30 @@ export default function DoctorDashboardPage() {
     };
   }, [mobileMode, searchParams]);
 
+  const [doctorSubscription, setDoctorSubscription] = useState(null);
+
+  // Fetch doctor's live subscription status & listen for real-time admin approval updates
+  useEffect(() => {
+    if (!doctorId) return;
+    let cancelled = false;
+    api.getMyPayments(doctorId)
+      .then((res) => {
+        if (!cancelled && res?.success && res?.data?.subscription) {
+          setDoctorSubscription(res.data.subscription);
+        }
+      })
+      .catch(() => {});
+
+    const handlePayUpdate = (evt) => {
+      if (evt?.subscription) setDoctorSubscription(evt.subscription);
+    };
+    if (socket) socket.on('payment:updated', handlePayUpdate);
+    return () => {
+      cancelled = true;
+      if (socket) socket.off('payment:updated', handlePayUpdate);
+    };
+  }, [doctorId, socket]);
+
   // Sync live doctor delay for MobileDoctorHub stat card
   useEffect(() => {
     if (!mobileMode || !doctorId) return;
@@ -454,7 +479,8 @@ export default function DoctorDashboardPage() {
     agenda: isAr ? 'الجدول وقائمة الانتظار' : 'Agenda & File d\'Attente',
     retard: isAr ? 'تأخير العيادة' : 'Retard Cabinet',
     caisse: isAr ? 'الصندوق والمداخيل' : 'Caisse & Recettes',
-    cabinet: isAr ? 'عيادتي وأوقات العمل' : 'Mon Cabinet & Horaires'
+    cabinet: isAr ? 'عيادتي وأوقات العمل' : 'Mon Cabinet & Horaires',
+    abonnement: isAr ? 'الاشتراك والتجديد' : 'Mon Abonnement'
   };
 
   const confirmedCount = useMemo(() => {
@@ -476,6 +502,7 @@ export default function DoctorDashboardPage() {
           waitingCount={waitingCount}
           currentPatient={currentPatient}
           delayMinutes={hubDelayMinutes || socketDelayMinutes || 0}
+          subscription={doctorSubscription}
           onSelectTab={(tabId) => setActiveTab(tabId)}
           onOpenProfile={() => setMobileProfileOpen(true)}
           onCallNext={handleCallNext}
@@ -575,6 +602,67 @@ export default function DoctorDashboardPage() {
 
       {/* ════════════════ MAIN BODY CONTAINER ════════════════ */}
       <main className="flex-1 w-full max-w-[1780px] mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-5 space-y-5">
+
+        {/* ════════ SUBSCRIPTION COUNTDOWN STRIP (Desktop/Web — always visible at a glance) ════════ */}
+        {!mobileMode && doctorSubscription && (() => {
+          const cd = getSubscriptionCountdown(doctorSubscription, isAr);
+          if (cd.status === 'none') return null;
+          const isDanger = cd.urgency === 'danger';
+          const isWarn = cd.urgency === 'warning';
+          const isPending = cd.status === 'pending';
+          const boxTone = isDanger
+            ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/80 text-rose-800 dark:text-rose-200'
+            : isWarn
+            ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/80 text-amber-900 dark:text-amber-200'
+            : isPending
+            ? 'bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800/80 text-sky-900 dark:text-sky-200'
+            : 'bg-white dark:bg-[#0c162d] border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200';
+          const barColor = isDanger ? 'bg-rose-500' : isWarn ? 'bg-amber-500' : 'bg-[#00A896]';
+          return (
+            <div className={`rounded-2xl border px-4 py-2.5 shadow-2xs flex flex-wrap items-center justify-between gap-3 ${boxTone}`}>
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <span className="text-base shrink-0">
+                  {isDanger ? '⚠️' : isWarn ? '⏳' : isPending ? '🕒' : '🛡️'}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+                    <span>{doctorSubscription.planName || (isAr ? 'الاشتراك' : 'Abonnement')}</span>
+                    <span className="opacity-40">•</span>
+                    <span className={isDanger ? 'text-rose-600 dark:text-rose-400' : isWarn ? 'text-amber-700 dark:text-amber-300' : 'text-[#00A896] dark:text-teal-400'}>
+                      {cd.shortLabel}
+                    </span>
+                    {cd.expiresDateStr && (
+                      <>
+                        <span className="opacity-40 hidden sm:inline">•</span>
+                        <span className="text-[11px] font-semibold opacity-75 hidden sm:inline">
+                          {isAr ? `ينتهي في ${cd.expiresDateStr}` : `Expire le ${cd.expiresDateStr}`}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                  {cd.status === 'active' && (
+                    <div className="w-full max-w-xs h-1.5 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden mt-1.5">
+                      <div className={`h-full rounded-full ${barColor}`} style={{ width: `${cd.percentLeft}%` }} />
+                    </div>
+                  )}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveTab('abonnement')}
+                className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-black transition-transform active:scale-95 cursor-pointer ${
+                  isDanger || isWarn
+                    ? 'bg-[#0086cd] hover:bg-[#0074b3] text-white shadow-xs'
+                    : 'bg-teal-50 dark:bg-teal-950/60 text-[#00A896] dark:text-teal-300 border border-teal-200/70 dark:border-teal-800'
+                }`}
+              >
+                {isDanger || isWarn
+                  ? (isAr ? 'تجديد الاشتراك' : 'Renouveler')
+                  : (isAr ? 'إدارة الاشتراك' : 'Mon abonnement')}
+              </button>
+            </div>
+          );
+        })()}
 
         {/* ════════ HORIZONTAL SCROLLABLE TABS BAR (Desktop Web only — Mobile uses Hub Grid) ════════ */}
         {!mobileMode && (

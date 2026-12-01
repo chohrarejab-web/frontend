@@ -245,3 +245,83 @@ export function getPlansPricingMap(plans = getSubscriptionPlans()) {
   return map;
 }
 
+/**
+ * Compute exact remaining time (days, hours, progress %) for a doctor subscription
+ */
+export function getSubscriptionCountdown(subscription, isAr = false) {
+  if (!subscription || !subscription.status || subscription.status === 'none') {
+    return {
+      status: 'none',
+      urgency: 'none',
+      days: 0,
+      hours: 0,
+      percentLeft: 0,
+      expiresDateStr: '',
+      shortLabel: isAr ? 'لا يوجد اشتراك نشط' : 'Aucun abonnement actif'
+    };
+  }
+
+  if (subscription.status === 'pending') {
+    return {
+      status: 'pending',
+      urgency: 'pending',
+      days: 0,
+      hours: 0,
+      percentLeft: 0,
+      expiresDateStr: '',
+      shortLabel: isAr ? 'الدفع قيد التحقق' : 'Paiement en cours de validation'
+    };
+  }
+
+  const now = Date.now();
+  const expMs = subscription.expiresAt ? new Date(subscription.expiresAt).getTime() : 0;
+  const startMs = subscription.startsAt ? new Date(subscription.startsAt).getTime() : 0;
+  const expiresDateStr = expMs > 0 ? new Date(expMs).toLocaleDateString(isAr ? 'ar-TN' : 'fr-FR') : '';
+
+  if (subscription.status === 'expired' || (expMs > 0 && expMs <= now)) {
+    return {
+      status: 'expired',
+      urgency: 'danger',
+      days: 0,
+      hours: 0,
+      percentLeft: 0,
+      expiresDateStr,
+      shortLabel: isAr ? 'انتهت صلاحية الاشتراك' : 'Abonnement expiré'
+    };
+  }
+
+  const diffMs = Math.max(0, expMs - now);
+  const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+  const days = Math.floor(totalHours / 24);
+  const hours = totalHours % 24;
+  const daysCeil = Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+
+  const cycleDays = subscription.billingCycle === 'annual' ? 365 : 30;
+  const totalSpanMs = startMs > 0 && expMs > startMs ? (expMs - startMs) : (cycleDays * 24 * 60 * 60 * 1000);
+  const percentLeft = Math.max(2, Math.min(100, Math.round((diffMs / totalSpanMs) * 100)));
+
+  const urgency = daysCeil <= 3 ? 'danger' : (daysCeil <= 7 ? 'warning' : 'ok');
+
+  let shortLabel;
+  if (days >= 1) {
+    shortLabel = isAr
+      ? `متبقي ${days} يوم${hours > 0 ? ` و ${hours} س` : ''}`
+      : `${days} j${hours > 0 ? ` ${hours}h` : ''} restant${days > 1 ? 's' : ''}`;
+  } else {
+    shortLabel = isAr
+      ? `متبقي ${Math.max(1, hours)} ساعة`
+      : `Plus que ${Math.max(1, hours)}h`;
+  }
+
+  return {
+    status: 'active',
+    urgency,
+    days,
+    hours,
+    daysCeil,
+    percentLeft,
+    expiresDateStr,
+    shortLabel
+  };
+}
+
