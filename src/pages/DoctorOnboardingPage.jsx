@@ -2500,7 +2500,16 @@ export default function DoctorOnboardingPage() {
 
                         {/* PRICING BLOCK WITH DISCOUNT CALCULATION */}
                         <div className="pt-2">
-                          {formData.billingCycle === 'annual' ? (
+                          {(plan.isCustomQuote || Number(plan.monthlyPrice) <= 0) ? (
+                            <div>
+                              <span className="text-2xl font-black text-purple-600 dark:text-purple-400">
+                                {isAr ? 'حسب الطلب' : 'Sur devis'}
+                              </span>
+                              <p className="text-[11px] font-bold text-slate-500 mt-1">
+                                {isAr ? 'عرض مخصص حسب عدد الأطباء بالمركز' : 'Tarif adapté au nombre de praticiens'}
+                              </p>
+                            </div>
+                          ) : formData.billingCycle === 'annual' ? (
                             <div>
                               <div className="flex items-baseline gap-2 flex-wrap">
                                 <span className="text-sm font-bold text-slate-400 line-through">

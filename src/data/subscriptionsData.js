@@ -9,7 +9,7 @@
 
 import { ENABLE_DOCBOT } from '../config/features';
 
-export const SUBSCRIPTION_STORAGE_KEY = 'sahatn_custom_subscription_plans';
+export const SUBSCRIPTION_STORAGE_KEY = 'maw3idi_custom_subscription_plans_v2';
 export const SUBSCRIPTION_BROADCAST_CHANNEL = 'sahatn_subscriptions_sync';
 
 function notifySubscribers() {
@@ -69,66 +69,72 @@ export const DEFAULT_PLANS = [
     id: 'essentiel',
     name: 'Essentiel',
     nameAr: 'الأساسية (Essentiel)',
-    description: 'Pour médecin libéral individuel souhaitant digitaliser ses RDV.',
-    descriptionAr: 'للطبيب الممارس المستقل لتنظيم مواعيده رقمياً وبأقل تكلفة.',
-    badgeFr: 'Solo & Début',
-    badgeAr: 'طبيب منفرد',
+    description: 'Présence officielle sur Maw3idi & confirmations de RDV par e-mail.',
+    descriptionAr: 'حضور رسمي على منصة موعدي وتأكيد المواعيد تلقائياً عبر البريد الإلكتروني.',
+    badgeFr: 'Visibilité & RDV',
+    badgeAr: 'حضور وحجز',
     ribbonFr: '',
     ribbonAr: '',
-    monthlyPrice: 59,
-    discountPercentage: 15,
+    monthlyPrice: 69,
+    discountPercentage: 17,
     isRecommended: false,
+    isCustomQuote: false,
     active: true,
     order: 1,
     features: [
-      { id: 'f1', textFr: 'Prise de RDV en ligne 24h/7j', textAr: 'حجز المواعيد أونلاين 24/7' },
-      { id: 'f2', textFr: 'Rappels SMS & WhatsApp', textAr: 'تذكير آلي عبر SMS والواتساب' },
-      { id: 'f3', textFr: 'Référencement sur la carte Maw3idi', textAr: 'الظهور على خريطة ودليل Maw3idi' }
+      { id: 'f1', textFr: 'Fiche praticien vérifiée sur Maw3idi (Web & App Android)', textAr: 'ملف طبيب معتمد على موقع وتطبيق موعدي' },
+      { id: 'f2', textFr: 'Référencement sur la carte GPS médicale', textAr: 'الظهور على الخريطة الطبية التفاعلية' },
+      { id: 'f3', textFr: 'Réservation en ligne 24h/7j & gestion des horaires', textAr: 'حجز المواعيد أونلاين 24/7 وضبط أوقات العمل' },
+      { id: 'f4', textFr: 'Confirmations & annulations automatiques par e-mail', textAr: 'إشعارات وتأكيدات فورية للمواعيد عبر البريد الإلكتروني' }
     ]
   },
   {
     id: 'pro',
     name: 'Pro Cabinet',
     nameAr: 'المحترفة (Pro Cabinet)',
-    description: "La solution complète : file d'attente, CNAM et ordonnancier.",
-    descriptionAr: 'الحل الشامل: قاعة انتظار ذكية، الكنام والوصفات الرقمية.',
-    badgeFr: 'Cabinet Moderne',
-    badgeAr: 'عيادة متطورة',
-    ribbonFr: '⭐ Recommandé / Cabinet',
-    ribbonAr: '⭐ الأكثر طلباً / للعيادات',
+    description: 'Toute la puissance Maw3idi — rentabilisé dès la 1ère consultation.',
+    descriptionAr: 'كل إمكانيات موعدي لإدارة عيادتك — يُغطي تكلفته من أول استشارة.',
+    badgeFr: 'Tout Inclus',
+    badgeAr: 'شامل لكل الميزات',
+    ribbonFr: '⭐ Recommandé • +30 DT seulement',
+    ribbonAr: '⭐ الأكثر طلباً • +30 د.ت فقط',
     monthlyPrice: 99,
-    discountPercentage: 15,
+    discountPercentage: 17,
     isRecommended: true,
+    isCustomQuote: false,
     active: true,
     order: 2,
     features: [
-      { id: 'f4', textFr: 'Tout dans Essentiel', textAr: 'كل ميزات الباقة الأساسية', isBold: true },
-      { id: 'f5', textFr: "File d'attente virtuelle en direct", textAr: 'قاعة انتظار ذكية وبث مباشر للدور', isBold: true },
-      { id: 'f6', textFr: 'Télétransmission & Bordereaux CNAM C1', textAr: 'استمارات وتصاريح الكنام C1 الرقمية' },
-      { id: 'f7', textFr: 'Ordonnancier PCT & Fiches patients', textAr: 'وصفات طبية مشفرة وملفات المرضى' },
-      { id: 'f8', textFr: 'Module Téléconsultation vidéo HD', textAr: 'استشارات طبية بالفيديو عالية الدقة' }
+      { id: 'f5', textFr: 'Tout dans Essentiel', textAr: 'كل ميزات الباقة الأساسية', isBold: true },
+      { id: 'f6', textFr: "Agenda intelligent, file d'attente en direct & gestion du retard", textAr: 'الجدول الذكي، قاعة الانتظار المباشرة وإدارة التأخير', isBold: true },
+      { id: 'f7', textFr: 'Caisse, suivi des recettes & bordereaux CNAM', textAr: 'إدارة الصندوق، المداخيل وتصاريح الكنام (CNAM)' },
+      { id: 'f8', textFr: 'Ordonnancier numérique, dossiers patients (EHR) & lettres de liaison', textAr: 'الوصفات الرقمية، ملفات المرضى ورسائل الإحالة للزملاء' },
+      { id: 'f9', textFr: 'Application mobile Android + rappels Push & WhatsApp', textAr: 'تطبيق الهاتف للأطباء مع تذكيرات فورية وواتساب' },
+      { id: 'f10', textFr: '1 compte Secrétaire inclus pour votre cabinet', textAr: 'حساب سكرتارية مجاني مدمج لعيادتك' }
     ]
   },
   {
     id: 'clinique',
-    name: 'Clinique & Groupe',
-    nameAr: 'المصحات والمجمعات (Clinique)',
-    description: 'Pour centres médicaux, polycliniques et cabinets partagés.',
-    descriptionAr: 'للمراكز الطبية والمجمعات الطبية متعددة الأطباء.',
-    badgeFr: 'Multi-Praticiens',
-    badgeAr: 'مراكز طبية ومصحات',
+    name: 'Clinique & Centre',
+    nameAr: 'المصحات والمراكز الطبية',
+    description: 'Offre sur mesure pour polycliniques, centres médicaux et cabinets de groupe.',
+    descriptionAr: 'عرض مخصص للمصحات والمراكز الطبية والعيادات متعددة الأطباء.',
+    badgeFr: 'Sur mesure',
+    badgeAr: 'عرض مخصص',
     ribbonFr: '',
     ribbonAr: '',
-    monthlyPrice: 189,
-    discountPercentage: 15,
+    monthlyPrice: 0,
+    discountPercentage: 0,
     isRecommended: false,
+    isCustomQuote: true,
     active: true,
     order: 3,
     features: [
-      { id: 'f9', textFr: 'Tout dans Pro Cabinet', textAr: 'كل ميزات باقة المحترف' },
-      { id: 'f10', textFr: 'Multi-comptes praticiens & secrétariats', textAr: 'حسابات متعددة للأطباء وسكرتارية العيادة' },
-      ...(ENABLE_DOCBOT ? [{ id: 'f11', textFr: 'Module IA Clinique DocBot intégré', textAr: 'نظام الذكاء الاصطناعي الطبي المساعد' }] : []),
-      { id: 'f12', textFr: 'Ligne support VIP 24h/24 dédiée', textAr: 'دعم فني وأولوية قصوى 24/7' }
+      { id: 'f11', textFr: 'Tout dans Pro Cabinet pour chaque praticien', textAr: 'كل ميزات باقة المحترف لكل طبيب' },
+      { id: 'f12', textFr: 'Architecture multi-praticiens & secrétariat centralisé', textAr: 'إدارة متعددة الأطباء مع سكرتارية مركزية موحدة' },
+      { id: 'f13', textFr: 'Tableau de bord consolidé & statistiques globales', textAr: 'لوحة تحكم شاملة وإحصائيات مداخيل المركز' },
+      ...(ENABLE_DOCBOT ? [{ id: 'f14', textFr: 'Module IA Clinique DocBot intégré', textAr: 'نظام الذكاء الاصطناعي الطبي المساعد' }] : []),
+      { id: 'f15', textFr: 'Accompagnement, formation & support prioritaire dédié', textAr: 'مرافقة، تدريب ودعم فني مخصص بأولوية قصوى' }
     ]
   }
 ];

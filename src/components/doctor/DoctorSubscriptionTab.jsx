@@ -345,14 +345,22 @@ export default function DoctorSubscriptionTab({ doctorId, doctorName }) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {plans.map((plan) => {
             const isSelected = selectedPlanId === plan.id;
+            const isCustomQuote = Boolean(plan.isCustomQuote) || Number(plan.monthlyPrice) <= 0;
             const priceDisplay = billingCycle === 'annual' ? plan.annualTotal : plan.monthlyPrice;
             return (
               <button
                 key={plan.id}
                 type="button"
-                onClick={() => setSelectedPlanId(plan.id)}
+                onClick={() => {
+                  if (isCustomQuote) {
+                    const email = bankInfo?.supportEmail || 'contact@maw3edi.com';
+                    window.open(`mailto:${email}?subject=${encodeURIComponent('Demande devis Clinique & Centre — Maw3idi')}`, '_blank');
+                    return;
+                  }
+                  setSelectedPlanId(plan.id);
+                }}
                 className={`text-left rtl:text-right p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between ${
-                  isSelected
+                  isSelected && !isCustomQuote
                     ? 'border-[#00A896] bg-teal-50/40 dark:bg-teal-950/30 shadow-md shadow-teal-500/10'
                     : 'border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/40 hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
@@ -372,10 +380,18 @@ export default function DoctorSubscriptionTab({ doctorId, doctorName }) {
                     {isAr ? plan.descriptionAr : plan.descriptionFr}
                   </p>
                   <div className="mt-4 flex items-baseline gap-1">
-                    <span className="text-3xl font-black text-[#00A896]">{priceDisplay}</span>
-                    <span className="text-xs font-extrabold text-slate-500 dark:text-slate-400">
-                      TND / {billingCycle === 'annual' ? (isAr ? 'سنة' : 'an') : (isAr ? 'شهر' : 'mois')}
-                    </span>
+                    {isCustomQuote ? (
+                      <span className="text-2xl font-black text-[#0086cd] dark:text-cyan-400">
+                        {isAr ? 'حسب الطلب' : 'Sur devis'}
+                      </span>
+                    ) : (
+                      <>
+                        <span className="text-3xl font-black text-[#00A896]">{priceDisplay}</span>
+                        <span className="text-xs font-extrabold text-slate-500 dark:text-slate-400">
+                          {isAr ? 'د.ت' : 'TND'} / {billingCycle === 'annual' ? (isAr ? 'سنة' : 'an') : (isAr ? 'شهر' : 'mois')}
+                        </span>
+                      </>
+                    )}
                   </div>
                   <ul className="mt-4 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                     {(isAr ? plan.featuresAr : plan.featuresFr || []).map((feat, idx) => (
@@ -387,9 +403,11 @@ export default function DoctorSubscriptionTab({ doctorId, doctorName }) {
                   </ul>
                 </div>
                 <div className={`mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 text-xs font-black text-center ${
-                  isSelected ? 'text-[#00A896]' : 'text-slate-400'
+                  isCustomQuote ? 'text-[#0086cd] dark:text-cyan-400' : (isSelected ? 'text-[#00A896]' : 'text-slate-400')
                 }`}>
-                  {isSelected ? (isAr ? '✓ الباقة المختارة' : '✓ Formule sélectionnée') : (isAr ? 'اختيار هذه الباقة' : 'Sélectionner')}
+                  {isCustomQuote
+                    ? (isAr ? '📩 تواصل معنا لعرض مخصص' : '📩 Contactez-nous')
+                    : (isSelected ? (isAr ? '✓ الباقة المختارة' : '✓ Formule sélectionnée') : (isAr ? 'اختيار هذه الباقة' : 'Sélectionner'))}
                 </div>
               </button>
             );
