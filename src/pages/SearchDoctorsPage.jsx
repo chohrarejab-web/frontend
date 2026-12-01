@@ -1620,23 +1620,6 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
         </div>
       )}
 
-      {/* FLOATING MOBILE MAP / LIST TOGGLE PILL */}
-      <button
-        type="button"
-        onClick={() => {
-          triggerHaptic('light');
-          setMapRevealed((prev) => !prev);
-        }}
-        className="lg:hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-40 gpu-layer bg-[#032b43] dark:bg-[#0086cd] text-white font-extrabold text-xs px-4 py-2.5 rounded-full shadow-lg border border-white/15 flex items-center gap-2 active:scale-95 transition-transform cursor-pointer"
-      >
-        <span>{mapRevealed ? '📋' : '🗺️'}</span>
-        <span>
-          {mapRevealed
-            ? (isAr ? 'عرض القائمة' : 'Voir la liste')
-            : (isAr ? 'عرض الخريطة' : 'Voir la carte')}
-        </span>
-      </button>
-
     </div>
   );
 }
