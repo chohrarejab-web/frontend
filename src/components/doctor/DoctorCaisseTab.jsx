@@ -47,6 +47,13 @@ export const getExactPaymentDate = (row) => {
   return new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 };
 
+const isSessionToday = (session) => {
+  if (!session) return false;
+  if (session.date === "Aujourd'hui") return true;
+  const todayDMY = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  return getExactPaymentDate(session) === todayDMY;
+};
+
 const DEFAULT_SESSIONS = [
   {
     id: 'SNC-0001',
@@ -372,9 +379,29 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
         }
       });
 
-      setSessionsFaites(baseList);
+      // Deduplicate & assign guaranteed-unique sequential SNC-xxxx IDs so React keys never collide
+      const seenKeys = new Set();
+      const dedupedList = [];
+      for (const s of baseList) {
+        const k = s.appointmentId
+          ? `apt:${s.appointmentId}`
+          : (s.recuId && !String(s.recuId).startsWith('REC-00')
+            ? `rec:${s.recuId}`
+            : `p:${(s.patient || '').toLowerCase().trim()}|${s.heure || ''}|${getExactPaymentDate(s)}|${s.total ?? ''}`);
+        if (!seenKeys.has(k)) {
+          seenKeys.add(k);
+          dedupedList.push(s);
+        }
+      }
+      const totalCount = dedupedList.length;
+      const normalizedList = dedupedList.map((s, idx) => ({
+        ...s,
+        id: `SNC-${String(totalCount - idx).padStart(4, '0')}`
+      }));
+
+      setSessionsFaites(normalizedList);
       try {
-        localStorage.setItem(storageKey, JSON.stringify(baseList));
+        localStorage.setItem(storageKey, JSON.stringify(normalizedList));
       } catch (e) {}
 
       // Synchronize encaissements with baseList so completed sessions appear in finances
@@ -472,7 +499,7 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
   // Filtered sessions
   const filteredSessions = useMemo(() => {
     return sessionsFaites.filter(session => {
-      if (sessionFilter === 'today' && session.date !== "Aujourd'hui") {
+      if (sessionFilter === 'today' && !isSessionToday(session)) {
         return false;
       }
       if (sessionFilter === 'cnam' && !session.cnam) {
@@ -1136,7 +1163,7 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
                 <div className="bg-white/10 backdrop-blur-xs rounded-xl p-2.5">
                   <span className="text-[10px] text-teal-200 uppercase font-black block">{t('doc_caisse_sessions_today', "Aujourd'hui")}</span>
                   <span className="text-base font-black text-emerald-300">
-                    {sessionsFaites.filter(s => s.date === "Aujourd'hui").length} {isAr ? 'جلسة' : 'séances'}
+                    {sessionsFaites.filter(isSessionToday).length} {isAr ? 'جلسة' : 'séances'}
                   </span>
                 </div>
                 <div className="bg-white/10 backdrop-blur-xs rounded-xl p-2.5">
@@ -1204,7 +1231,7 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
                     }`}
                   >
-                    {isAr ? 'اليوم' : "Aujourd'hui"} ({sessionsFaites.filter(s => s.date === "Aujourd'hui").length})
+                    {isAr ? 'اليوم' : "Aujourd'hui"} ({sessionsFaites.filter(isSessionToday).length})
                   </button>
 
                   <button
@@ -1246,9 +1273,9 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
                           </td>
                         </tr>
                       ) : (
-                        filteredSessions.map((session) => (
+                        filteredSessions.map((session, idx) => (
                           <tr
-                            key={session.id}
+                            key={session.appointmentId || session.recuId || `${session.id}-${idx}`}
                             className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
                           >
                             <td className="py-3.5 px-4 font-mono">

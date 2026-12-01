@@ -1318,7 +1318,10 @@ export default function DoctorAgendaTab({
         statut: statutLabel
       };
 
-      const updatedList = [newSession, ...list.filter(s => s.id !== newSession.id)];
+      const updatedList = [
+        newSession,
+        ...list.filter(s => !(aptId && (s.appointmentId === aptId || s.recuId === aptId)))
+      ];
       localStorage.setItem(storageKey, JSON.stringify(updatedList));
 
       // Synchronize with encaissements (Finances / Money in Caisse)
@@ -1513,7 +1516,10 @@ export default function DoctorAgendaTab({
         statut: statutLabel
       };
 
-      const updatedList = [newSession, ...list.filter(s => s.id !== newSession.id)];
+      const updatedList = [
+        newSession,
+        ...list.filter(s => !(aptId && (s.appointmentId === aptId || s.recuId === aptId)))
+      ];
       localStorage.setItem(storageKey, JSON.stringify(updatedList));
 
       // Synchronize with encaissements (Finances / Money in Caisse)
