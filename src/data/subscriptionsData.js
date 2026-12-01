@@ -7,6 +7,8 @@
  * avec persistance automatique et synchronisation en direct.
  */
 
+import { ENABLE_DOCBOT } from '../config/features';
+
 export const SUBSCRIPTION_STORAGE_KEY = 'sahatn_custom_subscription_plans';
 export const SUBSCRIPTION_BROADCAST_CHANNEL = 'sahatn_subscriptions_sync';
 
