@@ -1005,15 +1005,15 @@ export default function DoctorOnboardingPage() {
             <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#00A896] to-[#0086cd] flex items-center justify-center text-white shadow-xs">
               <Heart className="w-4 h-4 fill-white" />
             </div>
-            <span className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
-              Saha<span className="text-[#00A896]">.tn</span>
+            <span className="text-lg sm:text-xl font-black tracking-tight text-slate-900 dark:text-white shrink-0">
+              {isAr ? 'موعدي' : <>Maw<span className="text-[#00A896]">3idi</span></>}
             </span>
             <span className="hidden sm:inline-block bg-teal-100 dark:bg-teal-950/80 text-teal-800 dark:text-teal-300 text-[10px] font-black uppercase px-2 py-0.5 rounded-full border border-teal-200 dark:border-teal-800 ml-2 rtl:ml-0 rtl:mr-2">
               {isAr ? 'تفعيل حساب الطبيب' : 'Activation Praticien'}
             </span>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <DayNightToggle isDark={isDark} onToggle={toggleTheme} />
             <button
               onClick={toggleLanguage}
@@ -1025,9 +1025,10 @@ export default function DoctorOnboardingPage() {
             </button>
             <Link
               to="/doctor/auth"
-              className="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400"
+              className="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 whitespace-nowrap"
             >
-              {isAr ? 'هل لديك حساب مفعل؟ تسجيل الدخول' : 'Déjà configuré ? Se connecter'}
+              <span className="sm:hidden">{isAr ? 'دخول' : 'Connexion'}</span>
+              <span className="hidden sm:inline">{isAr ? 'هل لديك حساب مفعل؟ تسجيل الدخول' : 'Déjà configuré ? Se connecter'}</span>
             </Link>
           </div>
         </div>
