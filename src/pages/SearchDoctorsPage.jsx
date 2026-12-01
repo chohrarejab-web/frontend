@@ -1208,7 +1208,7 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
                               )}
 
                               <span className="text-slate-900 dark:text-white font-extrabold flex items-center gap-1">
-                                <span className="text-slate-400 dark:text-slate-500 font-medium text-xs">{isAr ? 'التعريفة :' : 'Tarif :'}</span> {doc.fee || 70} {isAr ? 'د.ت' : 'TND'}
+                                <span className="text-slate-400 dark:text-slate-500 font-medium text-xs">{isAr ? 'التعريفة :' : 'Tarif :'}</span> {String(doc.fee || 70).replace(/\s*(TND|د\.ت)/gi, '').trim()} {isAr ? 'د.ت' : 'TND'}
                               </span>
 
                               {doc.cnam && (
@@ -1562,7 +1562,7 @@ export default function SearchDoctorsPage({ onOpenLogin }) {
                   {ENABLE_REVIEWS && (
                     <>⭐ {selectedDoctorProfile.rating || 4.9} ({selectedDoctorProfile.reviewsCount || 100} avis) • </>
                   )}
-                  💵 {selectedDoctorProfile.fee || 70} {isAr ? 'د.ت' : 'TND'}
+                  💵 {String(selectedDoctorProfile.fee || 70).replace(/\s*(TND|د\.ت)/gi, '').trim()} {isAr ? 'د.ت' : 'TND'}
                 </div>
               </div>
             </div>
