@@ -284,6 +284,21 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
 
       completedApts.forEach(apt => {
         if (!existsInList(baseList, apt.id, apt.patientName, apt.time)) {
+          const bd = apt.billingDetails && typeof apt.billingDetails === 'object' ? apt.billingDetails : {};
+          const parsedFee = Number(String(apt.fee ?? '70').replace(/[^\d.]/g, ''));
+          const resolvedTotal = apt.total !== undefined && apt.total !== null
+            ? Number(apt.total)
+            : (bd.total !== undefined && bd.total !== null ? Number(bd.total) : (Number.isFinite(parsedFee) ? parsedFee : 70));
+          const resolvedCnam = apt.cnam !== undefined ? Boolean(apt.cnam) : (bd.cnam !== undefined ? Boolean(bd.cnam) : resolvedTotal > 0);
+          const resolvedPartCnam = apt.partCnam !== undefined && apt.partCnam !== null
+            ? Number(apt.partCnam)
+            : (bd.partCnam !== undefined && bd.partCnam !== null ? Number(bd.partCnam) : (resolvedCnam ? Math.round(resolvedTotal * 0.7) : 0));
+          const resolvedPartPatient = apt.partPatient !== undefined && apt.partPatient !== null
+            ? Number(apt.partPatient)
+            : (bd.partPatient !== undefined && bd.partPatient !== null ? Number(bd.partPatient) : Math.max(0, resolvedTotal - resolvedPartCnam));
+          const resolvedMode = apt.mode || bd.mode || 'Espèces';
+          const isUnpaid = apt.paymentStatus === 'UNPAID' || bd.paymentStatus === 'UNPAID' || resolvedMode === 'Impayé';
+
           baseList.unshift({
             id: `SNC-${String(baseList.length + 1).padStart(4, '0')}`,
             doctorId: doctorId || 'doc-1',
@@ -297,16 +312,17 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
             patient: apt.patientName || 'Patient',
             telephone: apt.patientPhone || '+216 -- --- ---',
             age: apt.age || 'Patient Cabinet',
-            acte: apt.motif || apt.type || 'Consultation Cardiologie',
-            diagnostic: apt.diagnostic || 'Séance de consultation terminée avec succès au cabinet.',
+            acte: apt.acte || bd.acte || apt.motif || apt.type || 'Consultation',
+            diagnostic: apt.notes || bd.notes || apt.diagnostic || 'Séance de consultation terminée avec succès au cabinet.',
             traitement: apt.traitement || 'Ordonnance délivrée et consignes remises.',
-            mode: apt.mode || 'Espèces',
-            partPatient: Number(apt.partPatient) || 21,
-            partCnam: Number(apt.partCnam) || 49,
-            total: Number(apt.total) || 70,
-            cnam: apt.cnam !== undefined ? Boolean(apt.cnam) : true,
-            cnamFiliere: apt.cnamFiliere || 'Filière Privée',
-            statut: 'Terminée & Réglée',
+            mode: resolvedMode,
+            partPatient: resolvedPartPatient,
+            partCnam: resolvedPartCnam,
+            total: resolvedTotal,
+            cnam: resolvedCnam,
+            cnamFiliere: resolvedCnam ? (apt.cnamFiliere || 'Filière Privée') : 'Secteur Libre',
+            paymentStatus: isUnpaid ? 'UNPAID' : 'PAID',
+            statut: apt.statut || bd.statut || (isUnpaid ? 'Terminée (Impayé)' : 'Terminée & Réglée'),
             source: 'appointment'
           });
         }
@@ -370,6 +386,7 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
       baseList.forEach(sess => {
         const exists = curEnc.some(e => e.id === sess.recuId || e.id === sess.id || (e.patient === sess.patient && e.heure === sess.heure));
         if (!exists) {
+          const isUnpaid = sess.paymentStatus === 'UNPAID' || sess.mode === 'Impayé' || String(sess.statut || '').toLowerCase().includes('impay');
           curEnc.unshift({
             id: sess.recuId || sess.id || `REC-${Date.now()}`,
             doctorId: sess.doctorId || doctorId,
@@ -380,10 +397,10 @@ export default function DoctorCaisseTab({ doctorId = 'doc-1', doctorName = '' })
             patient: sess.patient || 'Patient',
             acte: sess.acte || 'Consultation',
             mode: sess.mode || 'Espèces',
-            partPatient: Number(sess.partPatient) || 21,
-            partCnam: Number(sess.partCnam) || 49,
-            total: Number(sess.total) || 70,
-            statut: 'Réglé'
+            partPatient: sess.partPatient !== undefined && sess.partPatient !== null ? Number(sess.partPatient) : 21,
+            partCnam: sess.partCnam !== undefined && sess.partCnam !== null ? Number(sess.partCnam) : 49,
+            total: sess.total !== undefined && sess.total !== null ? Number(sess.total) : 70,
+            statut: isUnpaid ? 'Impayé' : 'Réglé'
           });
         }
       });

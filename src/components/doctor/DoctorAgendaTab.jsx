@@ -10,6 +10,7 @@ import api from '../../services/api';
 import TunisianPhoneInput from '../common/TunisianPhoneInput';
 import { resolveActName, resolveCnamRegime } from '../../utils/i18nHelper';
 import { ENABLE_TELECONSULTATION } from '../../config/features';
+import CompleteSessionModal from './CompleteSessionModal';
 
 // Helper date formatters
 const getISODate = (d) => {
@@ -595,6 +596,7 @@ export default function DoctorAgendaTab({
 
   // Calendar Popover state (for the 16/11/2026 calendar button)
   const [openCalendarPopover, setOpenCalendarPopover] = useState(false);
+  const [completionTarget, setCompletionTarget] = useState(null); // { kind: 'active' | 'slot', data }
   const [calendarViewMonth, setCalendarViewMonth] = useState(() => new Date());
   const [calendarTab, setCalendarTab] = useState('calendar'); // 'calendar' | 'past' | 'upcoming'
   const calendarPopoverRef = useRef(null);
@@ -1248,12 +1250,24 @@ export default function DoctorAgendaTab({
     }
   };
 
-  // Handle ending current consultation session & save to completed sessions history & caisse
-  const handleEndSession = async () => {
+  // Open session billing modal before completing active consultation
+  const handleEndSession = () => {
     if (!activeConsultation) return;
-    const finishing = { ...activeConsultation };
+    setCompletionTarget({ kind: 'active', data: { ...activeConsultation } });
+  };
+
+  // Handle ending current consultation session & save to completed sessions history & caisse
+  const executeEndSession = async (finishing, billing) => {
+    if (!finishing) return;
     const docKey = doctorId || 'doc-1';
-    const consultFee = Number(finishing.fee) || 70;
+    const consultFee = billing?.total !== undefined ? Number(billing.total) : (Number(finishing.fee) || 70);
+    const partPatient = billing?.partPatient !== undefined ? Number(billing.partPatient) : Math.round(consultFee * 0.3);
+    const partCnam = billing?.partCnam !== undefined ? Number(billing.partCnam) : Math.round(consultFee * 0.7);
+    const payMode = billing?.mode || 'Espèces';
+    const isUnpaid = billing?.paymentStatus === 'UNPAID' || payMode === 'Impayé';
+    const isCnam = billing?.cnam !== undefined ? Boolean(billing.cnam) : true;
+    const combinedActe = billing?.acte || finishing.act || 'Consultation Spécialisée';
+    const statutLabel = billing?.statut || (isUnpaid ? 'Terminée (Impayé)' : 'Terminée & Réglée');
     const aptId = finishing.appointmentId || finishing.id || (dbAppointments.find(a => (a.patientName === finishing.name || a.patient === finishing.name))?.id);
 
     // Record ended patient name in ref so useEffect ignores any delayed/stale data for this patient
@@ -1282,16 +1296,20 @@ export default function DoctorAgendaTab({
         patient: finishing.name || 'Patient',
         telephone: finishing.phone || '+216 98 123 456',
         age: 'Patient Cabinet',
-        acte: finishing.act || 'Consultation Spécialisée',
-        diagnostic: 'Séance de consultation terminée avec succès au cabinet.',
+        acte: combinedActe,
+        extraActs: billing?.extraActs || [],
+        isFreeControl: Boolean(billing?.isFreeControl),
+        diagnostic: billing?.notes || 'Séance de consultation terminée avec succès au cabinet.',
         traitement: 'Ordonnance délivrée et consignes médicales remises au patient.',
-        mode: 'Espèces',
-        partPatient: 21,
-        partCnam: 49,
+        mode: payMode,
+        partPatient,
+        partCnam,
         total: consultFee,
-        cnam: true,
-        cnamFiliere: finishing.cnam || 'Filière Privée',
-        statut: 'Terminée & Réglée'
+        cnam: isCnam,
+        cnamFiliere: isCnam ? (finishing.cnam || 'Filière Privée') : 'Secteur Libre',
+        paymentStatus: isUnpaid ? 'UNPAID' : 'PAID',
+        paid: !isUnpaid,
+        statut: statutLabel
       };
 
       const updatedList = [newSession, ...list.filter(s => s.id !== newSession.id)];
@@ -1313,11 +1331,11 @@ export default function DoctorAgendaTab({
         heure: newSession.heure,
         patient: newSession.patient,
         acte: newSession.acte,
-        mode: 'Espèces',
+        mode: payMode,
         partPatient: newSession.partPatient,
         partCnam: newSession.partCnam,
         total: newSession.total,
-        statut: 'Réglé'
+        statut: isUnpaid ? 'Impayé' : 'Réglé'
       };
       const updatedEnc = [newEnc, ...curEnc.filter(e => e.id !== newEnc.id)];
       localStorage.setItem(encKey, JSON.stringify(updatedEnc));
@@ -1364,19 +1382,29 @@ export default function DoctorAgendaTab({
         const matchId = aptId && aId && String(aId) === String(aptId);
         const matchTime = slotTime && (a.time === slotTime || (a.time || '').replace(/^0/, '') === String(slotTime).replace(/^0/, ''));
         if (matchName || matchId || (matchTime && (a.dateIso === currentDateKey || !a.dateIso))) {
-          return { ...a, status: 'COMPLETED', statut: 'Terminée & Réglée', paid: true };
+          return { ...a, status: 'COMPLETED', statut: statutLabel, paid: !isUnpaid, total: consultFee, fee: `${consultFee} TND` };
         }
         return a;
       }));
 
       setTicker(Date.now());
 
-      // Persist completion in database
+      // Persist completion & billing details in database
       const updatePayload = {
         status: 'COMPLETED',
-        statut: 'Terminée & Réglée',
-        paid: true,
+        statut: statutLabel,
+        paid: !isUnpaid,
+        paymentStatus: isUnpaid ? 'UNPAID' : 'PAID',
         total: consultFee,
+        fee: `${consultFee} TND`,
+        partPatient,
+        partCnam,
+        mode: payMode,
+        cnam: isCnam,
+        acte: combinedActe,
+        extraActs: billing?.extraActs || [],
+        isFreeControl: Boolean(billing?.isFreeControl),
+        notes: billing?.notes || '',
         completedAt: new Date().toISOString(),
         patientName: finishing.name,
         patient: finishing.name,
@@ -1396,7 +1424,7 @@ export default function DoctorAgendaTab({
 
       setLiveToast({
         title: 'Séance Honorée & Enregistrée',
-        desc: `La consultation de ${finishing.name} a été synchronisée avec la caisse (${updatedList.length} séances faites, +${consultFee} TND).`
+        desc: `La consultation de ${finishing.name} a été synchronisée avec la caisse (${consultFee} TND • ${payMode}).`
       });
       setTimeout(() => setLiveToast(null), 4000);
 
@@ -1406,14 +1434,28 @@ export default function DoctorAgendaTab({
     }
   };
 
-  // Handle completing an occupied slot directly from agenda list
-  const handleCompleteSlot = async (slot) => {
+  // Open session billing modal before completing an occupied slot directly from agenda list
+  const handleCompleteSlot = (slot) => {
+    if (!slot) return;
+    setCompletionTarget({ kind: 'slot', data: slot });
+  };
+
+  // Execute completing an occupied slot directly from agenda list with confirmed billing
+  const executeCompleteSlot = async (slot, billing) => {
     try {
       const docKey = doctorId || 'doc-1';
       const storageKey = `sahatn_completed_sessions_${docKey}`;
       const saved = localStorage.getItem(storageKey);
       const list = saved ? JSON.parse(saved) : [];
       const aptId = slot.appointment?.id || slot.id;
+      const consultFee = billing?.total !== undefined ? Number(billing.total) : 70;
+      const partPatient = billing?.partPatient !== undefined ? Number(billing.partPatient) : Math.round(consultFee * 0.3);
+      const partCnam = billing?.partCnam !== undefined ? Number(billing.partCnam) : Math.round(consultFee * 0.7);
+      const payMode = billing?.mode || 'Espèces';
+      const isUnpaid = billing?.paymentStatus === 'UNPAID' || payMode === 'Impayé';
+      const isCnam = billing?.cnam !== undefined ? Boolean(billing.cnam) : true;
+      const combinedActe = billing?.acte || slot.act || `Consultation ${activeDocSpec || ''}`.trim();
+      const statutLabel = billing?.statut || (isUnpaid ? 'Terminée (Impayé)' : 'Terminée & Réglée');
 
       // If this slot patient was actively in consultation, clear consultation immediately
       if (activeConsultation && (activeConsultation.id === aptId || activeConsultation.name === slot.patient)) {
@@ -1436,16 +1478,20 @@ export default function DoctorAgendaTab({
         patient: slot.patient || 'Patient',
         telephone: slot.phone || '+216 98 123 456',
         age: 'Patient Cabinet',
-        acte: slot.act || 'Consultation Cardiologie',
-        diagnostic: 'Séance de consultation terminée avec succès au cabinet.',
+        acte: combinedActe,
+        extraActs: billing?.extraActs || [],
+        isFreeControl: Boolean(billing?.isFreeControl),
+        diagnostic: billing?.notes || 'Séance de consultation terminée avec succès au cabinet.',
         traitement: 'Ordonnance délivrée et consignes médicales remises au patient.',
-        mode: 'Espèces',
-        partPatient: 21,
-        partCnam: 49,
-        total: 70,
-        cnam: true,
-        cnamFiliere: 'Filière Privée',
-        statut: 'Terminée & Réglée'
+        mode: payMode,
+        partPatient,
+        partCnam,
+        total: consultFee,
+        cnam: isCnam,
+        cnamFiliere: isCnam ? 'Filière Privée' : 'Secteur Libre',
+        paymentStatus: isUnpaid ? 'UNPAID' : 'PAID',
+        paid: !isUnpaid,
+        statut: statutLabel
       };
 
       const updatedList = [newSession, ...list.filter(s => s.id !== newSession.id)];
@@ -1467,24 +1513,36 @@ export default function DoctorAgendaTab({
         heure: newSession.heure,
         patient: newSession.patient,
         acte: newSession.acte,
-        mode: 'Espèces',
+        mode: payMode,
         partPatient: newSession.partPatient,
         partCnam: newSession.partCnam,
         total: newSession.total,
-        statut: 'Réglé'
+        statut: isUnpaid ? 'Impayé' : 'Réglé'
       };
       const updatedEnc = [newEnc, ...curEnc.filter(e => e.id !== newEnc.id)];
       localStorage.setItem(encKey, JSON.stringify(updatedEnc));
 
       const updatePayload = {
         status: 'COMPLETED',
-        statut: 'Terminée & Réglée',
-        paid: true,
-        total: 70,
+        statut: statutLabel,
+        paid: !isUnpaid,
+        paymentStatus: isUnpaid ? 'UNPAID' : 'PAID',
+        total: consultFee,
+        fee: `${consultFee} TND`,
+        partPatient,
+        partCnam,
+        mode: payMode,
+        cnam: isCnam,
+        acte: combinedActe,
+        extraActs: billing?.extraActs || [],
+        isFreeControl: Boolean(billing?.isFreeControl),
+        notes: billing?.notes || '',
         completedAt: new Date().toISOString(),
         patientName: slot.patient,
         patient: slot.patient,
-        doctorId: docKey
+        doctorId: docKey,
+        time: slot.time,
+        dateIso: currentDateKey
       };
       if (aptId) {
         await api.updateAppointment(aptId, updatePayload).catch(() => null);
@@ -1504,7 +1562,7 @@ export default function DoctorAgendaTab({
 
       setLiveToast({
         title: 'Séance Honorée & Enregistrée',
-        desc: `La consultation de ${slot.patient} a été synchronisée avec la caisse (${updatedList.length} séances faites).`
+        desc: `La consultation de ${slot.patient} a été synchronisée avec la caisse (${consultFee} TND • ${payMode}).`
       });
       setTimeout(() => setLiveToast(null), 4000);
 
@@ -4060,6 +4118,44 @@ export default function DoctorAgendaTab({
           </div>
         </div>
       )}
+
+      {/* ════════ MODAL: CLÔTURE & HONORAIRES DE LA SÉANCE (WEB) ════════ */}
+      <CompleteSessionModal
+        isOpen={Boolean(completionTarget)}
+        onClose={() => setCompletionTarget(null)}
+        patientName={
+          completionTarget?.kind === 'active'
+            ? (completionTarget.data?.name || 'Patient')
+            : (completionTarget?.data?.patient || 'Patient')
+        }
+        appointmentTime={
+          completionTarget?.kind === 'active'
+            ? (completionTarget.data?.callTime || completionTarget.data?.time || '')
+            : (completionTarget?.data?.time || '')
+        }
+        baseAct={
+          completionTarget?.kind === 'active'
+            ? (completionTarget.data?.act || `Consultation ${activeDocSpec || ''}`.trim())
+            : (completionTarget?.data?.act || `Consultation ${activeDocSpec || ''}`.trim())
+        }
+        defaultFee={
+          completionTarget?.kind === 'active'
+            ? (completionTarget.data?.fee ?? doctorProfile?.fee ?? 70)
+            : (completionTarget?.data?.appointment?.fee ?? doctorProfile?.fee ?? 70)
+        }
+        defaultCnam={doctorProfile?.cnam !== false}
+        doctorSpecialty={activeDocSpec}
+        onConfirm={async (billing) => {
+          const target = completionTarget;
+          setCompletionTarget(null);
+          if (!target) return;
+          if (target.kind === 'active') {
+            await executeEndSession(target.data, billing);
+          } else {
+            await executeCompleteSlot(target.data, billing);
+          }
+        }}
+      />
 
     </div>
   );
