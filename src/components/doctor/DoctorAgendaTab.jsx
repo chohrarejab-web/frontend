@@ -1008,18 +1008,29 @@ export default function DoctorAgendaTab({
       ? allDoctorAppointments
       : (Array.isArray(dbAppointments) ? dbAppointments : []);
 
-    // Filter out completed, cancelled or in-consultation IDs
-    const finishedIds = new Set(
-      sourceList
+    // Filter out completed, cancelled or in-consultation IDs (from BOTH backend & completed-sessions cache)
+    const { completedNames, completedIds } = getCompletedSessionSet(doctorId);
+    const finishedIds = new Set([
+      ...sourceList
         .filter(a => a.status === 'COMPLETED' || a.status === 'TERMINE' || a.status === 'CANCELLED' || a.status === 'IN_CONSULTATION')
-        .map(a => a.id)
-    );
+        .map(a => String(a.id)),
+      ...Array.from(completedIds)
+    ]);
+
+    const isAlreadyDone = (idVal, nameVal) => {
+      if (idVal && finishedIds.has(String(idVal))) return true;
+      const n = (nameVal || '').toLowerCase().trim();
+      if (n && completedNames.has(n)) return true;
+      return false;
+    };
 
     // Any appointment specifically in waiting room status (EN_ATTENTE) for this doctor TODAY
     const enAttenteApts = sourceList.filter(a => {
       const aDate = a.dateIso || (a.date ? String(a.date).slice(0, 10) : null) || (a.createdAt ? a.createdAt.slice(0, 10) : null);
       const isToday = !aDate || aDate === todayIso;
-      return isToday && (a.status === 'EN_ATTENTE' || a.stage === 'SALLE_D_ATTENTE' || a.stage === 'ARRIVE');
+      if (!isToday) return false;
+      if (isAlreadyDone(a.id, a.patientName || a.name)) return false;
+      return a.status === 'EN_ATTENTE' || a.stage === 'SALLE_D_ATTENTE' || a.stage === 'ARRIVE';
     });
 
     const mergedMap = new Map();
@@ -1028,7 +1039,7 @@ export default function DoctorAgendaTab({
     cached.forEach(p => {
       if (p && p.name) {
         const pId = p.appointmentId || p.id;
-        if (!finishedIds.has(pId) && !finishedIds.has(p.id)) {
+        if (!isAlreadyDone(pId, p.name) && !isAlreadyDone(p.id, p.name)) {
           const key = p.appointmentId || p.id || `${p.name}_${p.time}`;
           mergedMap.set(key, p);
         }
@@ -1388,8 +1399,8 @@ export default function DoctorAgendaTab({
         };
       });
 
-      // Immediately mark as COMPLETED in local appointments
-      setDbAppointments(prev => (prev || []).map(a => {
+      // Immediately mark as COMPLETED in BOTH local appointments lists so patient never resurrects in waiting room
+      const markAptCompleted = (prev) => (prev || []).map(a => {
         const aName = (a.patientName || a.patient || '').toLowerCase().trim();
         const aId = a.id;
         const matchName = finishingNameLower && aName && aName === finishingNameLower;
@@ -1399,7 +1410,9 @@ export default function DoctorAgendaTab({
           return { ...a, status: 'COMPLETED', statut: statutLabel, paid: !isUnpaid, total: consultFee, fee: `${consultFee} TND` };
         }
         return a;
-      }));
+      });
+      setDbAppointments(markAptCompleted);
+      setAllDoctorAppointments(markAptCompleted);
 
       setTicker(Date.now());
 
@@ -1551,6 +1564,43 @@ export default function DoctorAgendaTab({
       };
       const updatedEnc = [newEnc, ...curEnc.filter(e => e.id !== newEnc.id)];
       localStorage.setItem(encKey, JSON.stringify(updatedEnc));
+
+      // Remove completed slot patient from waiting room cache & state immediately
+      const slotPatientLower = (slot.patient || '').toLowerCase().trim();
+      try {
+        const waitKey = getDailyWaitKey(docKey);
+        const waitSaved = localStorage.getItem(waitKey);
+        if (waitSaved) {
+          const waitList = JSON.parse(waitSaved);
+          const cleaned = waitList.filter(p =>
+            p.id !== aptId &&
+            p.appointmentId !== aptId &&
+            (p.name || '').toLowerCase().trim() !== slotPatientLower
+          );
+          localStorage.setItem(waitKey, JSON.stringify(cleaned));
+          setWaitingPatients(cleaned);
+        } else {
+          setWaitingPatients(prev => prev.filter(p =>
+            p.id !== aptId &&
+            p.appointmentId !== aptId &&
+            (p.name || '').toLowerCase().trim() !== slotPatientLower
+          ));
+        }
+      } catch (e) {}
+
+      // Mark COMPLETED in both local appointment lists so useEffect never puts them back in waiting room
+      const markSlotAptDone = (prev) => (prev || []).map(a => {
+        const aName = (a.patientName || a.patient || '').toLowerCase().trim();
+        const matchId = aptId && a.id && String(a.id) === String(aptId);
+        const matchName = slotPatientLower && aName === slotPatientLower;
+        if (matchId || (matchName && (!slot.time || a.time === slot.time))) {
+          return { ...a, status: 'COMPLETED', statut: statutLabel, paid: !isUnpaid, total: consultFee, fee: `${consultFee} TND` };
+        }
+        return a;
+      });
+      setDbAppointments(markSlotAptDone);
+      setAllDoctorAppointments(markSlotAptDone);
+      setTicker(Date.now());
 
       const updatePayload = {
         status: 'COMPLETED',
