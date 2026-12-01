@@ -541,13 +541,17 @@ const getDefaultSlotsForDate = (dateObj, schedule = null, dbAppointments = [], d
     }
   });
 
-  // Sort chronologically by time
+  // Sort chronologically by time, preserving FIFO arrival order when multiple walk-ins share the same minute
   mapped.sort((a, b) => {
     const parseSlotMinutes = (t) => {
       const parts = String(t || '00:00').replace('h', ':').split(':');
       return parseInt(parts[0], 10) * 60 + parseInt(parts[1] || '0', 10);
     };
-    return parseSlotMinutes(a.time) - parseSlotMinutes(b.time);
+    const diff = parseSlotMinutes(a.time) - parseSlotMinutes(b.time);
+    if (diff !== 0) return diff;
+    const aTs = a.appointment?.createdAt ? new Date(a.appointment.createdAt).getTime() : 0;
+    const bTs = b.appointment?.createdAt ? new Date(b.appointment.createdAt).getTime() : 0;
+    return aTs - bTs;
   });
 
   return mapped;
