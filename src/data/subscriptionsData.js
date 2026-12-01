@@ -125,7 +125,7 @@ export const DEFAULT_PLANS = [
     features: [
       { id: 'f9', textFr: 'Tout dans Pro Cabinet', textAr: 'كل ميزات باقة المحترف' },
       { id: 'f10', textFr: 'Multi-comptes praticiens & secrétariats', textAr: 'حسابات متعددة للأطباء وسكرتارية العيادة' },
-      { id: 'f11', textFr: 'Module IA Clinique DocBot intégré', textAr: 'نظام الذكاء الاصطناعي الطبي المساعد' },
+      ...(ENABLE_DOCBOT ? [{ id: 'f11', textFr: 'Module IA Clinique DocBot intégré', textAr: 'نظام الذكاء الاصطناعي الطبي المساعد' }] : []),
       { id: 'f12', textFr: 'Ligne support VIP 24h/24 dédiée', textAr: 'دعم فني وأولوية قصوى 24/7' }
     ]
   }

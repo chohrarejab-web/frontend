@@ -7,4 +7,5 @@
  */
 export const ENABLE_REVIEWS = false;
 export const ENABLE_TELECONSULTATION = false;
+export const ENABLE_DOCBOT = false;
 

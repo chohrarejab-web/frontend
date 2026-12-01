@@ -31,7 +31,7 @@ import MobileBottomNav from './components/common/MobileBottomNav';
 import { PageSkeleton } from './components/common/SkeletonLoader';
 import OfflineBanner from './components/common/OfflineBanner';
 import { isMobileApp, initMobileShell } from './utils/mobilePlatform';
-import { ENABLE_TELECONSULTATION } from './config/features';
+import { ENABLE_TELECONSULTATION, ENABLE_DOCBOT } from './config/features';
 
 // Landing Page eager, heavy widgets & secondary pages lazy-loaded via resilient code splitting
 import LandingPage from './pages/LandingPage';
@@ -388,8 +388,8 @@ function AppContent() {
         <MobileBottomNav onOpenLogin={() => setShowLoginModal(true)} />
       )}
 
-      {/* Floating AI DocBot Assistant (Hidden on Mobile App, Doctor and Admin consoles) */}
-      {!hidePublicChrome && !mobileMode && (
+      {/* Floating AI DocBot Assistant (Controlled by ENABLE_DOCBOT feature flag) */}
+      {ENABLE_DOCBOT && !hidePublicChrome && !mobileMode && (
         <Suspense fallback={null}>
           <DocBotWidget />
         </Suspense>
