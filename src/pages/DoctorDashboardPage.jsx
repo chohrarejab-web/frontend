@@ -126,31 +126,26 @@ export default function DoctorDashboardPage() {
     };
   }, [mobileMode]);
 
-  // Dynamic doctor identity resolution: bound to authenticated user, URL query params, or active doctor selection
+  // Strict doctor identity resolution: non-admin doctors/secretaries are ALWAYS locked to their own JWT doctorId.
+  // URL ?doctorId= overrides are ignored & stripped for non-admins to prevent IDOR access to other cabinets.
   const [searchParams, setSearchParams] = useSearchParams();
+  const isAdminRole = ['ADMIN', 'SUPER_ADMIN'].includes(String(user?.role || '').toUpperCase());
   const queryDocId = searchParams.get('doctorId') || searchParams.get('doc');
-  const [activeDoctorId, setActiveDoctorId] = useState(() => {
-    return queryDocId || user?.doctorId || (typeof localStorage !== 'undefined' ? localStorage.getItem('sahatn_active_doctor_id') : null) || (user?.role === 'DOCTOR' ? (user?.id || user?.uuid) : 'doc-1');
-  });
+  const ownDoctorId = user?.doctorId || (user?.role === 'DOCTOR' ? (user?.id || user?.uuid) : null);
 
+  const doctorId = isAdminRole
+    ? (queryDocId || ownDoctorId || 'doc-1')
+    : (ownDoctorId || 'doc-1');
+
+  // Strip any ?doctorId= or ?doc= query param for non-admin users so URL tampering never opens another doctor's space
   useEffect(() => {
-    if (queryDocId && queryDocId !== activeDoctorId) {
-      setActiveDoctorId(queryDocId);
-    } else if (!queryDocId && user?.doctorId && activeDoctorId !== user.doctorId) {
-      setActiveDoctorId(user.doctorId);
+    if (!isAdminRole && queryDocId) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('doctorId');
+      next.delete('doc');
+      setSearchParams(next, { replace: true });
     }
-  }, [queryDocId, user?.doctorId, activeDoctorId]);
-
-  const doctorId = activeDoctorId || 'doc-1';
-
-  const handleSwitchDoctor = (newDocId) => {
-    if (!newDocId) return;
-    setActiveDoctorId(newDocId);
-    try {
-      localStorage.setItem('sahatn_active_doctor_id', newDocId);
-    } catch (e) { }
-    setSearchParams({ doctorId: newDocId });
-  };
+  }, [isAdminRole, queryDocId, searchParams, setSearchParams]);
 
   // Load specific doctor's profile from database
   useEffect(() => {
@@ -567,7 +562,6 @@ export default function DoctorDashboardPage() {
           onDoctorUpdated={(updated) => {
             if (updated) setDoctorProfile(prev => ({ ...prev, ...updated }));
           }}
-          onSwitchDoctor={handleSwitchDoctor}
         />
       )}
 

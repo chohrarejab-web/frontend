@@ -351,64 +351,6 @@ export default function DoctorHeader({
               </span>
             </div>
           </button>
-
-          {/* Quick Doctor Profile Switcher */}
-          {canSwitchDoctors && doctorList.length > 1 && (
-            <div className="relative shrink-0" ref={doctorSwitcherRef}>
-              <button
-                type="button"
-                onClick={() => setDoctorSwitcherOpen(!doctorSwitcherOpen)}
-                className="px-2 sm:px-2.5 py-1 rounded-xl bg-teal-900/60 hover:bg-teal-800 text-teal-200 border border-teal-700/60 text-[10px] sm:text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer shadow-2xs"
-                title={lang === 'ar' ? 'تغيير الطبيب المعروض' : 'Changer d\'espace praticien'}
-              >
-                <span>🔄</span>
-                <span className="hidden min-[1536px]:inline whitespace-nowrap">{lang === 'ar' ? 'تغيير الطبيب' : 'Changer praticien'}</span>
-                <span className="hidden sm:inline min-[1536px]:hidden whitespace-nowrap">{lang === 'ar' ? 'تغيير' : 'Praticien'}</span>
-                <span className="text-[9px]">▾</span>
-              </button>
-
-              {doctorSwitcherOpen && (
-                <div className="absolute left-0 rtl:left-auto rtl:right-0 mt-2 w-72 sm:w-80 bg-white dark:bg-[#0c162d] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-2 text-slate-800 dark:text-white z-[9999] text-xs space-y-1 animate-in fade-in zoom-in-95" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-                  <div className="p-2 border-b border-slate-100 dark:border-slate-800 font-extrabold text-[11px] text-slate-400 uppercase tracking-wider flex items-center justify-between">
-                    <span>{lang === 'ar' ? 'قائمة الأطباء المتاحين' : 'Praticiens disponibles'}</span>
-                    <span className="text-[10px] text-teal-500 font-bold">{doctorList.length}</span>
-                  </div>
-                  <div className="max-h-64 overflow-y-auto space-y-1 py-1">
-                    {doctorList.map((doc) => {
-                      const isCurrent = doc.id === doctorId || doc.uuid === doctorId;
-                      return (
-                        <button
-                          key={doc.id || doc.uuid}
-                          type="button"
-                          onClick={() => {
-                            setDoctorSwitcherOpen(false);
-                            if (onSwitchDoctor) onSwitchDoctor(doc.id || doc.uuid);
-                          }}
-                          className={`w-full text-left rtl:text-right p-2 rounded-xl flex items-center gap-2.5 transition-all cursor-pointer ${
-                            isCurrent 
-                              ? 'bg-teal-50 dark:bg-teal-950/80 border border-teal-300 dark:border-teal-700 text-teal-800 dark:text-teal-200 font-extrabold shadow-2xs' 
-                              : 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium'
-                          }`}
-                        >
-                          <img 
-                            src={resolveDoctorAvatar(doc.avatar)} 
-                            onError={(e) => { e.currentTarget.src = '/images/doctor_selim.avif'; }} 
-                            className="w-7 h-7 rounded-lg object-cover shrink-0" 
-                            alt="" 
-                          />
-                          <div className="min-w-0 flex-1">
-                            <div className="text-xs font-bold truncate">{resolveDoctorName(doc.name, lang)}</div>
-                            <div className="text-[10px] text-slate-400 truncate">{resolveDoctorSpecialty(doc, lang)} · {resolveDoctorCity(doc.city, lang)}</div>
-                          </div>
-                          {isCurrent && <span className="text-teal-600 dark:text-teal-400 font-bold text-xs">✓</span>}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
         </div>
 
         {/* ════════ 2. CONTROLS: NOTIFICATIONS, THEME, LANG & LOGOUT ════════
