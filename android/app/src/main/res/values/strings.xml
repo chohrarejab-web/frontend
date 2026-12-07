@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Maw2idi</string>
+    <string name="title_activity_main">Maw2idi</string>
+    <string name="package_name">tn.maw2idi.app</string>
+    <string name="custom_url_scheme">tn.maw2idi.app</string>
+</resources>

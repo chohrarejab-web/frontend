@@ -206,7 +206,7 @@ export default function AdminSidebar({
                 </span>
               </button>
 
-              {/* 4. Console SQL PostgreSQL */}
+              {/* 4. Console SQL MySQL */}
               <button
                 onClick={() => setActiveTab('sql')}
                 className={`w-full p-3 rounded-2xl transition-all flex items-center justify-between text-left cursor-pointer ${activeTab === 'sql'
@@ -216,7 +216,7 @@ export default function AdminSidebar({
               >
                 <span className="flex items-center gap-2.5">
                   <span className="text-base">⚡</span>
-                  <span>{t('admin_sidebar_sql', 'Console SQL PostgreSQL')}</span>
+                  <span>{t('admin_sidebar_sql', 'Console SQL MySQL')}</span>
                 </span>
               </button>
 
@@ -261,10 +261,10 @@ export default function AdminSidebar({
             </div>
           </div>
 
-          {/* SECTION 2: TABLES POSTGRESQL (Active in Screenshot 2) */}
+          {/* SECTION 2: TABLES MYSQL */}
           <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
             <h2 className="text-[11px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3 px-1">
-              {t('admin_sidebar_tables', 'TABLES POSTGRESQL')}
+              {t('admin_sidebar_tables', 'TABLES MYSQL')}
             </h2>
 
             <div className="space-y-1 text-xs font-bold">

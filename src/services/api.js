@@ -249,10 +249,13 @@ export const api = {
   resetPraticienRequest: (id) => apiRequest('/api/admin/praticiens/reset', { method: 'POST', body: JSON.stringify({ id }) }),
   createTestPraticienRequest: () => apiRequest('/api/admin/praticiens/test-create', { method: 'POST' }),
 
-  // Admin SQL Console & Postgres
+  // Admin SQL Console & MySQL
   executeSql: (query) => apiRequest('/api/admin/sql', { method: 'POST', body: JSON.stringify({ query }) }),
-  getPostgresStatus: () => apiRequest('/api/admin/database/postgres-status'),
-  syncPostgres: (direction = 'both') => apiRequest('/api/admin/database/postgres-sync', { method: 'POST', body: JSON.stringify({ direction }) }),
+  getMysqlStatus: () => apiRequest('/api/admin/database/mysql-status'),
+  syncMysql: (direction = 'both') => apiRequest('/api/admin/database/mysql-sync', { method: 'POST', body: JSON.stringify({ direction }) }),
+  // Legacy compatibility aliases
+  getPostgresStatus: () => apiRequest('/api/admin/database/mysql-status'),
+  syncPostgres: (direction = 'both') => apiRequest('/api/admin/database/mysql-sync', { method: 'POST', body: JSON.stringify({ direction }) }),
 
   // Admin Security & Audit
   getSecurityOverview: () => apiRequest('/api/admin/security/overview'),
