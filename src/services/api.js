@@ -5,7 +5,7 @@
 import { translateAlertMessage, getCurrentLang } from '../utils/alertTranslator';
 import { isNativeMobile } from '../utils/mobilePlatform';
 
-export const PRIMARY_API_URL = (import.meta.env.VITE_API_URL || 'https://maw3edi-backend-production.up.railway.app').replace(/\/$/, '');
+export const PRIMARY_API_URL = (import.meta.env.VITE_API_URL || 'https://backv2-production-7cdd5362.up.railway.app').replace(/\/$/, '');
 const isDesktopLocalDev =
   typeof window !== 'undefined' &&
   !isNativeMobile() &&
